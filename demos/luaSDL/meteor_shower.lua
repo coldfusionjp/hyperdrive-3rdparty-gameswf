@@ -6,8 +6,9 @@
 -- Sample SDL game written in Lua.
 
 
-if use then
-	use("SDL")
+-- This game requires the luaSDL binding.
+if loadmodule then
+	loadmodule("SDL")
 end
 
 
