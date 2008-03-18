@@ -29,6 +29,9 @@ namespace gameswf
 		virtual	bool get_member(const tu_stringi& name, as_value* val);
 		virtual const char*	to_string();
 		virtual const char*	to_string(int radix);
+		virtual const char*	typeof() { return "number"; }
+		virtual double	to_number() { return m_val; }
+		virtual bool to_bool() { return m_val != 0; }
 
 		double m_val;
 	};
