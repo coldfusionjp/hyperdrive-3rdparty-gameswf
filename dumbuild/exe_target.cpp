@@ -4,6 +4,7 @@
 // whatever you want with it.
 
 #include "exe_target.h"
+#include "compile_util.h"
 #include "config.h"
 #include "os.h"
 #include "util.h"
@@ -37,9 +38,11 @@ Res BuildLumpFile(const std::string& lump_file,
 }
 
 Res ExeTarget::Process(const Context* context) {
-  // TODO factor a lot of this out, so it can be shared by LibTarget.
+  if (processed()) {
+    return Res(OK);
+  }
 
-  context->Log(StringPrintf("dmb processing %s\n", name_.c_str()));
+  context->Log(StringPrintf("dmb processing exe %s\n", name_.c_str()));
 
   Res res;
   res = Target::ProcessDependencies(context);
@@ -48,85 +51,39 @@ Res ExeTarget::Process(const Context* context) {
     return res;
   }
 
-  std::string out_dir = PathJoin(context->out_root(), CanonicalPathPart(name_));
-  res = CreatePath(context->tree_root(), out_dir);
+  res = BuildOutDirAndSetupPaths(context);
   if (!res.Ok()) {
-    res.AppendDetail("\nwhile creating output path for " + name_);
     return res;
-  }
-
-  std::string abs_out_dir = PathJoin(context->tree_root(), out_dir);
-  std::string target_out_path = PathJoin(out_dir, CanonicalFilePart(name_));
-
-  std::string relative_path_to_tree_root = "../";
-  const char* slash = strchr(out_dir.c_str(), '/');
-  while (slash && *(slash + 1)) {
-    relative_path_to_tree_root += "../";
-    slash = strchr(slash + 1, '/');
-  }
-
-  // TODO: add lumping as an option
-  bool lumping = false;
-  std::string lump_file;
-
-  if (lumping) {
-    // Build lump file.
-    lump_file = target_out_path + ".h";
-    res = BuildLumpFile(lump_file, src());
-    if (!res.Ok()) {
-      res.AppendDetail("\nwhile lumping " + name_);
-      return res;
-    }
   }
 
   const Config* config = context->GetConfig();
 
-  // Prepare template replacement vars.
+  // Compile.
   std::map<std::string, std::string> vars;
-  std::string src_list;
-  std::string obj_list;
-  std::string inc_dirs_str;
-  for (size_t i = 0; i < src().size(); i++) {
-    src_list += " ";
-    src_list += PathJoin(relative_path_to_tree_root, src()[i]);
-    obj_list += " ";
-    obj_list += StripExt(FilenameFilePart(src()[i])) + config->obj_extension();
-  }
-  for (size_t i = 0; i < inc_dirs().size(); i++) {
-    inc_dirs_str += " -I";
-    inc_dirs_str += PathJoin(relative_path_to_tree_root, inc_dirs()[i]);
-  }
-  vars["src_list"] = src_list;
-  vars["obj_list"] = obj_list;
-  vars["basename"] = CanonicalFilePart(name_);
-  vars["inc_dirs"] = inc_dirs_str;
-
-  std::string cmd;
-  res = FillTemplate(config->compile_template(), vars, &cmd);
+  res = PrepareCompileVars(this, config, &vars);
   if (!res.Ok()) {
-    res.AppendDetail("\nwhile preparing compiler command line for " + name_);
     return res;
   }
-
-  res = RunCommand(abs_out_dir, cmd, config->compile_environment());
+  res = DoCompile(this, config, vars);
   if (!res.Ok()) {
-    res.AppendDetail("\nwhile compiling " + name_);
-    res.AppendDetail("\nin directory " + abs_out_dir);
     return res;
   }
 
   // Link.
+  context->Log(StringPrintf("Linking %s\n", name_.c_str()));
+  std::string cmd;
   res = FillTemplate(config->link_template(), vars, &cmd);
   if (!res.Ok()) {
     res.AppendDetail("\nwhile preparing linker command line for " + name_);
     return res;
   }
-  res = RunCommand(abs_out_dir, cmd, config->compile_environment());
+  res = RunCommand(absolute_out_dir(), cmd, config->compile_environment());
   if (!res.Ok()) {
     res.AppendDetail("\nwhile linking " + name_);
-    res.AppendDetail("\nin directory " + abs_out_dir);
+    res.AppendDetail("\nin directory " + absolute_out_dir());
     return res;
   }
 
+  processed_ = true;
   return Res(OK);
 }
