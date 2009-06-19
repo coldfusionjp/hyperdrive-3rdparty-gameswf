@@ -5,6 +5,8 @@
 
 // A gameswf::render_handler that uses SDL & OpenGL
 
+#if TU_USE_SDL == 1
+
 #include <SDL.h>  // for cursor handling & the scanning for extensions.
 #include <SDL_opengl.h>	// for opengl const
 
@@ -1845,6 +1847,7 @@ gameswf::render_handler*	gameswf::create_render_handler_ogl()
 	return new render_handler_ogl;
 }
 
+#endif //TU_USE_SDL
 
 // Local Variables:
 // mode: C++
