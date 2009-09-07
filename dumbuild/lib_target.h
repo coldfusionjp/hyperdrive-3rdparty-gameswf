@@ -16,6 +16,8 @@ class LibTarget : public Target {
 	   const Json::Value& val);
   virtual Res Resolve(Context* context);
   virtual Res Process(const Context* context);
+
+  virtual string GetLinkerArgs(const Context* context) const;
 };
 
 #endif  // LIB_TARGET_H_
