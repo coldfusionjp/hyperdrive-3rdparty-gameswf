@@ -5,15 +5,18 @@
 
 // HTTP implementation of tu_file
 
-#include "base/utility.h"
-#include "base/tu_file.h"
-#include "net/http_client.h"
-#include "net/net_interface_tcp.h"
+#include "precomp.h"
 
-#ifdef _WIN32
-#define snprintf _snprintf
-#endif // _WIN32
+#include "3rdparty/gameswf/src/base/utility.h"
+//#include "3rdparty/gameswf/src/base/tu_file.h"
+#include "3rdparty/gameswf/src/net/http_client.h"
+#include "3rdparty/gameswf/src/net/net_interface_tcp.h"
 
+#ifndef COLDFUSION_GAMESWF
+ #ifdef _WIN32
+  #define snprintf _snprintf
+ #endif // _WIN32
+#endif
 
 http_connection::http_connection() :
 	m_iface(NULL),
@@ -54,24 +57,24 @@ bool http_connection::is_open()
 
 net_socket* http_connection::connect(const char* c_url, int port)
 {
-	char* url = strdup(c_url);
+	char* url = CFstrdup(c_url);
 
 	// get host name from url
 	// find the first '/'
 	int i, n;
-	for (i = 0, n = (int) strlen(url); url[i] != '/' && i < n; i++);
+	for (i = 0, n = (int) CFstrlen(url); url[i] != '/' && i < n; i++);
 	if (i == n)
 	{
 		// '/' is not found
 		fprintf(stderr, "invalid url '%s'\n", url);
-		free(url);
+		cfswf_free(url);
 		return NULL;
 	}
 
 	tu_string uri = url + i;
 	url[i] = 0;
 	tu_string host = url;
-	free(url);
+	cfswf_free(url);
 	url = NULL;
 
 	if (net_init() == false)
@@ -155,9 +158,9 @@ bool http_connection::read_response()
 		printf("%s", s.c_str());
 
 		// set retcode
-		if (strncmp(s.c_str(), "HTTP/", 5) == 0)
+		if (CFstrcmp(s.c_str(), "HTTP/", 5) == 0)
 		{
-			if (strncmp(s.c_str() + 9, "200", 3) == 0)
+			if (CFstrcmp(s.c_str() + 9, "200", 3) == 0)
 			{
 				rc = true;
 			}

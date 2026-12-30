@@ -11,8 +11,8 @@
 #define HTTP_SERVER_PORT 80
 #define HTTP_TIMEOUT 10	// sec
 
-#include "base/container.h"
-#include "net/net_interface_tcp.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/net/net_interface_tcp.h"
 
 // this is used for HTTP connection
 // if connection is going through proxy server

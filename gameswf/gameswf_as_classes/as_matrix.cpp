@@ -3,9 +3,10 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_as_classes/as_matrix.h"
-#include "gameswf/gameswf_as_classes/as_point.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_matrix.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_point.h"
 
 namespace gameswf
 {

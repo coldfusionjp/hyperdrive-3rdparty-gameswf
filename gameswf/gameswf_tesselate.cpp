@@ -113,14 +113,16 @@
 // should probably do FIST-like fallback techniques to limit the
 // damage.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_tesselate.h"
-#include "gameswf/gameswf_types.h"
-#include "base/utility.h"
-#include "base/container.h"
-#include <stdlib.h>
-#include "base/ear_clip_triangulate.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_tesselate.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/container.h"
+//#include <stdlib.h>
+#include "3rdparty/gameswf/src/base/ear_clip_triangulate.h"
 
+using namespace CFMath;
 
 // Useful for debugging.  TODO: make a cleaner interface to this.
 // bool gameswf_tesselate_dump_shape = false;//xxxxxxx
@@ -129,7 +131,7 @@ namespace gameswf
 {
 namespace tesselate
 {
-	// Curve subdivision error tolerance.
+	// TCurve subdivision error tolerance.
 	static float	s_tolerance = 1.0f;
 	static trapezoid_accepter*	s_accepter = NULL;
 
@@ -227,14 +229,11 @@ namespace tesselate
 	}
 
 
-	static int	compare_segment_y(const void* a, const void* b)
+	static sint compare_segment_y(const fill_segment &a, const fill_segment &b)
 	// For sorting segments by m_begin.m_y, and then by height.
 	{
-		const fill_segment*	A = (const fill_segment*) a;
-		const fill_segment*	B = (const fill_segment*) b;
-
-		const float	ay0 = A->m_begin.m_y;
-		const float	by0 = B->m_begin.m_y;
+		const float	ay0 = a.m_begin.m_y;
+		const float	by0 = b.m_begin.m_y;
 
 		if (ay0 < by0)
 		{
@@ -242,8 +241,8 @@ namespace tesselate
 		}
 		else if (ay0 == by0)
 		{
-			const float	ah = A->get_height();
-			const float	bh = B->get_height();
+			const float	ah = a.get_height();
+			const float	bh = b.get_height();
 
 			if (ah < bh)
 			{
@@ -265,14 +264,11 @@ namespace tesselate
 	}
 
 
-	static int	compare_segment_x(const void* a, const void* b)
+	static sint compare_segment_x(const fill_segment &a, const fill_segment &b)
 	// For sorting segments by m_begin.m_x, and then by m_end.m_x.
 	{
-		const fill_segment*	A = (const fill_segment*) a;
-		const fill_segment*	B = (const fill_segment*) b;
-
-		const float	ax0 = A->m_begin.m_x;
-		const float	bx0 = B->m_begin.m_x;
+		const float	ax0 = a.m_begin.m_x;
+		const float	bx0 = b.m_begin.m_x;
 
 		if (ax0 < bx0)
 		{
@@ -280,8 +276,8 @@ namespace tesselate
 		}
 		else if (ax0 == bx0)
 		{
-			const float	ax1 = A->m_end.m_x;
-			const float	bx1 = B->m_end.m_x;
+			const float	ax1 = a.m_end.m_x;
+			const float	bx1 = b.m_end.m_x;
 
 			if (ax1 < bx1)
 			{
@@ -313,10 +309,10 @@ namespace tesselate
 			//
 
 			// sort by begining y (smaller first), then by height (shorter first)
-			qsort(
+			CFCore::quickSort<false>(
 				&s_current_segments[0],
 				s_current_segments.size(),
-				sizeof(s_current_segments[0]),
+//				sizeof(s_current_segments[0]),
 				compare_segment_y);
 		
 			int	base = 0;
@@ -335,10 +331,10 @@ namespace tesselate
 				}
 
 				// sort this first part again by y
-				qsort(
+				CFCore::quickSort<false>(
 					&s_current_segments[base],
 					next_base - base,
-					sizeof(s_current_segments[0]),
+//					sizeof(s_current_segments[0]),
 					compare_segment_y);
 
 				// s_current_segments[base] through s_current_segments[next_base - 1] is all the segs that start at ytop
@@ -413,7 +409,7 @@ namespace tesselate
 		}
 
 		// Sort by x.
-		qsort(&slab[0], slab.size(), sizeof(slab[0]), compare_segment_x);
+		CFCore::quickSort<false>(&slab[0], slab.size(), compare_segment_x);
 
 		// Emit the trapezoids in this slab.
 		if (slab.size() > 0
@@ -540,7 +536,7 @@ namespace tesselate
 		float	qx = (midx + p1x) * 0.5f;
 		float	qy = (midy + p1y) * 0.5f;
 
-		float	dist = fabsf(midx - qx) + fabsf(midy - qy);
+		float	dist = CFabs(midx - qx) + CFabs(midy - qy);
 
 		if (dist < s_tolerance)
 		{
@@ -596,7 +592,7 @@ namespace tesselate
 
 namespace tesselate_new
 {
-	// Curve subdivision error tolerance.
+	// TCurve subdivision error tolerance.
 	static float	s_tolerance = 1.0f;
 	static mesh_accepter*	s_accepter = NULL;
 
@@ -875,7 +871,7 @@ namespace tesselate_new
 		float	qx = (midx + p1x) * 0.5f;
 		float	qy = (midy + p1y) * 0.5f;
 
-		float	dist = fabsf(midx - qx) + fabsf(midy - qy);
+		float	dist = CFabs(midx - qx) + CFabs(midy - qy);
 
 		if (dist < s_tolerance)
 		{

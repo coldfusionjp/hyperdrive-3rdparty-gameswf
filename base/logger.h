@@ -9,7 +9,7 @@
 #ifndef BASE_LOGGER_H
 #define BASE_LOGGER_H
 
-#include "base/container.h"
+#include "3rdparty/gameswf/src/base/container.h"
 
 namespace logger
 {
@@ -23,9 +23,9 @@ namespace logger
 	// Use this to register your own log handler.  If you don't
 	// register a log handler, the logs don't go anywhere.
 	enum log_type {
-		VERBOSE,
-		NORMAL,
-		ERROR,
+		_VERBOSE,
+		_NORMAL,
+		_ERROR,
 	};
 	exported_module void	register_log_callback(void (*callback)(log_type e, const char* message));
 

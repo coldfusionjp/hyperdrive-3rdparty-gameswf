@@ -3,8 +3,11 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_as_classes/as_point.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_point.h"
+
+using namespace CFMath;
 
 namespace gameswf
 {
@@ -90,7 +93,7 @@ namespace gameswf
 		float targeted_length = fn.arg(0).to_float();
 		if (targeted_length != 0.0)
 		{
-			float ratio = targeted_length / sqrtf(point->m_point.m_x * point->m_point.m_x + point->m_point.m_y * point->m_point.m_y);
+			float ratio = targeted_length / CFsqrt(point->m_point.m_x * point->m_point.m_x + point->m_point.m_y * point->m_point.m_y);
 
 			point->m_point.m_x *= ratio;
 			point->m_point.m_y *= ratio;

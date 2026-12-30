@@ -5,8 +5,9 @@
 
 // Triangulation, specialized for floating-point coords.
 
+#include "precomp.h"
 
-#include "base/ear_clip_triangulate_impl.h"
+#include "3rdparty/gameswf/src/base/ear_clip_triangulate_impl.h"
 
 
 namespace ear_clip_triangulate {

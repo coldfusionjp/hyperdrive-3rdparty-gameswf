@@ -5,14 +5,16 @@
 
 // Fill and line style types.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_styles.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_styles.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
 
+using namespace CFMath;
 
 namespace gameswf
 {
@@ -227,7 +229,7 @@ namespace gameswf
 					float	radius = (im->m_height - 1) / 2.0f;
 					float	y = (j - radius) / radius;
 					float	x = (i - radius) / radius;
-					int	ratio = (int) floorf(255.5f * sqrt(x * x + y * y));
+					int	ratio = (int) CFfloor(255.5f * CFsqrt(x * x + y * y));
 					if (ratio > 255)
 					{
 						ratio = 255;
@@ -397,7 +399,7 @@ namespace gameswf
 
 			in->read_uint(5); // Reserved UB[5] Must be 0.
 
-			// If 1, stroke will not be closed if the stroke’s last point
+			// If 1, stroke will not be closed if the strokeâ€™s last point
 			// matches its first point. Flash Player will apply caps instead of a join.
 			m_noclose = in->read_uint(1) == 1 ? true : false;
 

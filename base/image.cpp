@@ -5,15 +5,21 @@
 
 // Handy image utilities for RGB surfaces.
 
-#include "base/image.h"
+#include "precomp.h"
 
-#include "base/container.h"
-#include "base/utility.h"
-#include "base/jpeg.h"
-#include "base/tu_file.h"
-#include <stdlib.h>
+#include "CFFile/DeviceURI.h"
+#include "CFTexture/JPEGLoader.h"
+#include "CFTexture/BitmapRGB888.h"
+
+#include "3rdparty/gameswf/src/base/image.h"
+
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+//#include "base/jpeg.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+//#include "base/tu_file.h"
+//#include <stdlib.h>
 #include <string.h>
-
 
 namespace image
 {
@@ -210,7 +216,7 @@ namespace image
 
 		for (int j = 0, n = m_height; j < n; j++)
 		{
-			if (memcmp(scanline(this, j), scanline(&a, j), m_width))
+			if (CFmemcmp(scanline(this, j), scanline(&a, j), m_width))
 			{
 				// Mismatch.
 				return false;
@@ -242,8 +248,8 @@ namespace image
 	// utility
 	//
 
-
-	void	write_jpeg(tu_file* out, rgb* image, int quality)
+#if 0
+	void	write_jpeg(CFFile::IFile* out, rgb* image, int quality)
 	// Write the given image to the given out stream, in jpeg format.
 	{
 		jpeg::output*	j_out = jpeg::output::create(out, image->m_width, image->m_height, quality);
@@ -254,15 +260,16 @@ namespace image
 
 		delete j_out;
 	}
-
+#endif
 
 	rgb*	read_jpeg(const char* filename)
 	// Create and read a new image from the given filename, if possible.
 	{
-		tu_file	in(filename, "rb");	// file automatically closes when 'in' goes out of scope.
-		if (! in.get_error())
+		CFFile::DeviceURI in(filename, 'r');	// file automatically closes when 'in' goes out of scope.
+		if (in.isOpen() == true)
 		{
-			rgb*	im = read_jpeg(&in);
+			gameswf::stream str(&in);
+			rgb*	im = read_jpeg(&str);
 			return im;
 		}
 		else
@@ -272,9 +279,10 @@ namespace image
 	}
 
 
-	rgb*	read_jpeg(tu_file* in)
+	rgb*	read_jpeg(gameswf::stream *in)
 	// Create and read a new image from the stream.
 	{
+/*
 		jpeg::input*	j_in = jpeg::input::create(in);
 		if (j_in == NULL) return NULL;
 		
@@ -288,32 +296,43 @@ namespace image
 		delete j_in;
 
 		return im;
+*/
+		assert(0); // "untested (but should work)");
+		return read_swf_jpeg2(in);
 	}
 
 
-	rgb*	read_swf_jpeg2(tu_file* in)
+	rgb*	read_swf_jpeg2(gameswf::stream *in)
 	// Create and read a new image from the stream.  Image is in
 	// SWF JPEG2-style format (the encoding tables come first in a
 	// separate "stream" -- otherwise it's just normal JPEG).  The
 	// IJG documentation describes this as "abbreviated" format.
 	{
+/*
 		jpeg::input*	j_in = jpeg::input::create_swf_jpeg2_header_only(in);
 		if (j_in == NULL) return NULL;
 		
 		rgb*	im = read_swf_jpeg2_with_tables(j_in);
 
 		delete j_in;
+*/
 
-		return im;
+		CFTexture::JPEGLoader jpeg;
+
+		if (jpeg.load(nullptr, in, true) == false)
+			return nullptr;
+
+		return read_swf_jpeg2_with_tables(in, &jpeg);
 	}
 
 
-	rgb*	read_swf_jpeg2_with_tables(jpeg::input* j_in)
+	rgb*	read_swf_jpeg2_with_tables(gameswf::stream *in, CFTexture::JPEGLoader *jpegLoader)
 	// Create and read a new image, using a input object that
 	// already has tables loaded.
 	{
-		assert(j_in);
+		assert(jpegLoader);
 
+/*
 		j_in->start_image();
 
 		rgb*	im = image::create_rgb(j_in->get_width(), j_in->get_height());
@@ -323,30 +342,54 @@ namespace image
 		}
 
 		j_in->finish_image();
+*/
+
+		CFTexture::Texture tex;
+
+		if (jpegLoader->load(&tex, in) == false)
+			return nullptr;
+
+		rgb*	im = image::create_rgb(tex.getWidth(), tex.getHeight());
+
+		CFTexture::BitmapRGB888 bitmap(&tex);
+
+		for (uint t = 0; t < tex.getHeight(); t++)
+		{
+			Uint8*	data = scanline(im, t);
+			CFmemcpy(data, bitmap.getScanlinePtr(t), tex.getStride());
+		}
 
 		return im;
 	}
 
 
-	rgba*	read_swf_jpeg3(tu_file* in)
+	rgba*	read_swf_jpeg3(gameswf::stream *in)
 	// For reading SWF JPEG3-style image data, like ordinary JPEG, 
 	// but stores the data in rgba format.
 	{
-		jpeg::input*	j_in = jpeg::input::create_swf_jpeg2_header_only(in);
-		if (j_in == NULL) return NULL;
+		CFTexture::Texture tex;
+		CFTexture::JPEGLoader jpeg;
+
+		if (jpeg.load(&tex, in) == false)
+			return nullptr;
+
+//		jpeg::input*	j_in = jpeg::input::create_swf_jpeg2_header_only(in);
+//		if (j_in == NULL) return NULL;
 		
-		j_in->start_image();
+//		j_in->start_image();
 
-		rgba*	im = image::create_rgba(j_in->get_width(), j_in->get_height());
+		rgba*	im = image::create_rgba(tex.getWidth(), tex.getHeight());
+		Uint8*	line; // = new Uint8[3 * tex.getWidth()];
 
-		Uint8*	line = new Uint8[3*j_in->get_width()];
+		CFTexture::BitmapRGB888 bitmap(&tex);
 
-		for (int y = 0; y < j_in->get_height(); y++) 
+		for (int y = 0; y < tex.getHeight(); y++) 
 		{
-			j_in->read_scanline(line);
+//			j_in->read_scanline(line);
+			line = reinterpret_cast<Uint8 *>(bitmap.getScanlinePtr(y));
 
 			Uint8*	data = scanline(im, y);
-			for (int x = 0; x < j_in->get_width(); x++) 
+			for (int x = 0; x < tex.getWidth(); x++) 
 			{
 				data[4*x+0] = line[3*x+0];
 				data[4*x+1] = line[3*x+1];
@@ -355,44 +398,44 @@ namespace image
 			}
 		}
 
-		delete [] line;
+//		delete [] line;
 
-		j_in->finish_image();
-		delete j_in;
+//		j_in->finish_image();
+//		delete j_in;
 
 		return im;
 	}
 
-
-	void	write_tga(tu_file* out, rgba* im)
+#if 0
+	void	write_tga(CFFile::IFile* out, rgba* im)
 	// Write a 32-bit Targa format bitmap.  Dead simple, no compression.
 	{
-		out->write_byte(0);
-		out->write_byte(0);
-		out->write_byte(2);	/* uncompressed RGB */
-		out->write_le16(0);
-		out->write_le16(0);
-		out->write_byte(0);
-		out->write_le16(0);	/* X origin */
-		out->write_le16(0);	/* y origin */
-		out->write_le16(im->m_width);
-		out->write_le16(im->m_height);
-		out->write_byte(32);	/* 32 bit bitmap */
-		out->write_byte(0);
+		out->writeu8(0);
+		out->writeu8(0);
+		out->writeu8(2);	/* uncompressed RGB */
+		out->writeu16le(0);
+		out->writeu16le(0);
+		out->writeu8(0);
+		out->writeu16le(0);	/* X origin */
+		out->writeu16le(0);	/* y origin */
+		out->writeu16le(im->m_width);
+		out->writeu16le(im->m_height);
+		out->writeu8(32);	/* 32 bit bitmap */
+		out->writeu8(0);
 
 		for (int y = 0; y < im->m_height; y++)
 		{
 			uint8*	p = scanline(im, y);
 			for (int x = 0; x < im->m_width; x++)
 			{
-				out->write_byte(p[x * 4]);
-				out->write_byte(p[x * 4 + 1]);
-				out->write_byte(p[x * 4 + 2]);
-				out->write_byte(p[x * 4 + 3]);
+				out->writeu8(p[x * 4]);
+				out->writeu8(p[x * 4 + 1]);
+				out->writeu8(p[x * 4 + 2]);
+				out->writeu8(p[x * 4 + 3]);
 			}
 		}
 	}
-
+#endif
 
 #if 0
 	SDL_Surface*	create_SDL_Surface(rgb* image)

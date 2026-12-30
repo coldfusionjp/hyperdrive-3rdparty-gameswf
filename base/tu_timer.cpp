@@ -5,9 +5,13 @@
 
 // Utility/profiling timer.
 
+#include "precomp.h"
 
 #include <time.h>	// [ANSI/System V]
-#include "base/tu_timer.h"
+#include "3rdparty/gameswf/src/base/tu_timer.h"
+
+#include "CFOS/Sleep.h"
+#include "CFOS/Time.h"
 
 
 Uint64 tu_timer::get_systime()
@@ -121,7 +125,7 @@ double tu_timer::ticks_to_seconds()
 
 void tu_timer::sleep(int milliseconds)
 {
-	::Sleep(milliseconds);
+	CFOS::Sleep::sleepMsec(milliseconds);
 }
 
 
@@ -171,7 +175,8 @@ double tu_timer::ticks_to_seconds(uint64 ticks)
 
 void tu_timer::sleep(int milliseconds)
 {
-	usleep(milliseconds * 1000);
+//	usleep(milliseconds * 1000);
+	CFOS::Sleep::sleepMsec(milliseconds);
 }
 
 

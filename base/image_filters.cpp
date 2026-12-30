@@ -11,14 +11,16 @@
 // converted from K&R C to C-like C++, changed the interfaces a bit,
 // etc.
 
+#include "precomp.h"
 
-#include "base/image.h"
-#include "base/utility.h"
-#include "base/container.h"
-#include "base/tu_math.h"
+#include "3rdparty/gameswf/src/base/image.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/tu_math.h"
 #include <stdio.h>
 #include <string.h>
 
+using namespace CFMath;
 
 namespace {
 // anonymous namespace to hold local stuff.
@@ -26,8 +28,8 @@ namespace {
 
 inline void* my_calloc(int count, int size)
 {
-	void*	mem = (void*) new char[count * size];
-	memset(mem, 0, count * size);
+	char *mem = new char[count * size];
+	CFmemclr(mem, count * size);
 	return mem;
 }
 
@@ -47,7 +49,7 @@ void	get_row(Uint8* row, image::rgb* image, int x0, int xsize, int y)
 		// clip, then extend.
 		int	extra_pixels = x1 - image->m_width + 1;
 		Uint8*	p = ((Uint8*) image->m_data) + (y * image->m_pitch);
-		memcpy(row, p + x0 * 3, (3 * (image->m_width - x0)));
+		CFmemcpy(row, p + x0 * 3, (3 * (image->m_width - x0)));
 		// repeat last pixel
 		p = p + (image->m_width - 1) * 3;
 		Uint8*	q = row + (image->m_width - x0) * 3;
@@ -61,7 +63,7 @@ void	get_row(Uint8* row, image::rgb* image, int x0, int xsize, int y)
 	}
 	else
 	{
-		memcpy(row, ((Uint8*) image->m_data) + (y * image->m_pitch) + x0 * 3, (3 * xsize));
+		CFmemcpy(row, ((Uint8*) image->m_data) + (y * image->m_pitch) + x0 * 3, (3 * xsize));
 	}
 }
 
@@ -75,7 +77,7 @@ void	get_row(Uint8* row, image::rgba* image, int x0, int xsize, int y)
 		// clip, then extend.
 		int	extra_pixels = x1 - image->m_width + 1;
 		Uint8*	p = ((Uint8*) image->m_data) + (y * image->m_pitch);
-		memcpy(row, p + x0 * 4, (4 * (image->m_width - x0)));
+		CFmemcpy(row, p + x0 * 4, (4 * (image->m_width - x0)));
 		// repeat last pixel
 		p = p + (image->m_width - 1) * 4;
 		Uint8*	q = row + (image->m_width - x0) * 4;
@@ -90,7 +92,7 @@ void	get_row(Uint8* row, image::rgba* image, int x0, int xsize, int y)
 	}
 	else
 	{
-		memcpy(row, ((Uint8*) image->m_data) + (y * image->m_pitch) + x0 * 4, (4 * xsize));
+		CFmemcpy(row, ((Uint8*) image->m_data) + (y * image->m_pitch) + x0 * 4, (4 * xsize));
 	}
 }
 
@@ -405,8 +407,8 @@ void	resample(image::rgb* out, int out_x0, int out_y0, int out_x1, int out_y1,
 	assert(in_width > 0);
 	assert(in_height > 0);
 
-	int	in_window_w = int(ceilf(in_x1) - floorf(in_x0) + 1);
-	int	in_window_h = int(ceilf(in_y1) - floorf(in_y0) + 1);
+	int	in_window_w = int(CFceil(in_x1) - CFfloor(in_x0) + 1);
+	int	in_window_h = int(CFceil(in_y1) - CFfloor(in_y0) + 1);
 
 	/* create intermediate image to hold horizontal zoom */
 	tmp = image::create_rgb(out_width, in_window_h);
@@ -426,8 +428,8 @@ void	resample(image::rgb* out, int out_x0, int out_y0, int out_x1, int out_y1,
 			contrib[i].resize(0);
 
 			center = (float) i / xscale;
-			left = int(ceilf(center - width));
-			right = int(floorf(center + width));
+			left = int(CFceil(center - width));
+			right = int(CFfloor(center + width));
 			for (j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight / fscale) / fscale;
@@ -439,8 +441,8 @@ void	resample(image::rgb* out, int out_x0, int out_y0, int out_x1, int out_y1,
 		for (i = 0; i < tmp->m_width; ++i) {
 			contrib[i].resize(0);
 			center = (float) i / xscale;
-			left = int(ceilf(center - support));
-			right = int(floorf(center + support));
+			left = int(CFceil(center - support));
+			right = int(CFfloor(center + support));
 			for(j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight);
@@ -453,7 +455,7 @@ void	resample(image::rgb* out, int out_x0, int out_y0, int out_x1, int out_y1,
 	/* apply filter to zoom horizontally from src to tmp */
 	raster = (Uint8*) my_calloc(in_window_w, 3);
 	for (k = 0; k < tmp->m_height; ++k) {
-		get_row(raster, in, int(floorf(in_x0)), in_window_w, k);
+		get_row(raster, in, int(CFfloor(in_x0)), in_window_w, k);
 		for (i = 0; i < tmp->m_width; ++i) {
 			float	red = 0.0f;
 			float	green = 0.0f;
@@ -478,8 +480,8 @@ void	resample(image::rgb* out, int out_x0, int out_y0, int out_x1, int out_y1,
 			contrib[i].resize(0);
 
 			center = (float) i / yscale;
-			left = int(ceilf(center - width));
-			right = int(floorf(center + width));
+			left = int(CFceil(center - width));
+			right = int(CFfloor(center + width));
 			for (j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight / fscale) / fscale;
@@ -491,8 +493,8 @@ void	resample(image::rgb* out, int out_x0, int out_y0, int out_x1, int out_y1,
 		for (i = 0; i < out_height; ++i) {
 			contrib[i].resize(0);
 			center = (float) i / yscale;
-			left = int(ceilf(center - support));
-			right = int(floorf(center + support));
+			left = int(CFceil(center - support));
+			right = int(CFfloor(center + support));
 			for(j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight);
@@ -570,8 +572,8 @@ void	resample(image::rgba* out, int out_x0, int out_y0, int out_x1, int out_y1,
 	assert(in_width > 0);
 	assert(in_height > 0);
 
-	int	in_window_w = int(ceilf(in_x1) - floorf(in_x0) + 1);
-	int	in_window_h = int(ceilf(in_y1) - floorf(in_y0) + 1);
+	int	in_window_w = int(CFceil(in_x1) - CFfloor(in_x0) + 1);
+	int	in_window_h = int(CFceil(in_y1) - CFfloor(in_y0) + 1);
 
 	/* create intermediate image to hold horizontal zoom */
 	tmp = image::create_rgba(out_width, in_window_h);
@@ -591,8 +593,8 @@ void	resample(image::rgba* out, int out_x0, int out_y0, int out_x1, int out_y1,
 			contrib[i].resize(0);
 
 			center = (float) i / xscale;
-			left = int(ceilf(center - width));
-			right = int(floorf(center + width));
+			left = int(CFceil(center - width));
+			right = int(CFfloor(center + width));
 			for (j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight / fscale) / fscale;
@@ -604,8 +606,8 @@ void	resample(image::rgba* out, int out_x0, int out_y0, int out_x1, int out_y1,
 		for (i = 0; i < tmp->m_width; ++i) {
 			contrib[i].resize(0);
 			center = (float) i / xscale;
-			left = int(ceilf(center - support));
-			right = int(floorf(center + support));
+			left = int(CFceil(center - support));
+			right = int(CFfloor(center + support));
 			for(j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight);
@@ -618,7 +620,7 @@ void	resample(image::rgba* out, int out_x0, int out_y0, int out_x1, int out_y1,
 	/* apply filter to zoom horizontally from src to tmp */
 	raster = (Uint8*) my_calloc(in_window_w, 4);
 	for (k = 0; k < tmp->m_height; ++k) {
-		get_row(raster, in, int(floorf(in_x0)), in_window_w, k);
+		get_row(raster, in, int(CFfloor(in_x0)), in_window_w, k);
 		for (i = 0; i < tmp->m_width; ++i) {
 			float	red = 0.0f;
 			float	green = 0.0f;
@@ -645,8 +647,8 @@ void	resample(image::rgba* out, int out_x0, int out_y0, int out_x1, int out_y1,
 			contrib[i].resize(0);
 
 			center = (float) i / yscale;
-			left = int(ceilf(center - width));
-			right = int(floorf(center + width));
+			left = int(CFceil(center - width));
+			right = int(CFfloor(center + width));
 			for (j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight / fscale) / fscale;
@@ -658,8 +660,8 @@ void	resample(image::rgba* out, int out_x0, int out_y0, int out_x1, int out_y1,
 		for (i = 0; i < out_height; ++i) {
 			contrib[i].resize(0);
 			center = (float) i / yscale;
-			left = int(ceilf(center - support));
-			right = int(floorf(center + support));
+			left = int(CFceil(center - support));
+			right = int(CFfloor(center + support));
 			for(j = left; j <= right; ++j) {
 				weight = center - (float) j;
 				weight = (*filter_function)(weight);
@@ -724,8 +726,8 @@ void	zoom(image_base* src, image_base* dst)
 	sy = (int) (65536.0 * (float) (src->m_height - 1) / (float) dst->m_height);
 
   /* Allocate memory for row increments */
-  sax = (int*) malloc ((dst->m_width + 1) * sizeof (Uint32));
-  say = (int*) malloc ((dst->m_height + 1) * sizeof (Uint32));
+  sax = (int*) cfswf_malloc ((dst->m_width + 1) * sizeof (Uint32));
+  say = (int*) cfswf_malloc ((dst->m_height + 1) * sizeof (Uint32));
 
   /* Precalculate row increments */
   csx = 0;
@@ -803,8 +805,8 @@ void	zoom(image_base* src, image_base* dst)
 	}
 
   /* Remove temp arrays */
-  free (sax);
-  free (say);
+  cfswf_free (sax);
+  cfswf_free (say);
 }
 
 

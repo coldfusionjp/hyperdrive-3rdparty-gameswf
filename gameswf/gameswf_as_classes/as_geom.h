@@ -6,7 +6,7 @@
 #ifndef GAMESWF_AS_GEOM_H
 #define GAMESWF_AS_GEOM_H
 
-#include "gameswf/gameswf_action.h"	// for as_object
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
 
 namespace gameswf
 {

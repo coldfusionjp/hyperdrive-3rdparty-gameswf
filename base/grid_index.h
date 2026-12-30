@@ -9,8 +9,8 @@
 #define GRID_INDEX_H
 
 
-#include "base/tu_config.h"
-#include "base/container.h"
+#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "3rdparty/gameswf/src/base/container.h"
 
 
 //
@@ -47,33 +47,33 @@ struct index_box
 	index_box() {}
 	index_box(coord_t min_max_x, coord_t min_max_y)
 		:
-		min(min_max_x, min_max_y),
-		max(min_max_x, min_max_y)
+		_min(min_max_x, min_max_y),
+		_max(min_max_x, min_max_y)
 	{
 	}
 	index_box(const index_point<coord_t>& min_max_in)
 		:
-		min(min_max_in),
-		max(min_max_in)
+		_min(min_max_in),
+		_max(min_max_in)
 	{
 	}
 	index_box(const index_point<coord_t>& min_in, const index_point<coord_t>& max_in)
 		:
-		min(min_in),
-		max(max_in)
+		_min(min_in),
+		_max(max_in)
 	{
 	}
 
-	const index_point<coord_t>& get_min() const { return min; }
-	const index_point<coord_t>& get_max() const { return max; }
+	const index_point<coord_t>& get_min() const { return _min; }
+	const index_point<coord_t>& get_max() const { return _max; }
 	
-	coord_t	get_width() const { return max.x - min.x; }
-	coord_t	get_height() const { return max.y - min.y; }
+	coord_t	get_width() const { return _max.x - _min.x; }
+	coord_t	get_height() const { return _max.y - _min.y; }
 
 	void set_to_point(coord_t x, coord_t y)
 	{
-		min.x = x; min.y = y;
-		max.x = x; max.y = y;
+		_min.x = x; _min.y = y;
+		_max.x = x; _max.y = y;
 	}
 	void set_to_point(const index_point<coord_t>& loc) {
 		set_to_point(loc.x, loc.y);
@@ -81,10 +81,10 @@ struct index_box
 	
 	void expand_to_enclose(coord_t x, coord_t y)
 	{
-		if (x < min.x) min.x = x;
-		if (y < min.y) min.y = y;
-		if (x > max.x) max.x = x;
-		if (y > max.y) max.y = y;
+		if (x < _min.x) _min.x = x;
+		if (y < _min.y) _min.y = y;
+		if (x > _max.x) _max.x = x;
+		if (y > _max.y) _max.y = y;
 	}
 	
 	void	expand_to_enclose(const index_point<coord_t>& loc)
@@ -94,7 +94,7 @@ struct index_box
 
 	bool	contains_point(const index_point<coord_t>& loc) const
 	{
-		if (loc.x >= min.x && loc.x <= max.x && loc.y >= min.y && loc.y <= max.y)
+		if (loc.x >= _min.x && loc.x <= _max.x && loc.y >= _min.y && loc.y <= _max.y)
 		{
 			return true;
 		}
@@ -105,8 +105,8 @@ struct index_box
 	}
 
 //data:
-	index_point<coord_t>	min;
-	index_point<coord_t>	max;
+	index_point<coord_t>	_min;
+	index_point<coord_t>	_max;
 };
 
 
@@ -134,7 +134,7 @@ void grid_index_pick_good_grid_size(
 		float	area = float(width) * float(height);
 		if (area > 0)
 		{
-			float	sqrt_n = sqrt((float) item_count_estimate);
+			float	sqrt_n = CFMath::CFsqrt((float) item_count_estimate);
 			float	w = width * width / area * grid_scale;
 			float	h = height * height / area * grid_scale;
 			*x_cells = int(w * sqrt_n);
@@ -184,12 +184,12 @@ struct grid_index_point
 		m_y_cells(y_cells)
 	{
 		assert(x_cells > 0 && y_cells > 0);
-		assert(bound.min.x <= bound.max.x);
-		assert(bound.min.y <= bound.max.y);
+		assert(bound._min.x <= bound._max.x);
+		assert(bound._min.y <= bound._max.y);
 
 		// Allocate the grid.
 		m_grid = new grid_entry_t*[x_cells * y_cells];
-		memset(&m_grid[0], 0, sizeof(grid_entry_t*) * x_cells * y_cells);
+		CFmemclr(&m_grid[0], sizeof(grid_entry_t*) * x_cells * y_cells);
 	}
 
 	grid_index_point(grid_index_autosize p, const box_t& bound, int item_count_estimate, float grid_scale = 0.707f)
@@ -199,12 +199,12 @@ struct grid_index_point
 		grid_index_pick_good_grid_size(&m_x_cells, &m_y_cells, bound, item_count_estimate, grid_scale);
 		
 		assert(m_x_cells > 0 && m_y_cells > 0);
-		assert(bound.min.x <= bound.max.x);
-		assert(bound.min.y <= bound.max.y);
+		assert(bound._min.x <= bound._max.x);
+		assert(bound._min.y <= bound._max.y);
 
 		// Allocate the grid.
 		m_grid = new grid_entry_t*[m_x_cells * m_y_cells];
-		memset(&m_grid[0], 0, sizeof(grid_entry_t*) * m_x_cells * m_y_cells);
+		CFmemclr(&m_grid[0], sizeof(grid_entry_t*) * m_x_cells * m_y_cells);
 	}
 
 	
@@ -272,11 +272,11 @@ struct grid_index_point
 
 			// Done with current cell; go to next cell.
 			m_current_cell_x++;
-			while (m_current_cell_y <= m_query_cells.max.y)
+			while (m_current_cell_y <= m_query_cells._max.y)
 			{
 				for (;;)
 				{
-					if (m_current_cell_x > m_query_cells.max.x)
+					if (m_current_cell_x > m_query_cells._max.x)
 					{
 						break;
 					}
@@ -290,12 +290,12 @@ struct grid_index_point
 
 					m_current_cell_x++;
 				}
-				m_current_cell_x = m_query_cells.min.x;
+				m_current_cell_x = m_query_cells._min.x;
 				m_current_cell_y++;
 			}
 
-			assert(m_current_cell_x == m_query_cells.min.x);
-			assert(m_current_cell_y == m_query_cells.max.y + 1);
+			assert(m_current_cell_x == m_query_cells._min.x);
+			assert(m_current_cell_y == m_query_cells._max.y + 1);
 
 			// No more valid cells.
 			assert(at_end());
@@ -332,14 +332,14 @@ struct grid_index_point
 		iterator	it;
 		it.m_index = this;
 		it.m_query = q;
-		it.m_query_cells.min = get_containing_cell_clamped(q.min);
-		it.m_query_cells.max = get_containing_cell_clamped(q.max);
+		it.m_query_cells._min = get_containing_cell_clamped(q._min);
+		it.m_query_cells._max = get_containing_cell_clamped(q._max);
 
-		assert(it.m_query_cells.min.x <= it.m_query_cells.max.x);
-		assert(it.m_query_cells.min.y <= it.m_query_cells.max.y);
+		assert(it.m_query_cells._min.x <= it.m_query_cells._max.x);
+		assert(it.m_query_cells._min.y <= it.m_query_cells._max.y);
 
-		it.m_current_cell_x = it.m_query_cells.min.x;
-		it.m_current_cell_y = it.m_query_cells.min.y;
+		it.m_current_cell_x = it.m_query_cells._min.x;
+		it.m_current_cell_y = it.m_query_cells._min.y;
 		it.m_current_entry = get_cell(it.m_current_cell_x, it.m_current_cell_y);
 
 		// Make sure iterator starts valid.
@@ -450,8 +450,8 @@ private:
 	// Get the indices of the cell that contains the given point.
 	{
 		index_point<int>	ip;
-		ip.x = int(((p.x - m_bound.min.x) * coord_t(m_x_cells)) / (m_bound.max.x - m_bound.min.x));
-		ip.y = int(((p.y - m_bound.min.y) * coord_t(m_y_cells)) / (m_bound.max.y - m_bound.min.y));
+		ip.x = int(((p.x - m_bound._min.x) * coord_t(m_x_cells)) / (m_bound._max.x - m_bound._min.x));
+		ip.y = int(((p.y - m_bound._min.y) * coord_t(m_y_cells)) / (m_bound._max.y - m_bound._min.y));
 
 		// Clamp.
 		if (ip.x < 0) ip.x = 0;
@@ -504,8 +504,8 @@ struct grid_index_box
 		m_query_id(0)
 	{
 		assert(x_cells > 0 && y_cells > 0);
-		assert(bound.min.x <= bound.max.x);
-		assert(bound.min.y <= bound.max.y);
+		assert(bound._min.x <= bound._max.x);
+		assert(bound._min.y <= bound._max.y);
 
 		// Allocate the grid.
 		m_grid = new array<grid_entry_t*>[x_cells * y_cells];
@@ -525,8 +525,8 @@ struct grid_index_box
 		grid_index_pick_good_grid_size(&m_x_cells, &m_y_cells, bound, item_count_estimate, grid_scale);
 		
 		assert(m_x_cells > 0 && m_y_cells > 0);
-		assert(bound.min.x <= bound.max.x);
-		assert(bound.min.y <= bound.max.y);
+		assert(bound._min.x <= bound._max.x);
+		assert(bound._min.y <= bound._max.y);
 		m_grid = new array<grid_entry_t*>[m_x_cells * m_y_cells];
 	}
 
@@ -591,11 +591,11 @@ struct grid_index_box
 
 			// Done with current cell; go to next cell.
 			m_current_cell_x++;
-			while (m_current_cell_y <= m_query_cells.max.y)
+			while (m_current_cell_y <= m_query_cells._max.y)
 			{
 				for (;;)
 				{
-					if (m_current_cell_x > m_query_cells.max.x)
+					if (m_current_cell_x > m_query_cells._max.x)
 					{
 						break;
 					}
@@ -608,12 +608,12 @@ struct grid_index_box
 
 					m_current_cell_x++;
 				}
-				m_current_cell_x = m_query_cells.min.x;
+				m_current_cell_x = m_query_cells._min.x;
 				m_current_cell_y++;
 			}
 
-			assert(m_current_cell_x == m_query_cells.min.x);
-			assert(m_current_cell_y == m_query_cells.max.y + 1);
+			assert(m_current_cell_x == m_query_cells._min.x);
+			assert(m_current_cell_y == m_query_cells._max.y + 1);
 
 			// No more valid cells.
 			assert(at_end());
@@ -703,14 +703,14 @@ struct grid_index_box
 		iterator	it;
 		it.m_index = this;
 		it.m_query = q;
-		it.m_query_cells.min = get_containing_cell_clamped(q.min);
-		it.m_query_cells.max = get_containing_cell_clamped(q.max);
+		it.m_query_cells._min = get_containing_cell_clamped(q._min);
+		it.m_query_cells._max = get_containing_cell_clamped(q._max);
 
-		assert(it.m_query_cells.min.x <= it.m_query_cells.max.x);
-		assert(it.m_query_cells.min.y <= it.m_query_cells.max.y);
+		assert(it.m_query_cells._min.x <= it.m_query_cells._max.x);
+		assert(it.m_query_cells._min.y <= it.m_query_cells._max.y);
 
-		it.m_current_cell_x = it.m_query_cells.min.x;
-		it.m_current_cell_y = it.m_query_cells.min.y;
+		it.m_current_cell_x = it.m_query_cells._min.x;
+		it.m_current_cell_y = it.m_query_cells._min.y;
 
 		it.advance();	// find first valid entry.
 
@@ -758,9 +758,9 @@ struct grid_index_box
 		// Find and remove the entry from all cells that it overlaps with.
 		index_box<int>	ib = get_containing_cells_clamped(entry->bound);
 		
-		for (int iy = ib.min.y; iy <= ib.max.y; iy++)
+		for (int iy = ib._min.y; iy <= ib._max.y; iy++)
 		{
-			for (int ix = ib.min.x; ix <= ib.max.x; ix++)
+			for (int ix = ib._min.x; ix <= ib._max.x; ix++)
 			{
 				array<grid_entry_t*>*	cell_array = get_cell(ix, iy);
 
@@ -836,8 +836,8 @@ private:
 	// Get the indices of the cell that contains the given point.
 	{
 		index_point<int>	ip;
-		ip.x = int(((p.x - m_bound.min.x) * coord_t(m_x_cells)) / (m_bound.max.x - m_bound.min.x));
-		ip.y = int(((p.y - m_bound.min.y) * coord_t(m_y_cells)) / (m_bound.max.y - m_bound.min.y));
+		ip.x = int(((p.x - m_bound._min.x) * coord_t(m_x_cells)) / (m_bound._max.x - m_bound._min.x));
+		ip.y = int(((p.y - m_bound._min.y) * coord_t(m_y_cells)) / (m_bound._max.y - m_bound._min.y));
 
 		// Clamp.
 		if (ip.x < 0) ip.x = 0;
@@ -851,7 +851,7 @@ private:
 	index_box<int>	get_containing_cells_clamped(const box_t& p) const
 	// Get the indices of the cell that contains the given point.
 	{
-		index_box<int>	ib(get_containing_cell_clamped(p.min), get_containing_cell_clamped(p.max));
+		index_box<int>	ib(get_containing_cell_clamped(p._min), get_containing_cell_clamped(p._max));
 		return ib;
 	}
 

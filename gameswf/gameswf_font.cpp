@@ -5,16 +5,16 @@
 
 // A font type for gameswf.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_font.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_shape.h"
-#include "gameswf/gameswf_movie_def.h"
-#include "gameswf/gameswf_freetype.h"
-#include "base/tu_file.h"
-
+#include "3rdparty/gameswf/src/gameswf/gameswf_font.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_shape.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_freetype.h"
+//#include "3rdparty/gameswf/src/base/tu_file.h"
 
 namespace gameswf
 {
@@ -380,7 +380,7 @@ namespace gameswf
 	}
 
 
-	void	font::output_cached_data(tu_file* out, const cache_options& options)
+	void	font::output_cached_data(CFFile::IFile* out, const cache_options& options)
 	// Dump our cached data into the given stream.
 	{
 // @@ Disabled.  Need to fix input_cached_data, so that it has a
@@ -402,7 +402,7 @@ namespace gameswf
 	}
 
 	
-	void	font::input_cached_data(tu_file* in)
+	void	font::input_cached_data(CFFile::IFile* in)
 	// Read our cached data from the given stream.
 	{
 // @@ Disable.  See comment in output_cached_data().

@@ -10,14 +10,16 @@
 // http://sswf.sourceforge.net/SWFalexref.html
 // http://www.openswf.org
 
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_sprite_def.h"
-#include "gameswf/gameswf_sprite.h"
-#include "gameswf/gameswf_as_sprite.h"
-#include "gameswf/gameswf_text.h"
-#include "gameswf/gameswf_as_classes/as_string.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_sprite.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_text.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
 
 namespace gameswf
 {
@@ -48,7 +50,7 @@ namespace gameswf
 		
 		// Initialize the flags for init action executed.
 		m_init_actions_executed.resize(m_def->get_frame_count());
-		memset(&m_init_actions_executed[0], 0,
+		CFmemclr(&m_init_actions_executed[0],
 			sizeof(m_init_actions_executed[0]) * m_init_actions_executed.size());
 
 		get_heap()->set(this, false);
@@ -1492,11 +1494,11 @@ namespace gameswf
 
 	void	sprite_instance::dump()
 	{
-		printf("*** dump of sprite 0x%p ***\n", this);
+		CFLOG("*** dump of sprite 0x%p ***\n", this);
 		as_object::dump();
-		printf("*** dump of sprite displaylist ***\n");
+		CFLOG("*** dump of sprite displaylist ***\n");
 		m_display_list.dump();
-		printf("*** end of sprite dump ***\n");
+		CFLOG("*** end of sprite dump ***\n");
 	}
 
 	character_def*	sprite_instance::find_exported_resource(const tu_string& symbol)

@@ -5,40 +5,41 @@
 
 // Implementation and helpers for SWF actions.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_movie_def.h"
-#include "gameswf/gameswf_timers.h"
-#include "gameswf/gameswf_sprite.h"
-#include "gameswf/gameswf_function.h"
-#include "gameswf/gameswf_freetype.h"
-#include "gameswf/gameswf_as_sprite.h"
-#include "base/tu_random.h"
-#include "base/tu_timer.h"
-#include "base/tu_loadlib.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_timers.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_freetype.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_sprite.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
+#include "3rdparty/gameswf/src/base/tu_timer.h"
+//#include "3rdparty/gameswf/src/base/tu_loadlib.h"
 
 // action script classes
-#include "gameswf/gameswf_as_classes/as_array.h"
-#include "gameswf/gameswf_as_classes/as_sound.h"
-#include "gameswf/gameswf_as_classes/as_key.h"
-#include "gameswf/gameswf_as_classes/as_math.h"
-#include "gameswf/gameswf_as_classes/as_mcloader.h"
-#include "gameswf/gameswf_as_classes/as_netstream.h"
-#include "gameswf/gameswf_as_classes/as_netconnection.h"
-#include "gameswf/gameswf_as_classes/as_textformat.h"
-#include "gameswf/gameswf_as_classes/as_string.h"
-#include "gameswf/gameswf_as_classes/as_color.h"
-#include "gameswf/gameswf_as_classes/as_date.h"
-#include "gameswf/gameswf_as_classes/as_xmlsocket.h"
-#include "gameswf/gameswf_as_classes/as_loadvars.h"
-#include "gameswf/gameswf_as_classes/as_flash.h"
-#include "gameswf/gameswf_as_classes/as_broadcaster.h"
-#include "gameswf/gameswf_as_classes/as_selection.h"
-#include "gameswf/gameswf_as_classes/as_number.h"
-#include "gameswf/gameswf_as_classes/as_boolean.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_array.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_sound.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_key.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_math.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_mcloader.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_netstream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_netconnection.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_textformat.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_color.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_date.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_xmlsocket.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_loadvars.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_flash.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_broadcaster.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_selection.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_number.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_boolean.h"
 
 // NOTES:
 //
@@ -81,6 +82,7 @@
 // Number.MAX_VALUE, Number.MIN_VALUE
 // String.fromCharCode()
 
+using namespace CFMath;
 
 namespace gameswf
 {
@@ -95,6 +97,7 @@ namespace gameswf
 	bool	s_inited = false;
 	smart_ptr<as_object>	s_global;
 	fscommand_callback	s_fscommand_handler = NULL;
+	void *s_fscommand_arg;
 	Uint64 s_start_time = 0;
 
 	static heap s_heap;
@@ -108,6 +111,7 @@ namespace gameswf
 
 	const char* get_gameswf_version() {	return s_gameswf_version.c_str(); }
 
+#ifndef COLDFUSION_GAMESWF
 	// for cashed shared library
 	static string_hash<tu_loadlib*> s_shared_libs;
 	void clear_shared_libs()
@@ -119,11 +123,13 @@ namespace gameswf
 		}
 		s_shared_libs.clear();
 	}
+#endif
 
-	void	register_fscommand_callback(fscommand_callback handler)
+	void	register_fscommand_callback(fscommand_callback handler, void *arg)
 	// External interface.
 	{
 		s_fscommand_handler = handler;
+		s_fscommand_arg = arg;
 	}
 
 	as_object* get_global()
@@ -914,7 +920,7 @@ namespace gameswf
 	//
 
 	// Disassemble one instruction to the log.
-	static void	log_disasm(const unsigned char* instruction_data);
+	static void	log_disasm(const Uint8* instruction_data);
 
 	action_buffer::action_buffer()
 		:
@@ -942,11 +948,14 @@ namespace gameswf
 				int	length = in->read_u16();
 				m_buffer.push_back(length & 0x0FF);
 				m_buffer.push_back((length >> 8) & 0x0FF);
+
+				u8 *buf = new u8[length];
+				in->read_buf(buf, length);
+
 				for (int i = 0; i < length; i++)
-				{
-					unsigned char	b = in->read_u8();
-					m_buffer.push_back(b);
-				}
+					m_buffer.push_back(buf[i]);
+
+				delete []buf;
 			}
 
 			IF_VERBOSE_ACTION(log_msg("%4d\t", pc); log_disasm(&m_buffer[instruction_start]); );
@@ -1094,7 +1103,7 @@ namespace gameswf
 						const array<as_value>& params)
 	// loads user defined class from DLL / shared library
 	{
-
+#ifndef COLDFUSION_GAMESWF
 		tu_loadlib* lib = NULL;
 		if (s_shared_libs.get(classname, &lib) == false)
 		{
@@ -1112,7 +1121,7 @@ namespace gameswf
 		{
 			return (module_init)(params);
 		}
-
+#endif
 		return NULL;
 	}
 	
@@ -1713,7 +1722,7 @@ namespace gameswf
 					double	x = env->pop().to_number();
 					if (y != 0)
 					{
-						result.set_double(fmod(x, y));
+						result.set_double(CFmod(x, y));
 					}
 					env->push(result);
 					break;
@@ -1796,11 +1805,11 @@ namespace gameswf
 				}
 				case 0x43:	// declare object
 				{
-				// Pops elems off of the stack. Pops [value1, name1, …, valueN, nameN] off the stack.
+				// Pops elems off of the stack. Pops [value1, name1, ÂE valueN, nameN] off the stack.
 				// It does the following:
 				// 1 Pops the number of initial properties from the stack.
 				// 2 Initializes the object as a ScriptObject.
-				// 3 Sets the object type to “Object”.
+				// 3 Sets the object type to â€œObjectÂE
 				// 4 Pops each initial property off the stack. For each initial property, the value of the property is
 				// popped off the stack, then the name of the property is popped off the stack. The name of the
 				// property is converted to a string. The value may be of any type.				{
@@ -1820,7 +1829,7 @@ namespace gameswf
 				}
 				case 0x44:	// type of
 				{
-					env->top(0).set_string(env->top(0).typeof());
+					env->top(0).set_string(env->top(0).typeof_());
 					break;
 				}
 				case 0x45:	// get target
@@ -2047,9 +2056,9 @@ namespace gameswf
 				// 4 Executes the method call.
 				// 5 Pushes the newly constructed object to the stack. 
 				// Note, if there is no appropriate return value (i.e: the function does not have
-				// a “return” statement), a “push undefined” is generated by the
+				// a â€œreturnÂEstatement), a â€œpush undefinedÂEis generated by the
 				// compiler and is pushed to the stack. 
-				// The “undefined” return value should be popped off the stack.
+				// The â€œundefinedÂEreturn value should be popped off the stack.
 
 					as_value	constructor = env->pop();
 					as_object*	obj = env->pop().to_object();
@@ -2223,17 +2232,17 @@ namespace gameswf
 
 					// Two strings as args.
 					const char*	url = (const char*) &(m_buffer[pc + 3]);
-					int	url_len = int(strlen(url));
+					int	url_len = int(CFstrlen(url));
 					const char*	target = (const char*) &(m_buffer[pc + 3 + url_len + 1]);
 
 					// If the url starts with "FSCommand:", then this is
 					// a message for the host app.
-					if (strncmp(url, "FSCommand:", 10) == 0)
+					if (CFstrcmp(url, "FSCommand:", 10) == 0)
 					{
 						if (s_fscommand_handler)
 						{
 							// Call into the app.
-							(*s_fscommand_handler)(env->get_target()->get_root_movie(), url + 10, target);
+							(*s_fscommand_handler)(env->get_target()->get_root_movie(), url + 10, target, s_fscommand_arg);
 						}
 					}
 					else
@@ -2341,7 +2350,7 @@ namespace gameswf
 							( existing_function = cast_to<as_s_function>(value.to_object())))
 						{
 							if( existing_function->m_action_buffer.m_buffer.size() == m_buffer.size()
-								&& !memcmp( &existing_function->m_action_buffer.m_buffer[0], &m_buffer[0], m_buffer.size() )
+								&& !CFmemcmp( &existing_function->m_action_buffer.m_buffer[0], &m_buffer[0], m_buffer.size() )
 								&& existing_function->m_start_pc == next_pc )
 							{ 
 								function_exists = true;
@@ -2418,7 +2427,7 @@ namespace gameswf
 						{
 							i++;
 							// @@ security: watch out for possible missing terminator here!
-							i += (int) strlen((const char*) &m_buffer[i]) + 1;
+							i += (int) CFstrlen((const char*) &m_buffer[i]) + 1;
 						}
 
 						// Skip the length of the actual function code.
@@ -2457,7 +2466,7 @@ namespace gameswf
 						{
 							// string
 							const char*	str = (const char*) &m_buffer[3 + i];
-							i += int(strlen(str)) + 1;
+							i += int(CFstrlen(str)) + 1;
 							env->push(str);
 
 							IF_VERBOSE_ACTION(log_msg("-------------- pushed '%s'\n", str));
@@ -2471,7 +2480,7 @@ namespace gameswf
 							} u;
 							compiler_assert(sizeof(u) == sizeof(u.i));
 
-							memcpy(&u.i, &m_buffer[3 + i], 4);
+							CFmemcpy(&u.i, &m_buffer[3 + i], 4);
 							u.i = swap_le32(u.i);
 							i += 4;
 
@@ -2545,8 +2554,8 @@ namespace gameswf
 							} u;
 							compiler_assert(sizeof(u) == sizeof(u.i));
 
-							memcpy(&u.sub.hi, &m_buffer[3 + i], 4);
-							memcpy(&u.sub.lo, &m_buffer[3 + i + 4], 4);
+							CFmemcpy(&u.sub.hi, &m_buffer[3 + i], 4);
+							CFmemcpy(&u.sub.lo, &m_buffer[3 + i + 4], 4);
 							u.i = swap_le64(u.i);
 							i += 8;
 
@@ -2630,12 +2639,12 @@ namespace gameswf
 
 					// If the url starts with "FSCommand:", then this is
 					// a message for the host app.
-					if (strncmp(url, "FSCommand:", 10) == 0)
+					if (CFstrcmp(url, "FSCommand:", 10) == 0)
 					{
 						if (s_fscommand_handler)
 						{
 							// Call into the app.
-							(*s_fscommand_handler)(env->get_target()->get_root_movie(), url + 10, target);
+							(*s_fscommand_handler)(env->get_target()->get_root_movie(), url + 10, target, s_fscommand_arg);
 						}
 					}
 					else
@@ -2667,7 +2676,7 @@ namespace gameswf
 							&& ( existing_function = cast_to<as_s_function>(value.to_object())))
 						{
 							if( existing_function->m_action_buffer.m_buffer.size() == m_buffer.size()
-								&& !memcmp( &existing_function->m_action_buffer.m_buffer[0], &m_buffer[0], m_buffer.size() )
+								&& !CFmemcmp( &existing_function->m_action_buffer.m_buffer[0], &m_buffer[0], m_buffer.size() )
 								&& existing_function->m_start_pc == next_pc )
 							{ 
 								function_exists = true;
@@ -2728,7 +2737,7 @@ namespace gameswf
 						for (int n = 0; n < nargs; n++)
 						{
 							// @@ security: watch out for possible missing terminator here!
-							i += (int) strlen((const char*) &m_buffer[i]) + 1;
+							i += (int) CFstrlen((const char*) &m_buffer[i]) + 1;
 						}
 
 						// Get the length of the actual function code.
@@ -2902,11 +2911,11 @@ namespace gameswf
 	//
 
 
-#define COMPILE_DISASM 1
+#define COMPILE_DISASM 0
 
 #ifndef COMPILE_DISASM
 
-	void	log_disasm(const unsigned char* instruction_data)
+	void	log_disasm(const Uint8* instruction_data)
 	// No disassembler in this version...
 	{
 		log_msg("<no disasm>\n");
@@ -2914,7 +2923,7 @@ namespace gameswf
 
 #else // COMPILE_DISASM
 
-	void	log_disasm(const unsigned char* instruction_data)
+	void	log_disasm(const Uint8* instruction_data)
 	// Disassemble one instruction to the log.
 	{
 		enum arg_format {
@@ -3141,7 +3150,7 @@ namespace gameswf
 						} u;
 						compiler_assert(sizeof(u) == sizeof(u.i));
 
-						memcpy(&u.i, instruction_data + 3 + i, 4);
+						CFmemcpy(&u.i, instruction_data + 3 + i, 4);
 						u.i = swap_le32(u.i);
 						i += 4;
 
@@ -3182,8 +3191,8 @@ namespace gameswf
 						} u;
 						compiler_assert(sizeof(u) == sizeof(u.i));
 
-						memcpy(&u.sub.hi, instruction_data + 3 + i, 4);
-						memcpy(&u.sub.lo, instruction_data + 3 + i + 4, 4);
+						CFmemcpy(&u.sub.hi, instruction_data + 3 + i, 4);
+						CFmemcpy(&u.sub.lo, instruction_data + 3 + i + 4, 4);
 						u.i = swap_le64(u.i);
 						i += 8;
 
@@ -3249,7 +3258,7 @@ namespace gameswf
 				// Signature info for a function2 opcode.
 				int	i = 0;
 				const char*	function_name = (const char*) &instruction_data[3 + i];
-				i += (int) strlen(function_name) + 1;
+				i += (int) CFstrlen(function_name) + 1;
 
 				int	arg_count = instruction_data[3 + i] | (instruction_data[3 + i + 1] << 8);
 				i += 2;
@@ -3297,7 +3306,7 @@ namespace gameswf
 					int	arg_register = instruction_data[3 + i];
 					i++;
 					const char*	arg_name = (const char*) &instruction_data[3 + i];
-					i += (int) strlen(arg_name) + 1;
+					i += (int) CFstrlen(arg_name) + 1;
 
 					log_msg("\t\targ[%d] - reg[%d] - '%s'\n", argi, arg_register, arg_name);
 				}

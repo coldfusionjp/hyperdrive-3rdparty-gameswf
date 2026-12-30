@@ -10,37 +10,48 @@
 // http://sswf.sourceforge.net/SWFalexref.html
 // http://www.openswf.org
 
-#include "base/tu_file.h"
-#include "base/utility.h"
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_button.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_font.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_morph2.h"
-#include "gameswf/gameswf_video_impl.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf_shape.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_styles.h"
-#include "gameswf/gameswf_dlist.h"
-#include "gameswf/gameswf_root.h"
-#include "gameswf/gameswf_movie_def.h"
-#include "gameswf/gameswf_sprite_def.h"
-#include "gameswf/gameswf_sprite.h"
-#include "gameswf/gameswf_function.h"
-#include "base/image.h"
-#include "base/jpeg.h"
-#include "base/zlib_adapter.h"
-#include "base/tu_random.h"
-#include <string.h>	// for memset
-#include <typeinfo>
+#include "precomp.h"
+
+#include "CFTexture/JPEGLoader.h"
+
+//#include "3rdparty/gameswf/src/base/tu_file.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_button.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_font.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_morph2.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_shape.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_styles.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_dlist.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#include "3rdparty/gameswf/src/base/image.h"
+//#include "3rdparty/gameswf/src/base/jpeg.h"
+#include "3rdparty/gameswf/src/base/zlib_adapter.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
+//#include <string.h>	// for memset
+//#include <typeinfo>
 #include <float.h>
 
 
+#ifndef COLDFUSION_GAMESWF
 #if TU_CONFIG_LINK_TO_ZLIB
 #include <zlib.h>
 #endif // TU_CONFIG_LINK_TO_ZLIB
+#else
+#include "3rdparty/zlib/zlib.h"
+
+extern void *cfswf_zlibAlloc(void *opaque, unsigned items, unsigned size);
+extern void cfswf_zlibFree(void *opaque, void *ptr);
+#endif
 
 namespace gameswf
 {
@@ -381,8 +392,8 @@ namespace gameswf
 			return;
 		}
 
-		tu_file*	in = s_opener_function(filename);
-		if (in == NULL || in->get_error() != TU_FILE_NO_ERROR)
+		CFFile::IFile*	in = s_opener_function(filename);
+		if (in == NULL || (in->isOpen() == false))
 		{
 			log_error("error: get_movie_info(): can't open '%s'\n", filename);
 			if (version) *version = 0;
@@ -390,9 +401,9 @@ namespace gameswf
 			return;
 		}
 
-		Uint32	file_start_pos = in->get_position();
-		Uint32	header = in->read_le32();
-		Uint32	file_length = in->read_le32();
+		Uint32	file_start_pos = in->tell();
+		Uint32	header = in->readu32le();
+		Uint32	file_length = in->readu32le();
 		Uint32	file_end_pos = file_start_pos + file_length;
 
 		int	local_version = (header >> 24) & 255;
@@ -407,7 +418,7 @@ namespace gameswf
 		}
 		bool	compressed = (header & 255) == 'C';
 
-		tu_file*	original_in = NULL;
+		CFFile::IFile*	original_in = NULL;
 		if (compressed)
 		{
 #if TU_CONFIG_LINK_TO_ZLIB == 0
@@ -461,7 +472,7 @@ namespace gameswf
 	static bool	s_no_recurse_while_loading = false;	// @@ TODO get rid of this; make it the normal mode.
 
 	movie_definition*	create_movie_no_recurse(
-		tu_file* in,
+		CFFile::IFile* in,
 		create_bitmaps_flag cbf,
 		create_font_shapes_flag cfs)
 	{
@@ -498,7 +509,7 @@ namespace gameswf
 		get_heap()->clear();
 		clear_library();
 		action_clear();
-		clear_shared_libs();
+//		clear_shared_libs();
 		close_glyph_provider();
 		gameswf_engine_mutex().unlock();
 	}
@@ -545,8 +556,8 @@ namespace gameswf
 		{
 			if (it->second->get_ref_count() > 1)
 			{
-				printf("memory leaks is found out: on exit movie_definition_sub ref_count > 1\n");
-				printf("this = 0x%p, ref_count = %d\n", it->second.get_ptr(),
+				CFLOG("memory leaks is found out: on exit movie_definition_sub ref_count > 1\n");
+				CFLOG("this = 0x%p, ref_count = %d\n", it->second.get_ptr(),
 					it->second->get_ref_count());
 
 				// to detect memory leaks
@@ -581,13 +592,13 @@ namespace gameswf
 			return NULL;
 		}
 
-		tu_file* in = s_opener_function(filename);
+		CFFile::IFile* in = s_opener_function(filename);
 		if (in == NULL)
 		{
 			log_error("failed to open '%s'; can't create movie.\n", filename);
 			return NULL;
 		}
-		else if (in->get_error())
+		else if (in->isOpen() == false)
 		{
 			log_error("error: file opener can't open '%s'\n", filename);
 			delete in;
@@ -608,9 +619,9 @@ namespace gameswf
 			// Try to load a .gsc file.
 			tu_string	cache_filename(filename);
 			cache_filename += ".gsc";
-			tu_file*	cache_in = s_opener_function(cache_filename.c_str());
+			CFFile::IFile*	cache_in = s_opener_function(cache_filename.c_str());
 			if (cache_in == NULL
-				|| cache_in->get_error() != TU_FILE_NO_ERROR)
+				|| (cache_in->isOpen() == false))
 			{
 				// Can't open cache file; don't sweat it.
 				IF_VERBOSE_PARSE(log_msg("note: couldn't open cache file '%s'\n", cache_filename.c_str()));
@@ -835,12 +846,23 @@ namespace gameswf
 	{
 		assert(tag_type == 8);
 
+/*
 #if TU_CONFIG_LINK_TO_JPEGLIB
-		jpeg::input*	j_in = jpeg::input::create_swf_jpeg2_header_only(in->get_underlying_stream());
+		jpeg::input*	j_in = jpeg::input::create_swf_jpeg2_header_only(in);
 		assert(j_in);
 
 		m->set_jpeg_loader(j_in);
 #endif // TU_CONFIG_LINK_TO_JPEGLIB
+*/
+
+		CFTexture::JPEGLoader *jpeg = new CFTexture::JPEGLoader;
+
+		if (jpeg->load(nullptr, in, true) == false)
+		{
+			assert(0);
+		}
+
+		m->set_jpeg_loader(jpeg);
 	}
 
 
@@ -860,11 +882,13 @@ namespace gameswf
 		if (m->get_create_bitmaps() == DO_LOAD_BITMAPS)
 		{
 #if TU_CONFIG_LINK_TO_JPEGLIB
+/*
 			jpeg::input*	j_in = m->get_jpeg_loader();
 			assert(j_in);
 			j_in->discard_partial_buffer();
+*/
 
-			image::rgb*	im = image::read_swf_jpeg2_with_tables(j_in);
+			image::rgb*	im = image::read_swf_jpeg2_with_tables(in, m->get_jpeg_loader());
 			bi = render::create_bitmap_info_rgb(im);
 			delete im;
 #else
@@ -902,7 +926,7 @@ namespace gameswf
 		if (m->get_create_bitmaps() == DO_LOAD_BITMAPS)
 		{
 #if TU_CONFIG_LINK_TO_JPEGLIB
-			image::rgb* im = image::read_swf_jpeg2(in->get_underlying_stream());
+			image::rgb* im = image::read_swf_jpeg2(in);
 			bi = render::create_bitmap_info_rgb(im);
 			delete im;
 #else
@@ -922,9 +946,8 @@ namespace gameswf
 		m->add_bitmap_character(character_id, ch);
 	}
 
-
 #if TU_CONFIG_LINK_TO_ZLIB
-	void	inflate_wrapper(tu_file* in, void* buffer, int buffer_bytes)
+	void	inflate_wrapper(stream* in, void* buffer, int buffer_bytes)
 		// Wrapper function -- uses Zlib to uncompress in_bytes worth
 		// of data from the input file into buffer_bytes worth of data
 		// into *buffer.
@@ -936,8 +959,14 @@ namespace gameswf
 		int err;
 		z_stream d_stream; /* decompression stream */
 
+#ifndef COLDFUSION_GAMESWF
 		d_stream.zalloc = (alloc_func)0;
 		d_stream.zfree = (free_func)0;
+#else
+		in->align();
+		d_stream.zalloc = cfswf_zlibAlloc;
+		d_stream.zfree = cfswf_zlibFree;
+#endif
 		d_stream.opaque = (voidpf)0;
 
 		d_stream.next_in  = 0;
@@ -956,8 +985,8 @@ namespace gameswf
 
 		for (;;) {
 			// Fill a one-byte (!) buffer.
-			buf[0] = in->read_byte();
-			d_stream.next_in = &buf[0];
+			buf[0] = in->readu8();
+			d_stream.next_in = (Bytef*)&buf[0];
 			d_stream.avail_in = 1;
 
 			err = inflate(&d_stream, Z_SYNC_FLUSH);
@@ -975,7 +1004,6 @@ namespace gameswf
 		}
 	}
 #endif // TU_CONFIG_LINK_TO_ZLIB
-
 
 	void	define_bits_jpeg3_loader(stream* in, int tag_type, movie_definition_sub* m)
 		// loads a define_bits_jpeg3 tag. This is a jpeg file with an alpha
@@ -1003,7 +1031,7 @@ namespace gameswf
 			//
 
 			// Read rgb data.
-			image::rgba*	im = image::read_swf_jpeg3(in->get_underlying_stream());
+			image::rgba*	im = image::read_swf_jpeg3(in);
 
 			// Read alpha channel.
 			in->set_position(alpha_position);
@@ -1011,7 +1039,7 @@ namespace gameswf
 			int	buffer_bytes = im->m_width * im->m_height;
 			Uint8*	buffer = new Uint8[buffer_bytes];
 
-			inflate_wrapper(in->get_underlying_stream(), buffer, buffer_bytes);
+			inflate_wrapper(in, buffer, buffer_bytes);
 
 			for (int i = 0; i < buffer_bytes; i++)
 			{
@@ -1079,7 +1107,7 @@ namespace gameswf
 					int	buffer_bytes = color_table_size * 3 + pitch * height;
 					Uint8*	buffer = new Uint8[buffer_bytes];
 
-					inflate_wrapper(in->get_underlying_stream(), buffer, buffer_bytes);
+					inflate_wrapper(in, buffer, buffer_bytes);
 					assert(in->get_position() <= in->get_tag_end_position());
 
 					Uint8*	color_table = buffer;
@@ -1108,7 +1136,7 @@ namespace gameswf
 					int	buffer_bytes = pitch * height;
 					Uint8*	buffer = new Uint8[buffer_bytes];
 
-					inflate_wrapper(in->get_underlying_stream(), buffer, buffer_bytes);
+					inflate_wrapper(in, buffer, buffer_bytes);
 					assert(in->get_position() <= in->get_tag_end_position());
 
 					for (int j = 0; j < height; j++)
@@ -1137,7 +1165,7 @@ namespace gameswf
 					int	buffer_bytes = pitch * height;
 					Uint8*	buffer = new Uint8[buffer_bytes];
 
-					inflate_wrapper(in->get_underlying_stream(), buffer, buffer_bytes);
+					inflate_wrapper(in, buffer, buffer_bytes);
 					assert(in->get_position() <= in->get_tag_end_position());
 
 					// Need to re-arrange ARGB into RGB.
@@ -1188,7 +1216,7 @@ namespace gameswf
 					int	buffer_bytes = color_table_size * 4 + pitch * height;
 					Uint8*	buffer = new Uint8[buffer_bytes];
 
-					inflate_wrapper(in->get_underlying_stream(), buffer, buffer_bytes);
+					inflate_wrapper(in, buffer, buffer_bytes);
 					assert(in->get_position() <= in->get_tag_end_position());
 
 					Uint8*	color_table = buffer;
@@ -1218,7 +1246,7 @@ namespace gameswf
 					int	buffer_bytes = pitch * height;
 					Uint8*	buffer = new Uint8[buffer_bytes];
 
-					inflate_wrapper(in->get_underlying_stream(), buffer, buffer_bytes);
+					inflate_wrapper(in, buffer, buffer_bytes);
 					assert(in->get_position() <= in->get_tag_end_position());
 
 					for (int j = 0; j < height; j++)
@@ -1243,7 +1271,7 @@ namespace gameswf
 				{
 					// 32 bits / pixel, input is ARGB format
 
-					inflate_wrapper(in->get_underlying_stream(), image->m_data, width * height * 4);
+					inflate_wrapper(in, image->m_data, width * height * 4);
 					assert(in->get_position() <= in->get_tag_end_position());
 
 					// Need to re-arrange ARGB into RGBA.
@@ -2383,11 +2411,7 @@ namespace gameswf
 //				m->get_loading_frame(), sample_count, data_size, seek_samples);
 
 			Uint8* data = new Uint8[data_size];
-
-			for (int i = 0; i < data_size; i++)
-			{
-				data[i] = in->read_u8();
-			}
+			in->read_buf(data, data_size);
 
 			sound_handler* sound = get_sound_handler();
 			if (sound)

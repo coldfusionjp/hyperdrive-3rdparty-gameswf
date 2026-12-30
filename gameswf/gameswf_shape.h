@@ -10,7 +10,7 @@
 #define GAMESWF_SHAPE_H
 
 
-#include "gameswf/gameswf_styles.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_styles.h"
 
 
 namespace gameswf
@@ -84,8 +84,8 @@ namespace gameswf
 
 		void	display(const base_fill_style& style, float ratio) const;
 
-		void	output_cached_data(tu_file* out);
-		void	input_cached_data(tu_file* in);
+		void	output_cached_data(CFFile::IFile* out);
+		void	input_cached_data(CFFile::IFile* in);
 	private:
 		array<Sint16>	m_triangle_strip;// TODO remove
 		array<sint16> m_triangle_list;
@@ -101,8 +101,8 @@ namespace gameswf
 		void	display(const base_line_style& style, float ratio) const;
 
 		int	get_style() const { return m_style; }
-		void	output_cached_data(tu_file* out);
-		void	input_cached_data(tu_file* in);
+		void	output_cached_data(CFFile::IFile* out);
+		void	input_cached_data(CFFile::IFile* in);
 	private:
 		int	m_style;
 		array<Sint16>	m_coords;
@@ -140,8 +140,8 @@ namespace gameswf
 
 		mesh* get_mutable_mesh(int style);
 		
-		void	output_cached_data(tu_file* out);
-		void	input_cached_data(tu_file* in);
+		void	output_cached_data(CFFile::IFile* out);
+		void	input_cached_data(CFFile::IFile* in);
 
 	private:
 		void expand_styles_to_include(int style);
@@ -183,8 +183,8 @@ namespace gameswf
 		virtual void	tesselate_new(float error_tolerance, tesselate_new::mesh_accepter* accepter) const;
 		void	compute_bound(rect* r) const;	// @@ what's the difference between this and get_bound?
 
-		void	output_cached_data(tu_file* out, const cache_options& options);
-		void	input_cached_data(tu_file* in);
+		void	output_cached_data(CFFile::IFile* out, const cache_options& options);
+		void	input_cached_data(CFFile::IFile* in);
 
 		const array<fill_style>&	get_fill_styles() const { return m_fill_styles; }
 		const array<line_style>&	get_line_styles() const { return m_line_styles; }

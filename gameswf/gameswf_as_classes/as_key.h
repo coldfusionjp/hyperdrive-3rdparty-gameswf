@@ -9,8 +9,8 @@
 #ifndef GAMESWF_AS_KEY_H
 #define GAMESWF_AS_KEY_H
 
-#include "gameswf/gameswf_action.h"	// for as_object
-#include "gameswf/gameswf_root.h"	// for listener
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"	// for listener
 
 namespace gameswf
 {

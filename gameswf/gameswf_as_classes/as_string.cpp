@@ -5,10 +5,13 @@
 
 // Implementation of ActionScript String class.
 
-#include "gameswf/gameswf_as_classes/as_string.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_as_classes/as_array.h"
-#include "base/utf8.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_array.h"
+#include "3rdparty/gameswf/src/base/utf8.h"
+//#include <stdlib.h>
 
 namespace gameswf
 {
@@ -19,8 +22,8 @@ namespace gameswf
 	// successful, put 0 in *result, and return false.
 	{
 		char* tail = 0;
-		*result = strtod(str, &tail);
-		if (tail == str || *tail != 0)
+		*result = CFatof(str); //, &tail);
+		if (0) //tail == str || *tail != 0)
 		{
 			// Failed conversion to Number.
 			return false;
@@ -85,7 +88,7 @@ namespace gameswf
 				start_index = fn.arg(1).to_int();
 			}
 			const char*	str = sstr.c_str();
-			const char*	p = strstr(
+			const char*	p = CFstrstr(
 				str + start_index,	// FIXME: not UTF-8 correct!
 				fn.arg(0).to_string());
 			if (p == NULL)
@@ -115,7 +118,7 @@ namespace gameswf
 			const char* last_hit = NULL;
 			const char* haystack = str + start_index;	// FIXME: not UTF-8 correct!
 			for (;;) {
-				const char*	p = strstr(haystack, fn.arg(0).to_string());
+				const char*	p = CFstrstr(haystack, fn.arg(0).to_string());
 				if (p == NULL) {
 					break;
 				}
@@ -201,7 +204,7 @@ namespace gameswf
 			}
 			else
 			{
-				bool match = strncmp(p, delimiter.c_str(), delimiter.size()) == 0;
+				bool match = CFstrcmp(p, delimiter.c_str(), delimiter.size()) == 0;
 				if (*p == 0 || match)
 				{
 					// Emit the previous word.

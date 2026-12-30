@@ -12,18 +12,23 @@
 
 // @@ Need to break this file into pieces
 
+#include "precomp.h"
+#include "CFTexture/JPEGLoader.h"
 
-#include "base/tu_file.h"
-#include "gameswf/gameswf_font.h"
-#include "gameswf/gameswf_sound.h"
-#include "gameswf/gameswf_stream.h"
-#include "base/jpeg.h"
-#include "base/zlib_adapter.h"
+//#include "3rdparty/gameswf/src/base/tu_file.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_font.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sound.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+//#include "3rdparty/gameswf/src/base/jpeg.h"
+#include "3rdparty/gameswf/src/base/zlib_adapter.h"
 
+using namespace CFMath;
+
+#ifndef COLDFUSION_GAMESWF
 #if TU_CONFIG_LINK_TO_ZLIB
 #include <zlib.h>
 #endif // TU_CONFIG_LINK_TO_ZLIB
-
+#endif
 
 namespace gameswf
 {
@@ -148,8 +153,8 @@ namespace gameswf
 	// ...
 	float	movie_def_impl::get_frame_rate() const { return m_frame_rate; }
 	void	movie_def_impl::set_frame_rate(float rate) { m_frame_rate = rate; }
-	float	movie_def_impl::get_width_pixels() const { return ceilf(TWIPS_TO_PIXELS(m_frame_size.width())); }
-	float	movie_def_impl::get_height_pixels() const { return ceilf(TWIPS_TO_PIXELS(m_frame_size.height())); }
+	float	movie_def_impl::get_width_pixels() const { return CFceil(TWIPS_TO_PIXELS(m_frame_size.width())); }
+	float	movie_def_impl::get_height_pixels() const { return CFceil(TWIPS_TO_PIXELS(m_frame_size.height())); }
 
 	int	movie_def_impl::get_version() const { return m_version; }
 	uint32	movie_def_impl::get_file_bytes() const { return m_file_length; }
@@ -411,7 +416,7 @@ namespace gameswf
 		m_named_frames.add(n, get_loading_frame());	// stores 0-based frame #
 	}
 
-	void	movie_def_impl::set_jpeg_loader(jpeg::input* j_in)
+	void	movie_def_impl::set_jpeg_loader(CFTexture::JPEGLoader* j_in)
 	// Set an input object for later loading DefineBits
 	// images (JPEG images without the table info).
 	{
@@ -419,7 +424,7 @@ namespace gameswf
 		m_jpeg_in = j_in;
 	}
 
-	jpeg::input*	movie_def_impl::get_jpeg_loader()
+	CFTexture::JPEGLoader*	movie_def_impl::get_jpeg_loader()
 	// Get the jpeg input loader, to load a DefineBits
 	// image (one without table info).
 	{
@@ -434,13 +439,13 @@ namespace gameswf
 		return &m_init_action_list[frame_number];
 	}
 
-	void	movie_def_impl::read(tu_file* in)
+	void	movie_def_impl::read(CFFile::IFile* in)
 		// Read a .SWF movie.
 	{
 		m_origin_in = in;
-		Uint32	file_start_pos = in->get_position();
-		Uint32	header = in->read_le32();
-		m_file_length = in->read_le32();
+		Uint32	file_start_pos = in->tell();
+		Uint32	header = in->readu32le();
+		m_file_length = in->readu32le();
 		m_file_end_pos = file_start_pos + m_file_length;
 
 		m_version = (header >> 24) & 255;
@@ -610,16 +615,16 @@ namespace gameswf
 	// Increment this when the cache data format changes.
 #define CACHE_FILE_VERSION 6
 
-	void	movie_def_impl::output_cached_data(tu_file* out, const cache_options& options)
+	void	movie_def_impl::output_cached_data(CFFile::IFile* out, const cache_options& options)
 	// Dump our cached data into the given stream.
 	{
 		// Write a little header.
 		char	header[5];
-		strcpy(header, "gscX");
+		CFstrcpy(header, 5, "gscX");
 		header[3] = CACHE_FILE_VERSION;
 		compiler_assert(CACHE_FILE_VERSION < 256);
 
-		out->write_bytes(header, 4);
+		out->write(header, 4);
 
 		// Write font data.
 //		array<font*>	fonts;
@@ -631,19 +636,19 @@ namespace gameswf
 		it != m_characters.end();
 		++it)
 		{
-			out->write_le16(it->first);
+			out->writeu16le(it->first);
 			it->second->output_cached_data(out, options);
 		}}
 
-		out->write_le16((Sint16) -1);	// end of characters marker
+		out->writeu16le((Sint16) -1);	// end of characters marker
 	}
 
-	void	movie_def_impl::input_cached_data(tu_file* in)
+	void	movie_def_impl::input_cached_data(CFFile::IFile* in)
 	// Read in cached data and use it to prime our loaded characters.
 	{
 		// Read the header & check version.
 		unsigned char	header[4];
-		in->read_bytes(header, 4);
+		in->read(header, 4);
 		if (header[0] != 'g' || header[1] != 's' || header[2] != 'c')
 		{
 			log_error("cache file does not have the correct format; skipping\n");
@@ -665,18 +670,18 @@ namespace gameswf
 		// Read the cached character data.
 		for (;;)
 		{
-			if (in->get_error() != TU_FILE_NO_ERROR)
+			if (in->isOpen() == false)
 			{
 				log_error("error reading cache file (characters); skipping\n");
 				return;
 			}
-			if (in->get_eof())
+			if (in->isEof())
 			{
 				log_error("unexpected eof reading cache file (characters); skipping\n");
 				return;
 			}
 
-			Sint16	id = in->read_le16();
+			Sint16	id = in->readu16le();
 			if (id == (Sint16) -1) { break; }	// done
 
 			smart_ptr<character_def> ch;

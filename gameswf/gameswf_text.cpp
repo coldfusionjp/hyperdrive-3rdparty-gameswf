@@ -10,8 +10,10 @@
 //	therefore make new base class for text_def & edit_text_def
 //	and move csm_textsetting() to it.
 
-#include "gameswf/gameswf_text.h"
-#include "gameswf/gameswf_sprite.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_text.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
 
 namespace gameswf
 {
@@ -963,7 +965,7 @@ namespace gameswf
 		set_text(new_text);
 
 		// set VAR
-		if (strlen(get_text_name()) > 0)
+		if (CFstrlen(get_text_name()) > 0)
 		{
 			character* ch = get_parent();	// target, default is parent
 			tu_string path;
@@ -983,7 +985,7 @@ namespace gameswf
 	const char*	edit_text_character::to_string()
 	{
 		// get text from VAR
-		if (strlen(get_text_name()) > 0)
+		if (CFstrlen(get_text_name()) > 0)
 		{
 			character* ch = get_parent();	// target, default is parent
 			tu_string path;

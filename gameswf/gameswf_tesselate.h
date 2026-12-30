@@ -11,8 +11,8 @@
 #define GAMESWF_TESSELATE_H
 
 
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_types.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
 
 
 namespace gameswf

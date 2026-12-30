@@ -5,11 +5,11 @@
 
 // A file class that can be customized with callbacks.
 
+#include "precomp.h"
 
-#include "base/file_util.h"
-#include "base/utility.h"
+#include "3rdparty/gameswf/src/base/file_util.h"
+#include "3rdparty/gameswf/src/base/utility.h"
 #include <string.h>
-
 
 static const char* reverse_scan(const char* begin, const char* end, char c)
 // Scans in reverse, from *(end-1) through *begin, until it finds a
@@ -32,7 +32,7 @@ static const char* reverse_scan(const char* begin, const char* end, char c)
 
 const char* file_util::get_extension(const char* path)
 {
-	int len = strlen(path);
+	int len = CFstrlen(path);
 	const char* last_dot = reverse_scan(path, path + len, '.');
 	const char* last_slash = reverse_scan(last_dot, path + len, '/');
 

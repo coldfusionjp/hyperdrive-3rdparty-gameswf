@@ -7,7 +7,9 @@
 //
 // Instantiate our templated algo from triangulate_inst.h
 
-#include "base/triangulate_impl.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/base/triangulate_impl.h"
 
 
 namespace triangulate

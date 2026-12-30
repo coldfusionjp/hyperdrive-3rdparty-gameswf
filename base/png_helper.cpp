@@ -6,11 +6,14 @@
 // Wrapper for png file operations.  The actual work is done by the
 // libpng lib.
 
+#include "precomp.h"
 
-#include "base/utility.h"
-#include "base/png_helper.h"
-#include "base/tu_file.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/png_helper.h"
+//#include "3rdparty/gameswf/base/tu_file.h"
 #include <stdio.h>
+
+#ifndef COLDFUSION_GAMESWF
 
 #if TU_CONFIG_LINK_TO_LIBPNG
 
@@ -146,6 +149,17 @@ namespace jpeg
 
 #endif // not TU_CONFIG_LINK_TO_LIBPNG
 
+#else
+
+namespace jpeg
+{
+	void	write_grayscale(FILE* out, uint8* data, int width, int height)
+	{
+		// no-op
+	}
+}
+
+#endif // COLDFUSION_GAMESWF
 
 // Local Variables:
 // mode: C++

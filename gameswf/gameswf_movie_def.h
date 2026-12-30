@@ -10,12 +10,12 @@
 #define GAMESWF_MOVIE_DEF_IMPL_H
 
 
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_root.h"
-#include "gameswf/gameswf_mutex.h"
-#include "base/container.h"
-#include "base/utility.h"
-#include "base/smart_ptr.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_mutex.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
 
 namespace gameswf
 {
@@ -54,8 +54,8 @@ namespace gameswf
 		// Or use smart_ptr<T> from base/smart_ptr.h if you want.
 		virtual root*	create_instance() = 0;
 
-		virtual void	output_cached_data(tu_file* out, const cache_options& options) = 0;
-		virtual void	input_cached_data(tu_file* in) = 0;
+		virtual void	output_cached_data(CFFile::IFile* out, const cache_options& options) = 0;
+		virtual void	input_cached_data(CFFile::IFile* in) = 0;
 
 		// Causes this movie def to generate texture-mapped
 		// versions of all the fonts it owns.  This improves
@@ -209,8 +209,8 @@ namespace gameswf
 		virtual void	add_execute_tag(execute_tag* c) = 0;
 		virtual void	add_init_action(int sprite_id, execute_tag* c) = 0;
 		virtual void	add_frame_name(const char* name) = 0;
-		virtual void	set_jpeg_loader(jpeg::input* j_in) = 0;
-		virtual jpeg::input*	get_jpeg_loader() = 0;
+		virtual void	set_jpeg_loader(CFTexture::JPEGLoader* j_in) = 0;
+		virtual CFTexture::JPEGLoader*	get_jpeg_loader() = 0;
 		virtual bitmap_character_def*	get_bitmap_character(int character_id) = 0;
 		virtual void	add_bitmap_character(int character_id, bitmap_character_def* ch) = 0;
 		virtual sound_sample*	get_sound_sample(int character_id) = 0;
@@ -317,12 +317,12 @@ namespace gameswf
 		uint32	m_file_length;
 		volatile uint32	m_loaded_length;
 
-		jpeg::input*	m_jpeg_in;
+		CFTexture::JPEGLoader*	m_jpeg_in;
 
 		stream*	m_str;
 		Uint32	m_file_end_pos;
-		tu_file*	m_zlib_in;
-		tu_file*	m_origin_in;
+		CFFile::IFile*	m_zlib_in;
+		CFFile::IFile*	m_origin_in;
 		tu_thread* m_thread;
 		smart_ptr<root> m_instance;	// cached movie instance.
 
@@ -364,19 +364,19 @@ namespace gameswf
 		void	add_init_action(int sprite_id, execute_tag* e);
 		void	add_frame_name(const char* name);
 
-		void	set_jpeg_loader(jpeg::input* j_in);
-		jpeg::input*	get_jpeg_loader();
+		void	set_jpeg_loader(CFTexture::JPEGLoader* j_in);
+		CFTexture::JPEGLoader*	get_jpeg_loader();
 
 		virtual const array<execute_tag*>&	get_playlist(int frame_number);
 
 		virtual const array<execute_tag*>*	get_init_actions(int frame_number);
-		void	read(tu_file* in);
+		void	read(CFFile::IFile* in);
 		void	read_tags();
 		void	get_owned_fonts(array<font*>* fonts);
 
 //		void	generate_font_bitmaps();
-		void	output_cached_data(tu_file* out, const cache_options& options);
-		void	input_cached_data(tu_file* in);
+		void	output_cached_data(CFFile::IFile* out, const cache_options& options);
+		void	input_cached_data(CFFile::IFile* in);
 
 		virtual bool is_multithread() const { return m_thread != NULL; }
 	};

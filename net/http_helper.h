@@ -6,8 +6,8 @@
 #ifndef HTTP_HELPER_H
 #define HTTP_HELPER_H
 
-#include "base/tu_types.h"
-#include "base/container.h"
+#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "3rdparty/gameswf/src/base/container.h"
 
 void url_decode(tu_string* str);
 void url_encode(tu_string* str);

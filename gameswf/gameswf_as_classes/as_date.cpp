@@ -7,8 +7,10 @@
 // (Greenwich mean time, now called universal time or UTC) 
 // or relative to the operating system on which Flash Player is running
 
-#include "gameswf/gameswf_as_classes/as_date.h"
-#include "gameswf/gameswf_log.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_date.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
 
 namespace gameswf
 {

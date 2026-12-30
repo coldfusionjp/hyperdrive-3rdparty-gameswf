@@ -10,9 +10,9 @@
 #include "config.h"
 #endif
 
-#include "base/tu_queue.h"
-#include "gameswf/gameswf_video_impl.h"
-#include "gameswf/gameswf_video_base.h"
+#include "3rdparty/gameswf/src/base/tu_queue.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_base.h"
 
 #if TU_CONFIG_LINK_TO_FFMPEG == 1
 
@@ -46,7 +46,7 @@ namespace gameswf
 			m_dts = packet.dts;
 
 			m_data = new Uint8[m_size];
-			memcpy(m_data, packet.data, m_size);
+			CFmemcpy(m_data, packet.data, m_size);
 		}
 
 		~av_packet()
@@ -184,7 +184,7 @@ namespace gameswf
 		void take(Uint8*& stream, int& len)
 		{
 			int n = imin(m_size, len);
-			memcpy(stream, m_ptr, n);
+			CFmemcpy(stream, m_ptr, n);
 			stream += n;
 			m_ptr += n;
 			m_size -= n;
@@ -267,7 +267,7 @@ namespace gameswf
 
 #else	// ffmpeg is not present
 
-#include "gameswf/gameswf_video_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_impl.h"
 
 namespace gameswf
 {

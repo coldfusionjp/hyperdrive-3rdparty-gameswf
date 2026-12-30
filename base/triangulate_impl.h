@@ -25,15 +25,15 @@
 // http://www.cosy.sbg.ac.at/~held/projects/triang/triang.html
 
 
-#include "base/utility.h"
-#include "base/triangulate.h"
-#include "base/tu_random.h"
-#include "base/grid_index.h"
-#include "base/vert_types.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/triangulate.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
+#include "3rdparty/gameswf/src/base/grid_index.h"
+#include "3rdparty/gameswf/src/base/vert_types.h"
 
 #define PROFILE_TRIANGULATE
 #ifdef PROFILE_TRIANGULATE
-#include "base/tu_timer.h"
+#include "3rdparty/gameswf/src/base/tu_timer.h"
 #endif // PROFILE_TRIANGULATE
 
 
@@ -130,21 +130,18 @@ struct poly_vert
 
 
 template<class coord_t>
-int	compare_vertices(const void* a, const void* b)
+sint compare_vertices(const poly_vert<coord_t> &a, const poly_vert<coord_t> &b)
 // For qsort.  Sort by x, then by y.
 {
-	const poly_vert<coord_t>* vert_a = (const poly_vert<coord_t>*) a;
-	const poly_vert<coord_t>* vert_b = (const poly_vert<coord_t>*) b;
-
-	if (vert_a->m_v.x < vert_b->m_v.x)
+	if (a.m_v.x < b.m_v.x)
 		return -1;
-	else if (vert_a->m_v.x > vert_b->m_v.x)
+	else if (a.m_v.x > b.m_v.x)
 		return 1;
 	else
 	{
-		if (vert_a->m_v.y < vert_b->m_v.y)
+		if (a.m_v.y < b.m_v.y)
 			return -1;
-		else if (vert_a->m_v.y > vert_b->m_v.y)
+		else if (a.m_v.y > b.m_v.y)
 			return 1;
 	}
 
@@ -158,7 +155,7 @@ inline bool	edges_intersect_sub(const array<poly_vert<coord_t> >& sorted_verts, 
 {
 	// Need to specialize this on coord_t, in order to get it
 	// correct and avoid overflow.
-	compiler_assert(0);
+	assert(0);
 	return -1;
 }
 
@@ -455,8 +452,8 @@ bool	poly<coord_t>::is_valid(const array<vert_t>& sorted_verts, bool check_conse
 		// Check leftmost vert.
 		assert(m_leftmost_vert == -1
 		       || compare_vertices<coord_t>(
-			       (const void*) &sorted_verts[m_leftmost_vert],
-			       (const void*) &sorted_verts[vi]) <= 0);
+			       sorted_verts[m_leftmost_vert],
+			       sorted_verts[vi]) <= 0);
 
 		// Check link integrity.
 		int	v_next = pvi->m_next;
@@ -545,14 +542,11 @@ void	poly<coord_t>::invalidate(const array<vert_t>& sorted_verts)
 
 
 template<class coord_t>
-int	compare_polys_by_leftmost_vert(const void* a, const void* b)
+sint compare_polys_by_leftmost_vert(poly<coord_t> * const &a, poly<coord_t> * const &b)
 {
-	const poly<coord_t>*	poly_a = * (const poly<coord_t>**) a;
-	const poly<coord_t>*	poly_b = * (const poly<coord_t>**) b;
-
 	// Vert indices are sorted, so we just compare the indices,
 	// not the actual vert coords.
-	if (poly_a->m_leftmost_vert < poly_b->m_leftmost_vert)
+	if (a->m_leftmost_vert < b->m_leftmost_vert)
 	{
 		return -1;
 	}
@@ -560,7 +554,7 @@ int	compare_polys_by_leftmost_vert(const void* a, const void* b)
 	{
 		// polys are not allowed to share verts, so the
 		// leftmost vert must be different!
-		assert(poly_a->m_leftmost_vert > poly_b->m_leftmost_vert);
+		assert(a->m_leftmost_vert > b->m_leftmost_vert);
 
 		return 1;
 	}
@@ -602,7 +596,7 @@ void	poly<coord_t>::append_vert(array<vert_t>* sorted_verts, int vert_index)
 
 		// Update m_leftmost_vert
 		poly_vert<coord_t>*	pvl = &(*sorted_verts)[m_leftmost_vert];
-		if (compare_vertices<coord_t>(pv, pvl) < 0)
+		if (compare_vertices<coord_t>(*pv, *pvl) < 0)
 		{
 			// v is to the left of vl; it's the new leftmost vert
 			m_leftmost_vert = vert_index;
@@ -640,7 +634,7 @@ int	poly<coord_t>::find_valid_bridge_vert(const array<vert_t>& sorted_verts, int
 	{
 		const poly_vert<coord_t>*	pvi = &sorted_verts[vi];
 
-		assert(compare_vertices<coord_t>((void*) pvi, (void*) pv1) <= 0);
+		assert(compare_vertices<coord_t>(*pvi, *pv1) <= 0);
 
 		if (pvi->m_poly_owner == this)
 		{
@@ -698,7 +692,7 @@ void	poly<coord_t>::remap_for_duped_verts(const array<vert_t>& sorted_verts, int
 		// of edges.
 		assert(v0 < v1);
 		index_box<coord_t>	bound = m_edge_index->get_bound();
-		bound.min.x = sorted_verts[v0].m_v.x;
+		bound._min.x = sorted_verts[v0].m_v.x;
 
 		for (ib_iterator it = m_edge_index->begin(bound);
 		     ! it.at_end();
@@ -1157,13 +1151,13 @@ void	poly<coord_t>::init_edge_index(const array<vert_t>& sorted_verts, index_box
 	int	y_cells = 1;
 	if (sorted_verts.size() > 0)
 	{
-		const float	GRID_SCALE = sqrtf(0.5f);
+		const float	GRID_SCALE = CFMath::CFsqrt(0.5f);
 		coord_t	width = bound_of_all_verts.get_width();
 		coord_t	height = bound_of_all_verts.get_height();
 		float	area = float(width) * float(height);
 		if (area > 0)
 		{
-			float	sqrt_n = sqrt((float) sorted_verts.size());
+			float	sqrt_n = CFMath::CFsqrt((float) sorted_verts.size());
 			float	w = width * width / area * GRID_SCALE;
 			float	h = height * height / area * GRID_SCALE;
 			x_cells = int(w * sqrt_n);
@@ -1265,13 +1259,13 @@ void	poly<coord_t>::init_for_ear_clipping(array<vert_t>* sorted_verts)
 	int	y_cells = 1;
 	if (reflex_vert_count > 0)
 	{
-		const float	GRID_SCALE = sqrtf(0.5f);
+		const float	GRID_SCALE = CFMath::CFsqrt(0.5f);
 		coord_t	width = reflex_bound.get_width();
 		coord_t	height = reflex_bound.get_height();
 		float	area = float(width) * float(height);
 		if (area > 0)
 		{
-			float	sqrt_n = sqrt((float) reflex_vert_count);
+			float	sqrt_n = CFMath::CFsqrt((float) reflex_vert_count);
 			float	w = width * width / area * GRID_SCALE;
 			float	h = height * height / area * GRID_SCALE;
 			x_cells = int(w * sqrt_n);
@@ -1831,8 +1825,8 @@ void	poly_env<coord_t>::init(int path_count, const array<coord_t> paths[])
 			if (vert_index == 0)
 			{
 				// Initialize the bounding box.
-				m_bound.min = ip;
-				m_bound.max = ip;
+				m_bound._min = ip;
+				m_bound._max = ip;
 			}
 			else
 			{
@@ -1852,9 +1846,9 @@ void	poly_env<coord_t>::init(int path_count, const array<coord_t> paths[])
 	}
 
 	// Sort the vertices.
-	qsort(&m_sorted_verts[0], m_sorted_verts.size(), sizeof(m_sorted_verts[0]), compare_vertices<coord_t>);
+	CFCore::quickSort<false>(&m_sorted_verts[0], m_sorted_verts.size(), compare_vertices<coord_t>);
 	assert(m_sorted_verts.size() <= 1
-	       || compare_vertices<coord_t>((void*) &m_sorted_verts[0], (void*) &m_sorted_verts[1]) <= 0);	// check order
+	       || compare_vertices<coord_t>(m_sorted_verts[0], m_sorted_verts[1]) <= 0);	// check order
 
 	// Remap the vertex indices, so that the polys and the
 	// sorted_verts have the correct, sorted, indices.  We can
@@ -1892,9 +1886,9 @@ void	poly_env<coord_t>::join_paths_into_one_poly()
 	if (m_polys.size() > 1)
 	{
 		// Sort polys in order of each poly's leftmost vert.
-		qsort(&m_polys[0], m_polys.size(), sizeof(m_polys[0]), compare_polys_by_leftmost_vert<coord_t>);
+		CFCore::quickSort<false>(&m_polys[0], m_polys.size(), compare_polys_by_leftmost_vert<coord_t>);
 		assert(m_polys.size() <= 1
-		       || compare_polys_by_leftmost_vert<coord_t>((void*) &m_polys[0], (void*) &m_polys[1]) == -1);
+		       || compare_polys_by_leftmost_vert<coord_t>(m_polys[0], m_polys[1]) == -1);
 
 		// assume that the enclosing boundary is the leftmost
 		// path; this is true if the regions are valid and

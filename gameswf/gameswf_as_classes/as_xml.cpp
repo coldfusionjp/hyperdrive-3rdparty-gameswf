@@ -3,22 +3,23 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
+#include "precomp.h"
 
-#include <sys/types.h>
+//#include <sys/types.h>
 #include <sys/stat.h>
 
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_log.h"
-#include "base/smart_ptr.h"
-#include "gameswf/gameswf_as_classes/as_string.h"
-#include "base/tu_config.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
+#include "3rdparty/gameswf/src/base/tu_config.h"
 
 #ifdef HAVE_LIBXML
 
 #include <unistd.h>
-#include "gameswf/gameswf_xml.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_xml.h"
 #include <libxml/xmlmemory.h>
 #include <libxml/parser.h>
 #include <libxml/xmlreader.h>
@@ -206,7 +207,7 @@ XML::extractNode(xmlNodePtr node, bool mem)
   element = new XMLNode;
             
   //log_msg("Created new element for %s at %p\n", node->name, element);
-  memset(element, 0, sizeof (XMLNode));
+  CFmemclr(element, sizeof (XMLNode));
 
   //log_msg("%s: extracting node %s\n", __FUNCTION__, node->name);
 
@@ -216,39 +217,39 @@ XML::extractNode(xmlNodePtr node, bool mem)
     //log_msg("extractNode %s has property %s, value is %s\n",
     //          node->name, attr->name, attr->children->content);
     XMLAttr *attrib = new XMLAttr;
-    len = memadjust(strlen(reinterpret_cast<const char *>(attr->name))+1);
+    len = memadjust(CFstrlen(reinterpret_cast<const char *>(attr->name))+1);
     attrib->_name = (char *)new char[len];
-    memset(attrib->_name, 0, len);
-    strcpy(attrib->_name, reinterpret_cast<const char *>(attr->name));
-    len = memadjust(strlen(reinterpret_cast<const char *>(attr->children->content))+1);
+    CFmemclr(attrib->_name, len);
+    CFstrcpy(attrib->_name, len, reinterpret_cast<const char *>(attr->name));
+    len = memadjust(CFstrlen(reinterpret_cast<const char *>(attr->children->content))+1);
     attrib->_value = (char *)new char[len];
-    memset(attrib->_value, 0, len);
-    strcpy(attrib->_value, reinterpret_cast<const char *>(attr->children->content));
+    CFmemclr(attrib->_value, len);
+    CFstrcpy(attrib->_value, len, reinterpret_cast<const char *>(attr->children->content));
     //log_msg("\tPushing attribute %s for element %s has value %s\n",
     //        attr->name, node->name, attr->children->content);
     element->_attributes.push_back(attrib);
     attr = attr->next;
   }
 
-  len = memadjust(strlen(reinterpret_cast<const char *>(node->name))+1);
+  len = memadjust(CFstrlen(reinterpret_cast<const char *>(node->name))+1);
   element->_name = (char *)new char[len];
-  memset(element->_name, 0, len);
-  strcpy(element->_name, reinterpret_cast<const char *>(node->name));
+  CFmemclr(element->_name, len);
+  CFstrcpy(element->_name, len, reinterpret_cast<const char *>(node->name));
   //element->_name = reinterpret_cast<const char *>(node->name);
   if (node->children) {
     //ptr = node->children->content;
     ptr = xmlNodeGetContent(node->children);
     if (ptr != NULL) {
-      if ((strchr((const char *)ptr, '\n') == 0) && (ptr[0] != 0))
+      if ((CFstrchr((const char *)ptr, '\n') == 0) && (ptr[0] != 0))
       {
         if (node->children->content == NULL) {
           //log_msg("Node %s has no contents\n", node->name);
         } else {
           //log_msg("extractChildNode from text for %s has contents %s\n", node->name, ptr);
-          len = memadjust(strlen(reinterpret_cast<const char *>(ptr))+1);
+          len = memadjust(CFstrlen(reinterpret_cast<const char *>(ptr))+1);
           element->_value = (char *)new char[len];
-          memset(element->_value, 0, len);
-          strcpy(element->_value, reinterpret_cast<const char *>(ptr));
+          CFmemclr(element->_value, len);
+          CFstrcpy(element->_value, len, reinterpret_cast<const char *>(ptr));
           //element->_value = reinterpret_cast<const char *>(ptr);
         }
       }
@@ -405,7 +406,7 @@ XML::processNode(xmlTextReaderPtr reader, XMLNode *node)
   xmlReaderTypes type;
 
   if (node == 0) {
-    memset(parent, 0, sizeof(XMLNode *));
+    CFmemclr(parent, sizeof(XMLNode *));
   }
   type = (xmlReaderTypes)xmlTextReaderNodeType(reader);
   depth = xmlTextReaderDepth(reader);
@@ -445,9 +446,9 @@ XML::processNode(xmlTextReaderPtr reader, XMLNode *node)
   case XML_READER_TYPE_ELEMENT:
     element = new XMLNode;
 //      log_msg("%sElement at depth %d is %s for node at %p\n", tabs[depth], depth, name, element);
-    element->_name = (char *)new char[strlen(reinterpret_cast<const char *>(name))+1];
-    memset(element->_name, 0, strlen(reinterpret_cast<const char *>(name))+1);
-    strcpy(element->_name, reinterpret_cast<const char *>(name));
+    element->_name = (char *)new char[CFstrlen(reinterpret_cast<const char *>(name))+1];
+    CFmemclr(element->_name, CFstrlen(reinterpret_cast<const char *>(name))+1);
+    CFstrcpy(element->_name, CFstrlen(reinterpret_cast<const char *>(name))+1, reinterpret_cast<const char *>(name));
     if (node == 0) {
       _nodes = element;
       parent[0] = element;
@@ -468,20 +469,20 @@ XML::processNode(xmlTextReaderPtr reader, XMLNode *node)
   case XML_READER_TYPE_TEXT:
     element = node;
 //      log_msg("%sValue at depth %d is \"%s\" for node at %p\n", tabs[depth], depth, value, element);
-    element->_value = (char *)new char[strlen(reinterpret_cast<const char *>(value))+1];
-    memset(element->_value, 0, strlen(reinterpret_cast<const char *>(value))+1);
-    strcpy(element->_value, reinterpret_cast<const char *>(value));
+    element->_value = (char *)new char[CFstrlen(reinterpret_cast<const char *>(value))+1];
+    CFmemclr(element->_value, CFstrlen(reinterpret_cast<const char *>(value))+1);
+    CFstrcpy(element->_value, CFstrlen(reinterpret_cast<const char *>(value))+1, reinterpret_cast<const char *>(value));
     break;
   case XML_READER_TYPE_ATTRIBUTE:
 	{
     element = node;
     XMLAttr *attrib = new XMLAttr;
-    attrib->_name = (char *)new char[strlen(reinterpret_cast<const char *>(name))+1];
-    memset(attrib->_name, 0, strlen(reinterpret_cast<const char *>(name))+1);
-    strcpy(attrib->_name, reinterpret_cast<const char *>(name));
-    attrib->_value = (char *)new char[strlen(reinterpret_cast<const char *>(value))+1];
-    memset(attrib->_value, 0, strlen(reinterpret_cast<const char *>(value))+1);
-    strcpy(attrib->_value, reinterpret_cast<const char *>(value));
+    attrib->_name = (char *)new char[CFstrlen(reinterpret_cast<const char *>(name))+1];
+    CFmemclr(attrib->_name, CFstrlen(reinterpret_cast<const char *>(name))+1);
+    CFstrcpy(attrib->_name, CFstrlen(reinterpret_cast<const char *>(name))+1, reinterpret_cast<const char *>(name));
+    attrib->_value = (char *)new char[CFstrlen(reinterpret_cast<const char *>(value))+1];
+    CFmemclr(attrib->_value, CFstrlen(reinterpret_cast<const char *>(value))+1);
+    CFstrcpy(attrib->_value, CFstrlen(reinterpret_cast<const char *>(value))+1, reinterpret_cast<const char *>(value));
 //     log_msg("%sPushing attribute %s, value \"%s\" for node %s\n", tabs[depth], name, value, element->_name);
     element->_attributes.push_back(attrib);
     break;

@@ -9,7 +9,7 @@
 #ifndef GAMESWF_STRING_H
 #define GAMESWF_STRING_H
 
-#include "gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
 
 namespace gameswf 
 {

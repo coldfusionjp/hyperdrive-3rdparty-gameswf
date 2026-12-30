@@ -9,6 +9,27 @@
 #ifndef TU_CONFIG_H
 #define TU_CONFIG_H
 
+// #define for building gameswf under Cold Fusion
+#define COLDFUSION_GAMESWF
+
+#ifdef COLDFUSION_GAMESWF
+
+#include "CFFile/IFile.h"
+#include "CFCore/QuickSort.h"
+#include "CFCore/BitStream.h"
+#include "CFCompress/Zlib.h"
+
+extern void *cfswf_malloc(unsigned int size);
+extern void *cfswf_realloc(void *ptr, unsigned int size);
+extern void  cfswf_free(void *ptr);
+
+#define tu_malloc(size) cfswf_malloc(size)
+#define tu_realloc(old_ptr, new_size, old_size) cfswf_realloc(old_ptr, new_size)
+#define tu_free(old_ptr, old_size) cfswf_free(old_ptr)
+
+#define tu_error_exit(error_code, error_message) CFASSERT(false, "gameswf error: %s (%d)", error_message, error_code)
+
+#else
 
 // In case you need some unusual stuff to be predefined.  For example,
 // maybe you #define new/delete to be something special.
@@ -35,6 +56,7 @@
 #define tu_error_exit(error_code, error_message) { fprintf(stderr, error_message); exit(error_code); }
 #endif
 
+#endif // COLDFUSION_GAMESWF
 
 // define TU_CONFIG_LINK_TO_JPEGLIB to 0 to exclude jpeg code from
 // your build.  Be aware of what you're doing -- it may break
@@ -87,7 +109,7 @@
 
 // define TU_CONFIG_LINK_STATIC to 1 to link gameswf statically 
 #ifndef TU_CONFIG_LINK_STATIC
-#	define TU_CONFIG_LINK_STATIC 0
+#	define TU_CONFIG_LINK_STATIC 1
 #endif // TU_CONFIG_LINK_STATIC
 
 #ifndef exported_module

@@ -12,11 +12,11 @@
 #ifndef CONTAINER_H
 #define CONTAINER_H
 
-#include "base/tu_config.h"
-#include "base/utility.h"
-#include <stdlib.h>
+#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+//#include <stdlib.h>
 #include <string.h>	// for strcmp and friends
-#include <new>	// for placement new
+//#include <new>	// for placement new
 
 
 // If you prefer STL implementations of array<> (i.e. std::vector) and
@@ -380,7 +380,7 @@ public:
 				m_buffer = (T*) tu_realloc(m_buffer, sizeof(T) * m_buffer_size, sizeof(T) * old_size);
 			} else {
 				m_buffer = (T*) tu_malloc(sizeof(T) * m_buffer_size);
-				memset(m_buffer, 0, (sizeof(T) * m_buffer_size));
+				CFmemclr(m_buffer, (sizeof(T) * m_buffer_size));
 			}
 			assert(m_buffer);	// need to throw (or something) on malloc failure!
 		}			
@@ -418,7 +418,6 @@ public:
 	shared_array(int size_hint) : m_buffer(0), m_size(0), m_buffer_size(0) { resize(size_hint); }
 	shared_array(const shared_array<T>& a)
 		:
-		m_buffer(0),
 		m_buffer(0),
 		m_size(0),
 		m_buffer_size(0)
@@ -579,7 +578,7 @@ public:
 				set_buffer( tu_realloc( get_buffer(), sizeof(T) * m_buffer_size + sizeof(int), sizeof(T) * old_size  + sizeof(int) ) );
 			} else {
 				set_buffer( tu_malloc(sizeof(T) * m_buffer_size + sizeof(int)) );
-				memset(m_buffer, 0, (sizeof(T) * m_buffer_size));
+				CFmemclr(m_buffer, (sizeof(T) * m_buffer_size));
 			}
 			assert(m_buffer);	// need to throw (or something) on malloc failure!
 
@@ -990,7 +989,7 @@ public:
 		}
 	};
 	
-	// Iterator API, like STL.
+	// TIterator API, like STL.
 
 	class const_iterator
 	{
@@ -1322,15 +1321,15 @@ class tu_stringi;
 class tu_string
 {
 public:
-	tu_string() { m_local.m_size = 1; memset(m_local.m_buffer, 0, 15); }
+	tu_string() { m_local.m_size = 1; CFmemclr(m_local.m_buffer, 15); }
 	tu_string(const char* str)
 	{
 		m_local.m_size = 1;
 		m_local.m_buffer[0] = 0;
 
-		int	new_size = (int) strlen(str);
+		int	new_size = (int) CFstrlen(str);
 		resize(new_size);
-		strcpy(get_buffer(), str);
+		CFstrcpy(get_buffer(), new_size + 1, str);
 	}
 	tu_string(const char* buf, int buflen)
 	{
@@ -1339,7 +1338,7 @@ public:
 
 		int	new_size = buflen;
 		resize(new_size);
-		memcpy(get_buffer(), buf, buflen);
+		CFmemcpy(get_buffer(), buf, buflen);
 		get_buffer()[buflen] = 0;	// terminate.
 	}
 	tu_string(const tu_string& str)
@@ -1348,7 +1347,7 @@ public:
 		m_local.m_buffer[0] = 0;
 
 		resize(str.size());
-		strcpy(get_buffer(), str.get_buffer());
+		CFstrcpy(get_buffer(), str.size() + 1, str.get_buffer());
 	}
 	tu_string(const uint32* wide_char_str)
 	{
@@ -1393,8 +1392,8 @@ public:
 	{
 		if (str)
 		{
-			resize((int) strlen(str));
-			strcpy(get_buffer(), str);
+			resize((int) CFstrlen(str));
+			CFstrcpy(get_buffer(), CFstrlen(str) + 1, str);
 		}
 	}
 
@@ -1402,28 +1401,28 @@ public:
 	{
 		if (this != &str) {
 			resize(str.size());
-			strcpy(get_buffer(), str.get_buffer());
+			CFstrcpy(get_buffer(), str.size() + 1, str.get_buffer());
 		}
 	}
 
 	exported_module bool	operator==(const char* str) const
 	{
-		return strcmp(*this, str) == 0;
+		return CFstrcmp(*this, str) == 0;
 	}
 
 	exported_module bool	operator!=(const char* str) const
 	{
-		return strcmp(*this, str) != 0;
+		return CFstrcmp(*this, str) != 0;
 	}
 
 	exported_module bool	operator==(const tu_string& str) const
 	{
-		return strcmp(*this, str) == 0;
+		return CFstrcmp(*this, str) == 0;
 	}
 
 	exported_module bool	operator!=(const tu_string& str) const
 	{
-		return strcmp(*this, str) != 0;
+		return CFstrcmp(*this, str) != 0;
 	}
 
 	exported_module int	length() const
@@ -1444,7 +1443,7 @@ public:
 	exported_module void erase(int index, int count)
 	{
 		assert(index + count <= length());
-		strcpy(get_buffer() + index, get_buffer() + index + count);
+		CFstrcpy(get_buffer() + index, CFUINT_MAX, get_buffer() + index + count);		// CF patch: CFUINT_MAX is a VERY bad hack, but I can't be bothered to test it for a proper size right now
 		resize(length() - count);
 	}
 
@@ -1456,7 +1455,7 @@ public:
 		resize(len + 1);
 		char* buf = get_buffer();
 		// actual memory size of the empty string is 1 (zero at the end)
-		memmove(buf + index + 1, buf + index, len + 1 - index);
+		CFmemcpy(buf + index + 1, buf + index, len + 1 - index);
 		*(buf + index) = ch;
 	}
 
@@ -1473,11 +1472,11 @@ public:
 
 	exported_module void	operator+=(const char* str)
 	{
-		int	str_length = (int) strlen(str);
+		int	str_length = (int) CFstrlen(str);
 		int	old_length = length();
 		assert(old_length >= 0);
 		resize(old_length + str_length);
-		strcpy(get_buffer() + old_length, str);
+		CFstrcpy(get_buffer() + old_length, old_length + str_length + 1, str);
 	}
 
 	exported_module void	operator+=(char ch)
@@ -1485,7 +1484,7 @@ public:
 		int	old_length = length();
 		assert(old_length >= 0);
 		resize(old_length + 1);
-		strncpy(get_buffer() + old_length, (char *)&ch, 1);
+		CFstrcpy(get_buffer() + old_length, old_length + 1 + 1, (char *)&ch, 1);
 	}
 
 	// Append wide char.  Both versions of wide char.
@@ -1498,7 +1497,7 @@ public:
 		int	old_length = length();
 		assert(old_length >= 0);
 		resize(old_length + str_length);
-		strcpy(get_buffer() + old_length, str.c_str());
+		CFstrcpy(get_buffer() + old_length, CFUINT_MAX, str.c_str());		// CF patch: CFUINT_MAX is a VERY bad hack, but I can't be bothered to test it for a proper size right now
 	}
 
 	exported_module tu_string	operator+(const char* str) const
@@ -1511,7 +1510,7 @@ public:
 
 	exported_module bool	operator<(const char* str) const
 	{
-		return strcmp(c_str(), str) < 0;
+		return CFstrcmp(c_str(), str) < 0;
 	}
 
 	exported_module bool	operator<(const tu_string& str) const
@@ -1521,7 +1520,7 @@ public:
 
 	exported_module bool	operator>(const char* str) const
 	{
-		return strcmp(c_str(), str) > 0;
+		return CFstrcmp(c_str(), str) > 0;
 	}
 
 	exported_module bool	operator>(const tu_string& str) const

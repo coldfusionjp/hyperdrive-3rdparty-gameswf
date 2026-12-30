@@ -5,12 +5,12 @@
 
 // Some non-inline implementation help for generic containers.
 
+#include "precomp.h"
 
-#include "base/container.h"
-#include "base/utf8.h"
-#include "base/tu_random.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/utf8.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
 #include <stdarg.h>
-
 
 void tu_string::append_wide_char(uint16 c)
 {
@@ -57,10 +57,10 @@ void	tu_string::resize(int new_size)
 			// round up.
 			capacity = (capacity + 15) & ~15;
 			char*	buf = (char*) tu_malloc(capacity);
-                        memset(buf, 0, capacity);
+                        CFmemclr(buf, capacity);
 
 			// Copy existing data.
-			strcpy(buf, m_local.m_buffer);
+			CFstrcpy(buf, capacity, m_local.m_buffer);
 
 			// Set the heap state.
 			m_heap.m_buffer = buf;
@@ -83,7 +83,7 @@ void	tu_string::resize(int new_size)
 
 			// Copy existing string info.
 			m_local.m_size = (char) (new_size + 1);
-			strncpy(m_local.m_buffer, old_buffer, 15);
+			CFstrcpy(m_local.m_buffer, m_local.m_size, old_buffer, 15);
 			m_local.m_buffer[new_size] = 0;	// ensure termination.
 
 			tu_free(old_buffer, old_capacity);
@@ -156,7 +156,7 @@ template<class char_type>
 
 	assert(offset == bytes_needed);
 	assert((*result)[offset - 1] == 0);
-	assert(result->length() == (int) strlen(result->c_str()));
+	assert(result->length() == (int) CFstrlen(result->c_str()));
 }
 
 
@@ -174,11 +174,11 @@ void tu_string::encode_utf8_from_wchar(tu_string* result, const uint16* wstr)
 
 /*static*/ int	tu_string::stricmp(const char* a, const char* b)
 {
-#ifdef _WIN32
-	return ::stricmp(a, b);
-#else
-	return strcasecmp(a, b);
-#endif
+//#ifdef _WIN32
+	return CFstricmp(a, b);
+//#else
+//	return strcasecmp(a, b);
+//#endif
 }
 
 
@@ -218,7 +218,7 @@ tu_string	tu_string::utf8_to_upper() const
 			// We've hit the end of the string; don't go further.
 			return str;
 		}
-		str += toupper(c);
+		str += CFtoupper(c);
 	}
   
 	return str;
@@ -237,7 +237,7 @@ tu_string	tu_string::utf8_to_lower() const
 			// We've hit the end of the string; don't go further.
 			return str;
 		}
-		str += tolower(c);
+		str += CFtolower(c);
 	}
   
 	return str;
@@ -327,7 +327,7 @@ tu_string string_printf(const char* fmt, ...)
 
 	va_list ap;
 	va_start(ap, fmt);
-	vsnprintf(s_buffer, BUFFER_SIZE, fmt, ap);
+	CFvsnprintf(s_buffer, BUFFER_SIZE, fmt, ap);
 	va_end(ap);
 
 	return s_buffer;
@@ -585,11 +585,11 @@ void	test_stringi_hash()
 		{
 			if (i & (1 << c))
 			{
-				key[c] = toupper(key[c]);
+				key[c] = CFtoupper(key[c]);
 			}
 			else
 			{
-				key[c] = tolower(key[c]);
+				key[c] = CFtolower(key[c]);
 			}
 		}
 

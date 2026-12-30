@@ -5,14 +5,14 @@
 
 // A list of active characters.
 
+#include "precomp.h"
 
-
-#include "gameswf/gameswf_dlist.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_root.h"
-#include <typeinfo>
+#include "3rdparty/gameswf/src/gameswf/gameswf_dlist.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+//#include <typeinfo>
 
 
 
@@ -663,7 +663,7 @@ namespace gameswf
 			character*	ch = get_character(i);
 			if (ch->get_name().c_str())
 			{
-				printf("%s\n", ch->get_name().c_str());
+				CFLOG("%s\n", ch->get_name().c_str());
 			}
 		}
 	}

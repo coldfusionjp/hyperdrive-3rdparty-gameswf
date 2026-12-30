@@ -5,8 +5,10 @@
 
 // This file contains mainly code from http_server that is needed by as_loadvars
 
-#include "net/http_helper.h"
-#include "base/utility.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/net/http_helper.h"
+#include "3rdparty/gameswf/src/base/utility.h"
 
 #define is_ascii(_c_) ( (_c_&0x80) == 0 )
 

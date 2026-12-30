@@ -21,15 +21,15 @@
 #define EAR_CLIP_TRIANGULATE_IMPL_H
 
 
-#include "base/grid_index.h"
-#include "base/tu_random.h"
-#include "base/vert_types.h"
-#include <algorithm>
+#include "3rdparty/gameswf/src/base/grid_index.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
+#include "3rdparty/gameswf/src/base/vert_types.h"
+//#include <algorithm>
 
 
 //#define PROFILE_TRIANGULATE
 #ifdef PROFILE_TRIANGULATE
-#include "base/tu_timer.h"
+#include "3rdparty/gameswf/base/tu_timer.h"
 #endif // PROFILE_TRIANGULATE
 
 
@@ -138,6 +138,13 @@ struct path_info {
 
 		return m_leftmost_vert < pi.m_leftmost_vert;
 	}
+
+	bool operator>(const path_info& pi) const {
+		assert(m_leftmost_vert >= 0);
+		assert(pi.m_leftmost_vert >= 0);
+
+		return m_leftmost_vert > pi.m_leftmost_vert;
+	}
 };
 
 
@@ -200,16 +207,20 @@ static int	compare_vertices(const poly_vert& a, const poly_vert& b)
 	return 0;
 }
 
-
 // Helper for sorting verts.
 struct vert_index_sorter {
 	vert_index_sorter(const array<poly_vert>& verts)
 		: m_verts(verts) {
 	}
 
-	// Return true if m_verts[a] < m_verts[b].
-	bool operator()(int a, int b) {
-		return compare_vertices(m_verts[a], m_verts[b]) == -1;
+//	// Return true if m_verts[a] < m_verts[b].
+//	bool operator()(int a, int b) {
+//		return compare_vertices(m_verts[a], m_verts[b]) == -1;
+//	}
+
+	sint sortFunc(const int &a, const int &b)
+	{
+		return compare_vertices(m_verts[a], m_verts[b]);
 	}
 
 	const array<poly_vert>& m_verts;
@@ -304,7 +315,7 @@ static void join_paths_into_one_poly(tristate* ts)
 	// of two paths.
 	if (ts->m_input_paths.size() > 1) {
 		// Sort polys in order of each poly's leftmost vert.
-		std::sort(&ts->m_input_paths[0], &ts->m_input_paths[0] + ts->m_input_paths.size());
+		CFCore::quickSort<false>(&ts->m_input_paths[0], ts->m_input_paths.size());
 		assert(ts->m_input_paths[0].m_leftmost_vert <= ts->m_input_paths[1].m_leftmost_vert);
 
 		// Init index to speed up edge-crossing checks.
@@ -394,7 +405,9 @@ static void sort_and_remap(tristate* ts)
 	}
 	vert_index_sorter sorter(verts);
 	if (vert_indices.size()) {
-		std::sort(&vert_indices[0], &vert_indices[0] + vert_indices.size(), sorter);
+		CFCore::quickSort<false>(&vert_indices[0], vert_indices.size(), [&sorter](const int &a, const int &b) -> sint {
+			return sorter.sortFunc(a, b);
+		});
 	}
 
 	// Make the old-to-new mapping.

@@ -11,14 +11,17 @@
 #define GAMESWF_H
 
 
+#include "3rdparty/gameswf/src/base/tu_types.h"
 #include <ctype.h>	// for poxy wchar_t
 //#include <stdarg.h>	// for va_list arg to character::call_method_args()
-#include <assert.h>
-#include "base/image.h"	// for delete m_suspended_image
-#include "base/container.h"	// for hash<...>
-#include "base/smart_ptr.h"
+#ifndef COLDFUSION_GAMESWF
+ #include <assert.h>
+#endif
+#include "3rdparty/gameswf/src/base/image.h"	// for delete m_suspended_image
+#include "3rdparty/gameswf/src/base/container.h"	// for hash<...>
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
 
-class tu_file;
+//class tu_file;
 class render_handler;
 class weak_proxy;	// forward decl; defined in base/smart_ptr.h
 
@@ -104,7 +107,7 @@ namespace gameswf
 	// NOTE: the returned tu_file* will be delete'd by gameswf
 	// when it is done using it.  Your file_opener_function may
 	// return NULL in case the requested file can't be opened.
-	typedef tu_file* (*file_opener_callback)(const char* url_or_path);
+	typedef CFFile::IFile* (*file_opener_callback)(const char* url_or_path);
 	exported_module void	register_file_opener_callback(file_opener_callback opener);
 
 	// ActionScripts embedded in a movie can use the built-in
@@ -116,8 +119,8 @@ namespace gameswf
 	// The handler gets the character* that the script is
 	// embedded in, and the two string arguments passed by the
 	// script to fscommand().
-	typedef void (*fscommand_callback)(character* movie, const char* command, const char* arg);
-	exported_module void	register_fscommand_callback(fscommand_callback handler);
+	typedef void (*fscommand_callback)(character* movie, const char* command, const char* param, void *arg);
+	exported_module void	register_fscommand_callback(fscommand_callback handler, void *arg = NULL);
 
 	// Use this to control how finely curves are subdivided.  1.0
 	// is the default; it's a pretty good value.  Larger values
@@ -409,7 +412,7 @@ namespace gameswf
 		DO_NOT_LOAD_FONT_SHAPES
 	};
 	movie_definition*	create_movie_no_recurse(
-		tu_file*		input_stream,
+		CFFile::IFile*		input_stream,
 		create_bitmaps_flag	cbf,
 		create_font_shapes_flag cfs);
 
@@ -790,7 +793,7 @@ namespace gameswf
 		//
 		// Returns 0 on success, or a non-zero error-code on
 		// failure.
-		int	process_swf(tu_file* swf_out, tu_file* swf_in, const process_options& options);
+		int	process_swf(CFFile::IFile* swf_out, CFFile::IFile* swf_in, const process_options& options);
 	}
 
 }	// namespace gameswf

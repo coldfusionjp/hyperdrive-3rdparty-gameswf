@@ -7,8 +7,9 @@
 //
 // Much useful info at "UTF-8 and Unicode FAQ" http://www.cl.cam.ac.uk/~mgk25/unicode.html
 
+#include "precomp.h"
 
-#include "base/utf8.h"
+#include "3rdparty/gameswf/src/base/utf8.h"
 
 
 Uint32	utf8::decode_next_unicode_character(const char** utf8_buffer)

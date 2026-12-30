@@ -6,7 +6,11 @@
 // The Color class lets you set the RGB color value and color transform
 // of movie clips and retrieve those values once they have been set. 
 
-#include "gameswf/gameswf_as_classes/as_color.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_color.h"
+
+using namespace CFMath;
 
 namespace gameswf
 {
@@ -39,9 +43,9 @@ namespace gameswf
 		}
 
 		cxform	cx = obj->m_target->get_cxform();
-		Uint8 r = (Uint8) ceil(cx.m_[0][0] * 255.0f);
-		Uint8 g = (Uint8) ceil(cx.m_[1][0] * 255.0f);
-		Uint8 b = (Uint8) ceil(cx.m_[2][0] * 255.0f);
+		Uint8 r = (Uint8) CFceil(cx.m_[0][0] * 255.0f);
+		Uint8 g = (Uint8) CFceil(cx.m_[1][0] * 255.0f);
+		Uint8 b = (Uint8) CFceil(cx.m_[2][0] * 255.0f);
 
 		fn.result->set_int(r << 16 | g << 8 | b);
 	}
@@ -87,10 +91,10 @@ namespace gameswf
 		}
 
 		cxform	cx = obj->m_target->get_cxform();
-		Uint8 r = (Uint8) ceil(cx.m_[0][0] * 255.0f);
-		Uint8 g = (Uint8) ceil(cx.m_[1][0] * 255.0f);
-		Uint8 b = (Uint8) ceil(cx.m_[2][0] * 255.0f);
-		Uint8 a = (Uint8) ceil(cx.m_[3][0] * 255.0f);
+		Uint8 r = (Uint8) CFceil(cx.m_[0][0] * 255.0f);
+		Uint8 g = (Uint8) CFceil(cx.m_[1][0] * 255.0f);
+		Uint8 b = (Uint8) CFceil(cx.m_[2][0] * 255.0f);
+		Uint8 a = (Uint8) CFceil(cx.m_[3][0] * 255.0f);
 
 		as_object* tobj = new as_object();
 		tobj->set_member("ra", r / 255.0f * 100.0f);	// percent (-100..100)

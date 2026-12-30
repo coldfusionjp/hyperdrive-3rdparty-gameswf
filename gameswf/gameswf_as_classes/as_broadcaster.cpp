@@ -10,9 +10,11 @@
 // to create one or more listener objects that receive notification anytime 
 // the broadcasting object calls the broadcastMessage() method. 
 
-#include "gameswf/gameswf_as_classes/as_broadcaster.h"
-#include "gameswf/gameswf_as_classes/as_array.h"
-#include "gameswf/gameswf_function.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_broadcaster.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_array.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
 
 namespace gameswf
 {

@@ -5,10 +5,23 @@
 
 // TCP implementation of net_socket
 
+#include "precomp.h"
 
-#include "net/net_interface_tcp.h"
-#include "base/tu_timer.h"
-#include "base/container.h"
+#include "3rdparty/gameswf/src/net/net_interface_tcp.h"
+#include "3rdparty/gameswf/src/base/tu_timer.h"
+#include "3rdparty/gameswf/src/base/container.h"
+
+// check if network is disabled (CFusion + !win32 platform)
+#ifdef COLDFUSION_GAMESWF
+ #ifndef _WIN32
+  #define GAMESWF_NETWORK_DISABLED
+ #endif
+#endif
+
+#ifdef GAMESWF_NETWORK_DISABLED
+ #undef INVALID_SOCKET
+ #define INVALID_SOCKET		-1
+#endif
 
 static tu_string s_proxy;
 static int s_proxy_port;
@@ -38,7 +51,9 @@ m_error(0)
 
 net_socket_tcp::~net_socket_tcp()
 {
+#ifndef GAMESWF_NETWORK_DISABLED
 	closesocket(m_sock);
+#endif
 }
 
 int net_socket_tcp::get_error() const
@@ -54,6 +69,7 @@ bool net_socket_tcp::is_open() const
 bool net_socket_tcp::is_readable() const
 // Return true if this socket has incoming data available.
 {
+#ifndef GAMESWF_NETWORK_DISABLED
 	fd_set fds;
 	FD_ZERO(&fds);
 	FD_SET(m_sock, &fds);
@@ -63,7 +79,7 @@ bool net_socket_tcp::is_readable() const
 		// Socket has data available.
 		return true;
 	}
-
+#endif
 	return false;
 }
 
@@ -75,6 +91,7 @@ int net_socket_tcp::read(void* data, int bytes, float timeout_seconds)
 
 	int total_bytes_read = 0;
 
+#ifndef GAMESWF_NETWORK_DISABLED
 	for (;;)
 	{
 		int bytes_read = recv(m_sock, (char*) data, bytes, 0);
@@ -109,8 +126,7 @@ int net_socket_tcp::read(void* data, int bytes, float timeout_seconds)
 			else
 			{
 				// Presumably something bad.
-				fprintf(stderr, "net_socket_tcp::read() error in recv, error code = %d\n",
-					WSAGetLastError());
+				CFLOGX(CFLog::Error, "net_socket_tcp::read() error in recv, error code = %d\n", WSAGetLastError());
 				return total_bytes_read;
 			}
 		}
@@ -128,6 +144,7 @@ int net_socket_tcp::read(void* data, int bytes, float timeout_seconds)
 			break;
 		}
 	}
+#endif
 
 	return total_bytes_read;
 }
@@ -141,6 +158,7 @@ int net_socket_tcp::read_line(tu_string* data, int maxbytes, float timeout_secon
 // either we read maxbytes, or we timed out or the socket
 // closed or something.
 {
+#ifndef GAMESWF_NETWORK_DISABLED
 	assert(data);
 
 	uint64 start = tu_timer::get_ticks();
@@ -164,8 +182,7 @@ int net_socket_tcp::read_line(tu_string* data, int maxbytes, float timeout_secon
 			else
 			{
 				// Presumably something bad.
-				fprintf(stderr, "net_socket_tcp::read() error in recv, error code = %d\n",
-					WSAGetLastError());
+				CFLOGX(CFLog::Error, "net_socket_tcp::read() error in recv, error code = %d\n", WSAGetLastError());
 				return 0;
 			}
 		} else if (bytes_read == 0) {
@@ -213,6 +230,7 @@ int net_socket_tcp::read_line(tu_string* data, int maxbytes, float timeout_secon
 
 		// else keep reading.
 	}
+#endif
 
 	return 0;
 }
@@ -226,6 +244,7 @@ int net_socket_tcp::write(const void* data, int bytes, float timeout_seconds)
 
 	int total_bytes_written = 0;
 
+#ifndef GAMESWF_NETWORK_DISABLED
 	for (;;)
 	{
 		int bytes_sent = send(m_sock, (const char*) data, bytes, 0);
@@ -268,6 +287,9 @@ int net_socket_tcp::write(const void* data, int bytes, float timeout_seconds)
 		}
 		// else keep trying.
 	}
+#else
+	return 0;
+#endif
 }
 
 //	server
@@ -275,10 +297,11 @@ net_interface_tcp::net_interface_tcp(int port_number) :
 m_port_number(port_number),
 m_socket(INVALID_SOCKET)
 {
+#ifndef GAMESWF_NETWORK_DISABLED
 	m_socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 	if (m_socket == INVALID_SOCKET)
 	{
-		fprintf(stderr, "can't open listen socket\n");
+		CFLOGX(CFLog::Error, "can't open listen socket\n");
 		return;
 	}
 
@@ -292,7 +315,7 @@ m_socket(INVALID_SOCKET)
 	int ret = bind(m_socket, (LPSOCKADDR) &saddr, sizeof(saddr));
 	if (ret == SOCKET_ERROR)
 	{
-		fprintf(stderr, "bind failed\n");
+		CFLOGX(CFLog::Error, "bind failed\n");
 		closesocket(m_socket);
 		m_socket = INVALID_SOCKET;
 		return;
@@ -304,7 +327,7 @@ m_socket(INVALID_SOCKET)
 	ret = listen(m_socket, SOMAXCONN);
 	if (ret == SOCKET_ERROR)
 	{
-		fprintf(stderr, "listen() failed\n");
+		CFLOGX(CFLog::Error, "listen() failed\n");
 		closesocket(m_socket);
 		m_socket = INVALID_SOCKET;
 		return;
@@ -314,6 +337,7 @@ m_socket(INVALID_SOCKET)
 	// accept() doesn't block if there's no pending
 	// connection.
 	set_nonblock();
+#endif
 }
 
 void net_interface_tcp::set_nonblock()
@@ -322,9 +346,11 @@ void net_interface_tcp::set_nonblock()
 	int mode = 1;
 	ioctlsocket(m_socket, FIONBIO, (u_long FAR*) &mode);
 #else
+ #ifndef GAMESWF_NETWORK_DISABLED
 	int mode = fcntl(m_socket, F_GETFL, 0);
 	mode |= O_NONBLOCK;
 	fcntl(m_socket, F_SETFL, mode);
+ #endif
 #endif
 }
 
@@ -339,10 +365,11 @@ net_socket* net_interface_tcp::connect(const char* c_host, int port)
 	assert(c_host);
 	assert(port > 0);
 
+#ifndef GAMESWF_NETWORK_DISABLED
 	m_socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 	if (m_socket == INVALID_SOCKET)
 	{
-		fprintf(stderr, "can't open listen socket\n");
+		CFLOGX(CFLog::Error, "can't open listen socket\n");
 		return NULL;
 	}
 
@@ -368,14 +395,14 @@ net_socket* net_interface_tcp::connect(const char* c_host, int port)
 
 	if (he == NULL)
 	{
-		fprintf(stderr, "can't find '%s'\n", host);
+		CFLOGX(CFLog::Error, "can't find '%s'\n", host);
 		closesocket(m_socket);
 		m_socket = INVALID_SOCKET;
 		return NULL;
 	}
 
 	// get server address
-	memcpy(&saddr.sin_addr, he->h_addr, he->h_length);
+	CFmemcpy(&saddr.sin_addr, he->h_addr, he->h_length);
 
 	//      printf("The IP address is '%d.%d.%d.%d'\n", 
 	//				saddr.sin_addr.S_un.S_un_b.s_b1,
@@ -386,7 +413,7 @@ net_socket* net_interface_tcp::connect(const char* c_host, int port)
 	int rc = ::connect(m_socket, (struct sockaddr*) &saddr, sizeof(struct sockaddr));
 	if (rc != 0)
 	{
-		fprintf(stderr, "can't connect to '%s', port %d\n", host, m_port_number);
+		CFLOGX(CFLog::Error, "can't connect to '%s', port %d\n", host, m_port_number);
 		closesocket(m_socket);
 		m_socket = INVALID_SOCKET;
 		return NULL;
@@ -398,11 +425,16 @@ net_socket* net_interface_tcp::connect(const char* c_host, int port)
 	set_nonblock();
 
 	return new net_socket_tcp(m_socket);
+#else
+	return NULL;
+#endif
 }
 
 net_interface_tcp::~net_interface_tcp()
 {
+#ifndef GAMESWF_NETWORK_DISABLED
 	closesocket(m_socket);
+#endif
 }
 
 bool net_interface_tcp::is_valid() const
@@ -417,6 +449,7 @@ bool net_interface_tcp::is_valid() const
 
 net_socket* net_interface_tcp::accept()
 {
+#ifndef GAMESWF_NETWORK_DISABLED
 	// Accept an incoming request.
 	SOCKET	remote_socket;
 
@@ -428,6 +461,7 @@ net_socket* net_interface_tcp::accept()
 	}
 
 	return new net_socket_tcp(remote_socket);
+#endif
 	// TODO implement
 	return NULL;
 }
@@ -444,7 +478,7 @@ bool net_init()
 	if (wsa.wVersion != version_requested)
 	{	
 		// TODO log_error
-		fprintf(stderr, "Bad Winsock version %d\n", wsa.wVersion);
+		CFLOGX(CFLog::Error, "Bad Winsock version %d\n", wsa.wVersion);
 		return false;
 	}
 #endif

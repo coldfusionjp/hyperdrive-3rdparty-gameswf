@@ -10,20 +10,20 @@
 #define GAMESWF_SPRITE_H
 
 
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_as_classes/as_mcloader.h"
-#include "gameswf/gameswf_dlist.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_movie_def.h"
-#include "gameswf/gameswf_root.h"
-#include "gameswf/gameswf_sprite_def.h"
-#include "gameswf/gameswf_types.h"
-#include "gameswf/gameswf_canvas.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_mcloader.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_dlist.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_canvas.h"
 
-#include "base/container.h"
-#include "base/utility.h"
-#include "base/smart_ptr.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
 #include <stdarg.h>
 
 namespace gameswf
@@ -233,7 +233,7 @@ namespace gameswf
 		// drawing API
 		canvas* get_canvas();
 
-		virtual const char*	typeof() { return "movieclip"; }
+		virtual const char*	typeof_() { return "movieclip"; }
 		virtual	void enumerate(as_environment* env);
 	};
 }

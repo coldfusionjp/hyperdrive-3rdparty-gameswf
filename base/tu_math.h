@@ -8,7 +8,7 @@
 #ifndef TU_MATH_H
 #define TU_MATH_H
 
-#include "base/tu_config.h"
+#include "3rdparty/gameswf/src/base/tu_config.h"
 #include <math.h>
 #include <float.h>
 
@@ -29,12 +29,13 @@
 #endif
 
 
+/* the code below fails to compile on Android as json.hpp uses "not std::isfinite()" on line 1464.  all platforms support isfinite() these days, so this is not needed.
 // isfinite() comes with C99; fake version here in case compiler lacks it.
 #ifndef isfinite
 #define isfinite(x) (sizeof(x) == sizeof(float) ? isfinitef(x) : isfinited(x))
 #define isfinitef(x) ((x) >= -FLT_MAX && (x) <= FLT_MAX)	// NAN should fail this, yes?
 #define isfinited(x) ((x) >= -DBL_MAX && (x) <= DBL_MAX)
 #endif // not isfinite
-
+*/
 
 #endif // TU_MATH_H

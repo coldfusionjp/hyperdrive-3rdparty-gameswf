@@ -6,14 +6,16 @@
 // TrueType font rasterizer based on freetype library
 // Also serve as fontlib
 
-#include "base/tu_config.h"
+#include "precomp.h"
 
-#include "gameswf/gameswf_render.h"
-#include "gameswf_freetype.h"
-#include "gameswf_log.h"
-#include "gameswf_canvas.h"
-#include "base/utility.h"
-#include "base/container.h"
+#include "3rdparty/gameswf/src/base/tu_config.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_freetype.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_canvas.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/container.h"
 
 #ifdef _WIN32
 	#include <Windows.h>
@@ -154,7 +156,7 @@ namespace gameswf
 	//TODO for Linux
 
 	// hack
-	if (strstr(font_name, "Times New Roman"))
+	if (CFstrstr(font_name, "Times New Roman"))
 	{
 		file_name = "/usr/share/fonts/truetype/times";
 		if (is_bold && is_italic)
@@ -332,7 +334,7 @@ namespace gameswf
 		int	h = 1; while (h < bitmap.rows) { h <<= 1; }
 
 		image::alpha* alpha = image::create_alpha(w, h);
-		memset(alpha->m_data, 0, alpha->m_width * alpha->m_height);
+		CFmemclr(alpha->m_data, alpha->m_width * alpha->m_height);
 
 		// copy image to alpha
 		for (int i = 0; i < bitmap.rows; i++)

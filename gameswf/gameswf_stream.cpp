@@ -6,23 +6,24 @@
 // SWF stream wrapper class, for loading variable-length data from a
 // stream, and keeping track of SWF tag boundaries.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
 
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_types.h"
-#include "base/tu_file.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+//#include "3rdparty/gameswf/src/base/tu_file.h"
 #include <string.h>
 
 
 namespace gameswf
 {
 	
-	stream::stream(tu_file* input)
-		:
-		m_input(input),
-		m_current_byte(0),
-		m_unused_bits(0)
+	stream::stream(CFFile::IFile* input) : BitStream(input)
+//		:
+//		m_input(input),
+//		m_current_byte(0),
+//		m_unused_bits(0)
 	{
 	}
 
@@ -31,8 +32,10 @@ namespace gameswf
 	{
 	}
 
+/*
 	bool stream::read_bool() {
-		return read_uint(1) ? true : false;
+		return BitStream::readbool();
+//		return read_uint(1) ? true : false;
 	}
 
 // @@ better?
@@ -89,7 +92,7 @@ namespace gameswf
 					bits_needed = 0;
 				}
 			} else {
-				m_current_byte = m_input->read_byte();
+				m_current_byte = m_input->readu8();
 				m_unused_bits = 8;
 			}
 		}
@@ -118,12 +121,12 @@ namespace gameswf
 
 		return value;
 	}
-
+*/
 
 	float	stream::read_fixed()
 	{
-		m_unused_bits = 0;
-		Sint32	val = m_input->read_le32();
+//		m_unused_bits = 0;
+		Sint32	val = read_u32();
 		return (float) val / 65536.0f;
 	}
 
@@ -132,36 +135,35 @@ namespace gameswf
 	// 5 bits for the exponent, with an exponent bias of 16
 	// 10 bits for the mantissa
 	{
-		m_unused_bits = 0;
+//		m_unused_bits = 0;
 
-		Uint16	val = m_input->read_le16();
-		Uint32 x = (val & 0x8000) << 16;
+		CFf32 f;
+		Uint16 val = read_u16();
+		f._u32 = (val & 0x8000) << 16;
 		int exponent = (val & 0x7C00) >> 10;
 
 		// Special Values
 		if (exponent)
 		{
-			x |= (exponent + (127 - 16)) << 23;	// exponent
+			f._u32 |= (exponent + (127 - 16)) << 23;	// exponent
 		}
 
 		// mantissa
-		x |= (val & 0x3FF) << 13;
+		f._u32 |= (val & 0x3FF) << 13;
 
-		float f;
-		assert(sizeof(float) == sizeof(Uint32));
-		memcpy(&f, &x, sizeof(float));
-		return f;
+		return f._f32;
 	}
 
+/*
 	float	stream::read_float()
 	// 1 bit for the sign
 	// 8 bits for the exponent, with an exponent bias of 127
 	// 23 bits for the mantissa
 	{
-		m_unused_bits = 0;
+//		m_unused_bits = 0;
 
 		// not tested
-		Uint32 val = m_input->read_le32();
+		Uint32 val = m_input->readu32le();
 		float f;
 		assert(sizeof(float) == sizeof(Uint32));
 		memcpy(&f, &val, sizeof(float));
@@ -173,10 +175,10 @@ namespace gameswf
 	// 11 bits for the exponent, with an exponent bias of 1023
 	// 52 bits for the mantissa
 	{
-		m_unused_bits = 0;
+//		m_unused_bits = 0;
 
 		// not tested
-		Uint64	val = m_input->read_le64();
+		Uint64	val = m_input->readu64le();
 		double f;
 		assert(sizeof(double) == sizeof(Uint64));
 		memcpy(&f, &val, sizeof(double));
@@ -185,25 +187,31 @@ namespace gameswf
 
 	void	stream::align() { m_unused_bits = 0; m_current_byte = 0; }
 
-	Uint8	stream::read_u8() { align(); return m_input->read_byte(); }
-	Sint8	stream::read_s8() { align(); return m_input->read_byte(); }
+	Uint8	stream::read_u8() { align(); return m_input->readu8(); }
+	Sint8	stream::read_s8() { align(); return m_input->reads8(); }
 	Uint16	stream::read_u16()
 	{
 		align();
 //		IF_DEBUG(printf("filepos = %d ", SDL_RWtell(m_input)));
-		int	val = m_input->read_le16();
+		int	val = m_input->readu16le();
 //		IF_DEBUG(log_msg("val = 0x%X\n", val));
 		return val;
 	}
-	Sint16	stream::read_s16() { align(); return m_input->read_le16(); }
+	Sint16	stream::read_s16() { align(); return m_input->reads16le(); }
 	Uint32	stream::read_u32()
 	{
 		align();
-		Uint32	val = m_input->read_le32();
+		Uint32	val = m_input->readu32le();
 		return val;
 	}
-	Sint32	stream::read_s32() { align(); return m_input->read_le32(); }
+	Sint32	stream::read_s32() { align(); return m_input->reads32le(); }
 
+	void stream::read_buf(void *buf, uint size)
+	{
+		align();
+		m_input->read(buf, size);
+	}
+*/
 
 	char*	stream::read_string()
 	// Reads *and new[]'s* the string from the given file.
@@ -214,7 +222,7 @@ namespace gameswf
 
 		array<char>	buffer;
 		char	c;
-		while ((c = read_u8()) != 0)
+		while ((c = readu8()) != 0)
 		{
 			buffer.push_back(c);
 		}
@@ -226,7 +234,7 @@ namespace gameswf
 		}
 
 		char*	retval = new char[buffer.size()];
-		strcpy(retval, &buffer[0]);
+		CFstrcpy(retval, buffer.size(), &buffer[0]);
 
 		return retval;
 	}
@@ -237,8 +245,6 @@ namespace gameswf
 	// Ownership passes to the caller; caller must delete[] the
 	// string when it is done with it.
 	{
-		align();
-
 		int	len = read_u8();
 		if (len <= 0)
 		{
@@ -247,12 +253,8 @@ namespace gameswf
 		else
 		{
 			char*	buffer = new char[len + 1];
-			int	i;
-			for (i = 0; i < len; i++)
-			{
-				buffer[i] = read_u8();
-			}
-			buffer[i] = 0;	// terminate.
+			BitStream::readBuf(buffer, len);
+			buffer[len] = 0;	// terminate.
 
 			return buffer;
 		}
@@ -262,7 +264,7 @@ namespace gameswf
 	int	stream::get_position()
 	// Return our current (byte) position in the input stream.
 	{
-		return m_input->get_position();
+		return BitStream::tell();
 	}
 
 
@@ -281,7 +283,7 @@ namespace gameswf
 		}
 
 		// Do the seek.
-		m_input->set_position(pos);
+		BitStream::seek(pos);
 	}
 
 
@@ -301,9 +303,10 @@ namespace gameswf
 		int	tag_header = read_u16();
 		int	tag_type = tag_header >> 6;
 		int	tag_length = tag_header & 0x3F;
-		assert(m_unused_bits == 0);
+//		assert(m_unused_bits == 0);
+		assert(BitStream::toAlign() == 0);
 		if (tag_length == 0x3F) {
-			tag_length = m_input->read_le32();
+			tag_length = read_u32();
 		}
 
 		IF_VERBOSE_PARSE(log_msg("---------------tag type = %d, tag length = %d\n", tag_type, tag_length));
@@ -322,9 +325,9 @@ namespace gameswf
 		assert(m_tag_stack.size() > 0);
 		int	end_pos = m_tag_stack.back();
 		m_tag_stack.pop_back();
-		m_input->set_position(end_pos);
+		BitStream::seek(end_pos);
 
-		m_unused_bits = 0;
+//		m_unused_bits = 0;
 	}
 
 } // end namespace gameswf

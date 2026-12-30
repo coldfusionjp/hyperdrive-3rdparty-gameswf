@@ -6,8 +6,8 @@
 #ifndef GAMESWF_AS_COLOR_TRANSFORM_H
 #define GAMESWF_AS_COLOR_TRANSFORM_H
 
-#include "gameswf/gameswf_action.h"	// for as_object
-#include "gameswf/gameswf_character.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
+#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
 
 namespace gameswf
 {

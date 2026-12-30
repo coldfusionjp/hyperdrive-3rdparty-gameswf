@@ -10,7 +10,7 @@
 #define GAMESWF_STYLES_H
 
 
-#include "gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
 
 
 namespace gameswf

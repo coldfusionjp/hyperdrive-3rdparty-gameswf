@@ -10,7 +10,7 @@
 #include "config.h"
 #endif
 
-#include "gameswf/gameswf_action.h"	// for as_object
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
 
 namespace gameswf
 {

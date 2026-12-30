@@ -3,13 +3,15 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_value.h"
-#include "gameswf/gameswf_character.h"
-#include "gameswf/gameswf_sprite.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_function.h"
-#include "gameswf/gameswf_render.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_value.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
 
 #if TU_CONFIG_LINK_TO_LIB3DS == 1
 	#include "plugins/lib3ds/gameswf_3ds_inst.h"
@@ -82,7 +84,7 @@ namespace gameswf
 		}
 
 		// is unloadMovie() ?
-		if (strlen(url) == 0)
+		if (CFstrlen(url) == 0)
 		{
 			character* parent = target->get_parent();
 			if (parent)
@@ -410,14 +412,14 @@ namespace gameswf
 	as_value* as_environment::get_register(int reg)
 	{
 		as_value* val = local_register_ptr(reg);
-		IF_VERBOSE_ACTION(log_msg("-------------- get_register(%d): %s at 0x%X\n", 
+		IF_VERBOSE_ACTION(log_msg("-------------- get_register(%d): %s at %p\n", 
 			reg, val->to_string(), val->to_object()));
 		return val;
 	}
 
 	void as_environment::set_register(int reg, const as_value& val)
 	{
-		IF_VERBOSE_ACTION(log_msg("-------------- set_register(%d): %s at 0x%X\n",
+		IF_VERBOSE_ACTION(log_msg("-------------- set_register(%d): %s at %p\n",
 			reg, val.to_string(), val.to_object()));
 		*local_register_ptr(reg) = val;
 	}
@@ -494,11 +496,11 @@ namespace gameswf
 	// If no colon, returns false and leaves *path & *var alone.
 	{
 		// Search for colon.
-		const char* colon = strrchr(var_path.c_str(), '.');
+		const char* colon = CFstrrchr(var_path.c_str(), '.');
 		if (colon == NULL)
 		{
 			// Is there a ':'?  Find the last one, if any.
-			colon = strrchr(var_path.c_str(), ':');
+			colon = CFstrrchr(var_path.c_str(), ':');
 			if (colon == NULL)
 			{
 				return false;

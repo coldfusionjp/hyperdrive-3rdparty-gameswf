@@ -8,13 +8,13 @@
 #ifndef GAMESWF_FUNCTION_H
 #define GAMESWF_FUNCTION_H
 
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_environment.h"
-#include "gameswf/gameswf_object.h"
-#include "gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_environment.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_object.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
 
-#include "base/container.h"
-#include "base/smart_ptr.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
 
 namespace gameswf
 {
@@ -31,7 +31,7 @@ namespace gameswf
 			else return as_object::is(class_id);
 		}
 
-		virtual const char*	typeof() { return "function"; }
+		virtual const char*	typeof_() { return "function"; }
 		virtual const char*	to_string()
 		{
 			// NOT THREAD SAFE!!!

@@ -5,10 +5,12 @@
 
 // video implementation
 
-#include "gameswf/gameswf_video_impl.h"
-#include "gameswf/gameswf_video_base.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_as_classes/as_netstream.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_base.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_netstream.h"
 
 namespace gameswf
 {

@@ -5,13 +5,19 @@
 
 // Some basic types for gameswf.
 
-#include "gameswf/gameswf_types.h"
+#include "precomp.h"
 
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf.h"
+#include "CFMath/Trigonometry.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
 #include <string.h>
+
+using namespace CFMath;
 
 
 namespace gameswf
@@ -26,12 +32,12 @@ namespace gameswf
 	// Bitwise comparison; return true if *this is bitwise
 	// identical to p.
 	{
-		return memcmp(this, &p, sizeof(p)) == 0;
+		return CFmemcmpEq(this, &p, sizeof(p));
 	}
 	
 	float point::get_length() const
 	{
-		return sqrt( m_x * m_x + m_y * m_y );
+		return CFsqrt( m_x * m_x + m_y * m_y );
 	}
 
 	void point::twips_to_pixels()
@@ -73,7 +79,7 @@ namespace gameswf
 	void	matrix::set_identity()
 	// Set the matrix to identity.
 	{
-		memset(&m_[0], 0, sizeof(m_));
+		CFmemclr(&m_[0], sizeof(m_));
 		m_[0][0] = 1;
 		m_[1][1] = 1;
 	}
@@ -134,8 +140,8 @@ namespace gameswf
 	// Set the scale & rotation part of the matrix.
 	// angle in radians.
 	{
-		float	cos_angle = cosf(angle);
-		float	sin_angle = sinf(angle);
+		float	cos_angle = CFcos(angle);
+		float	sin_angle = CFsin(angle);
 		m_[0][0] = x_scale * cos_angle;
 		m_[0][1] = y_scale * -sin_angle;
 		m_[1][0] = x_scale * sin_angle;
@@ -298,12 +304,12 @@ namespace gameswf
 		float	basis0_length2 = m_[0][0] * m_[0][0] + m_[0][1] * m_[0][1];
 		float	basis1_length2 = m_[1][0] * m_[1][0] + m_[1][1] * m_[1][1];
 		float	max_length2 = fmax(basis0_length2, basis1_length2);
-		return sqrtf(max_length2);
+		return CFsqrt(max_length2);
 	}
 
 	float	matrix::get_x_scale() const
 	{
-		float	scale = sqrtf(m_[0][0] * m_[0][0] + m_[0][1] * m_[0][1]);
+		float	scale = CFsqrt(m_[0][0] * m_[0][0] + m_[0][1] * m_[0][1]);
 
 		// Are we turned inside out?
 		if (get_determinant() < 0.f)
@@ -316,7 +322,7 @@ namespace gameswf
 
 	float	matrix::get_y_scale() const
 	{
-		return sqrtf(m_[1][1] * m_[1][1] + m_[1][0] * m_[1][0]);
+		return CFsqrt(m_[1][1] * m_[1][1] + m_[1][0] * m_[1][0]);
 	}
 
 	float	matrix::get_rotation() const
@@ -329,11 +335,11 @@ namespace gameswf
 			// Matches get_x_scale().
 			//
 			// @@ this may not be how Macromedia does it!  Test this!
-			return atan2f(m_[1][0], -m_[0][0]);
+			return CFatan(f32(m_[1][0]), f32(-m_[0][0]));
 		}
 		else
 		{
-			return atan2f(m_[1][0], m_[0][0]);
+			return CFatan(f32(m_[1][0]), f32(m_[0][0]));
 		}
 	}
 

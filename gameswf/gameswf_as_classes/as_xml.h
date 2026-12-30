@@ -4,10 +4,10 @@
 //#define DEBUG_MEMORY_ALLOCATION 1
 
 #include "base/tu_config.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/gameswf_log.h"
 
 #ifdef HAVE_LIBXML
 
@@ -29,13 +29,13 @@ class XMLAttr {
   XMLAttr *operator = (XMLAttr node) {
     log_msg("\t\tCopying XMLAttr object at %p\n", this);
     
-    _name = new char[strlen(node._name)+2];
-    memset(_name, 0, strlen(node._name)+2);
-    strcpy(_name, node._name);
+    _name = new char[CFstrlen(node._name)+2];
+    CFmemclr(_name, CFstrlen(node._name)+2);
+    CFstrcpy(_name, CFstrlen(node._name)+2, node._name);
 
-    _value = new char[strlen(node._value)+2];
-    memset(_value, 0, strlen(node._value)+2);
-    strcpy(_value, node._value);
+    _value = new char[CFstrlen(node._value)+2];
+    CFmemclr(_value, CFstrlen(node._value)+2);
+    CFstrcpy(_value, CFstrlen(node._valie)+2, node._value);
 
     return this;
   }

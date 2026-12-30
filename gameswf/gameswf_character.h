@@ -9,15 +9,17 @@
 #ifndef GAMESWF_CHARACTER_H
 #define GAMESWF_CHARACTER_H
 
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_types.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_function.h"
-#include <assert.h>
-#include "base/container.h"
-#include "base/utility.h"
-#include "base/smart_ptr.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#ifndef COLDFUSION_GAMESWF
+ #include <assert.h>
+#endif
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
 #include <stdarg.h>
 
 namespace gameswf
@@ -59,8 +61,8 @@ namespace gameswf
 		// Caching.
 		//
 
-		virtual void	output_cached_data(tu_file* out, const cache_options& options) {}
-		virtual void	input_cached_data(tu_file* in) {}
+		virtual void	output_cached_data(CFFile::IFile* out, const cache_options& options) {}
+		virtual void	input_cached_data(CFFile::IFile* in) {}
 
 		// for definetext, definetext2 & defineedittext tags
 		virtual void	csm_textsetting(stream* in, int tag_type) { assert(0); };

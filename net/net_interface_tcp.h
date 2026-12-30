@@ -6,12 +6,17 @@
 #ifndef NET_INTERFACE_TCP_H
 #define NET_INTERFACE_TCP_H
 
+#include "3rdparty/gameswf/src/base/tu_config.h"
+
 #ifdef _WIN32
 
-#include "Winsock.h"
+#include <winsock2.h>
 #define strdup _strdup
 
 #else
+
+// else... unsupported if building for Cold Fusion
+#ifndef COLDFUSION_GAMESWF
 
 #include <sys/socket.h>
 #include <fcntl.h>
@@ -19,6 +24,8 @@
 #include <errno.h>
 #include <arpa/inet.h>
 #include <netdb.h>
+
+#endif // COLDFUSION_GAMESWF
 
 typedef int SOCKET;
 
@@ -33,7 +40,7 @@ typedef int SOCKET;
 
 #endif
 
-#include "net/net_interface.h"
+#include "3rdparty/gameswf/src/net/net_interface.h"
 
 void set_proxy(const char* host, int port);
 int get_proxy_port();

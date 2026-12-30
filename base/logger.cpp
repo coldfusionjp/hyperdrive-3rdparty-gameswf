@@ -5,12 +5,12 @@
 
 // Helpers for logging messages & errors.
 
+#include "precomp.h"
 
-#include "base/logger.h"
+#include "3rdparty/gameswf/src/base/logger.h"
 
 #include <stdio.h>
 #include <stdarg.h>
-
 
 namespace logger
 {
@@ -32,11 +32,11 @@ namespace logger
 
 	void standard_logger(log_type e, const char* message)
 	{
-		if (e == ERROR) {
-			fprintf(stderr, message);
+		if (e == _ERROR) {
+			fputs(message, stderr);
 		} else {
-			// NORMAL or VERBOSE
-			printf(message);
+			// _NORMAL or _VERBOSE
+			puts(message);
 		}
 	}
 
@@ -63,7 +63,7 @@ namespace logger
 		char	buffer[BUFFER_SIZE];		\
 		va_list ap;				\
 		va_start(ap, fmt);			\
-		vsnprintf(buffer, BUFFER_SIZE, fmt, ap);\
+		CFvsnprintf(buffer, BUFFER_SIZE, fmt, ap);\
 		va_end(ap);
 
 
@@ -73,7 +73,7 @@ namespace logger
 		if (FLAG_verbose_log && s_log_callback)
 		{
 			FORMAT_INTO_BUFFER(fmt);
-			s_log_callback(VERBOSE, buffer);
+			s_log_callback(_VERBOSE, buffer);
 		}
 	}
 
@@ -84,7 +84,7 @@ namespace logger
 		if (s_log_callback)
 		{
 			FORMAT_INTO_BUFFER(fmt);
-			s_log_callback(NORMAL, buffer);
+			s_log_callback(_NORMAL, buffer);
 		}
 	}
 
@@ -95,7 +95,7 @@ namespace logger
 		if (s_log_callback)
 		{
 			FORMAT_INTO_BUFFER(fmt);
-			s_log_callback(ERROR, buffer);
+			s_log_callback(_ERROR, buffer);
 		}
 	}
 }

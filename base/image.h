@@ -5,15 +5,19 @@
 
 // Handy image utilities for RGB surfaces.
 
-#ifndef IMAGE_H
-#define IMAGE_H
+#ifndef GAMESWF_IMAGE_H
+#define GAMESWF_IMAGE_H
 
+namespace CFTexture {
+	class JPEGLoader;
+}
 
-#include "base/tu_config.h"
-#include "base/tu_types.h"
-#include "base/container.h"
+#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "3rdparty/gameswf/src/base/container.h"
 
-class tu_file;
+//class tu_file;
+namespace gameswf { struct stream; };
 namespace jpeg { struct input; };
 
 
@@ -97,23 +101,25 @@ namespace image
 
 	void	zoom(image_base* src, image_base* dst);
 
-	void	write_jpeg(tu_file* out, rgb* image, int quality);
-	void	write_tga(tu_file* out, rgba* image);
+#if 0
+	void	write_jpeg(CFFile::IFile* out, rgb* image, int quality);
+	void	write_tga(CFFile::IFile* out, rgba* image);
+#endif
 
 	exported_module rgb*	read_jpeg(const char* filename);
-	exported_module rgb*	read_jpeg(tu_file* in);
+	exported_module rgb*	read_jpeg(gameswf::stream *in);
 
 	// For reading SWF JPEG2-style image data (slight variation on
 	// ordinary JPEG).
-	rgb*	read_swf_jpeg2(tu_file* in);
+	rgb*	read_swf_jpeg2(gameswf::stream *in);
 
 	// For reading SWF JPEG2-style image data, using pre-loaded
 	// headers stored in the given jpeg::input object.
-	rgb*	read_swf_jpeg2_with_tables(jpeg::input* loader);
+	rgb*	read_swf_jpeg2_with_tables(gameswf::stream *in, CFTexture::JPEGLoader *loader);
 
 	// For reading SWF JPEG3-style image data, like ordinary JPEG, 
 	// but stores the data in rgba format.
-	rgba*	read_swf_jpeg3(tu_file* in);
+	rgba*	read_swf_jpeg3(gameswf::stream *in);
 
 	// Fast, in-place, DESTRUCTIVE resample.  For making mip-maps.
 	// Munges the input image to produce the output image.
@@ -122,7 +128,7 @@ namespace image
 };
 
 
-#endif // IMAGE_H
+#endif // GAMESWF_IMAGE_H
 
 // Local Variables:
 // mode: C++

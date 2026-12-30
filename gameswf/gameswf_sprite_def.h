@@ -29,7 +29,7 @@
 #define GAMESWF_SPRITE_DEF_H
 
 
-//#include "gameswf/gameswf.h"
+//#include "3rdparty/gameswf/gameswf.h"
 //#include "base/container.h"
 
 namespace gameswf
@@ -74,8 +74,8 @@ namespace gameswf
 		virtual void	add_character(int id, character_def* ch) { log_error("add_character tag appears in sprite tags!\n"); }
 		virtual void	add_font(int id, font* ch) { log_error("add_font tag appears in sprite tags!\n"); }
 		virtual font*	get_font(int id) { return m_movie_def->get_font(id); }
-		virtual void	set_jpeg_loader(jpeg::input* j_in) { assert(0); }
-		virtual jpeg::input*	get_jpeg_loader() { return NULL; }
+		virtual void	set_jpeg_loader(CFTexture::JPEGLoader* j_in) { assert(0); }
+		virtual CFTexture::JPEGLoader*	get_jpeg_loader() { return NULL; }
 		virtual bitmap_character_def*	get_bitmap_character(int id) { return m_movie_def->get_bitmap_character(id); }
 		virtual void	add_bitmap_character(int id, bitmap_character_def* ch) { log_error("add_bc appears in sprite tags!\n"); }
 		virtual sound_sample*	get_sound_sample(int id) { return m_movie_def->get_sound_sample(id); }
@@ -100,12 +100,12 @@ namespace gameswf
 //		virtual void	generate_font_bitmaps() { assert(0); }
 
 
-		virtual void	output_cached_data(tu_file* out, const cache_options& options)
+		virtual void	output_cached_data(CFFile::IFile* out, const cache_options& options)
 		{
 			// Nothing to do.
 			return;
 		}
-		virtual void	input_cached_data(tu_file* in)
+		virtual void	input_cached_data(CFFile::IFile* in)
 		{
 			// Nothing to do.
 			return;

@@ -3,7 +3,9 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
-#include "gameswf/gameswf_listener.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_listener.h"
 
 namespace gameswf
 {
@@ -122,7 +124,7 @@ namespace gameswf
 
 	as_object*	listener::operator[](const tu_stringi& name) const
 	{
-		int index = atoi(name.c_str());
+		int index = CFatoi(name.c_str());
 		if (index >= 0 && index < m_listeners.size())
 		{
 			int nonzero = 0;
@@ -130,7 +132,7 @@ namespace gameswf
 			{
 				if (m_listeners[i] != NULL)
 				{
-					if (nonzero = index)
+					if (nonzero == index)
 					{
 						return m_listeners[i].get_ptr();
 					}

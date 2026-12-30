@@ -10,33 +10,35 @@
 #define GAMESWF_STREAM_H
 
 
-#include "base/container.h"
-class tu_file;
+#include "3rdparty/gameswf/src/base/container.h"
+//class tu_file;
 
 
 namespace gameswf
 {
 	// stream is used to encapsulate bit-packed file reads.
-	struct stream
+	struct stream : public CFCore::BitStream
 	{
-		stream(tu_file* input);
+		stream(CFFile::IFile* input);
 		~stream();
 
-		bool	read_bool();
-		int	read_uint(int bitcount);
-		int	read_sint(int bitcount);
+		CFINLINE bool read_bool()				{ return BitStream::readbool();			}
+		CFINLINE int read_uint(int bitcount)	{ return (int)BitStream::readuint(bitcount);	}
+		CFINLINE int read_sint(int bitcount)	{ return (int)BitStream::readsint(bitcount);	}
+
 		float	read_fixed();
 		float	read_float16();
-		float	read_float();
-		double	read_double();
-		void	align();
+		CFINLINE float	read_float()			{ BitStream::align(); return BitStream::readf32le();	}
+		CFINLINE double	read_double()			{ BitStream::align(); return BitStream::readf64le();	}
+//		void	align();
 
-		Uint8	read_u8();
-		Sint8	read_s8();
-		Uint16	read_u16();
-		Sint16	read_s16();
-		Uint32	read_u32();
-		Sint32	read_s32();
+		CFINLINE Uint8	read_u8()				{ BitStream::align(); return BitStream::readu8();		}
+		CFINLINE Sint8	read_s8()				{ BitStream::align(); return BitStream::reads8();		}
+		CFINLINE Uint16	read_u16()				{ BitStream::align(); return BitStream::readu16le();	}
+		CFINLINE Sint16	read_s16()				{ BitStream::align(); return BitStream::reads16le();	}
+		CFINLINE Uint32	read_u32()				{ BitStream::align(); return BitStream::readu32le();	}
+		CFINLINE Sint32	read_s32()				{ BitStream::align(); return BitStream::reads32le();	}
+
 		int     read_variable_count()
 		{
 			int count = read_u8();
@@ -44,6 +46,8 @@ namespace gameswf
 				count = read_u16();
 			return count;
 		};
+
+		CFINLINE void	read_buf(void *buf, uint size)	{ BitStream::align(); BitStream::readBuf(buf, size); }
 
 		// For null-terminated string.
 		char*	read_string();	// reads *and new[]'s* the string -- ownership passes to caller!
@@ -57,12 +61,12 @@ namespace gameswf
 		int	open_tag();
 		void	close_tag();
 
-		tu_file*	get_underlying_stream() { return m_input; }
+//		CFFile::IFile*	get_underlying_stream() { return m_input; }
 
 	private:
-		tu_file*	m_input;
-		Uint8	m_current_byte;
-		Uint8	m_unused_bits;
+//		CFFile::IFile*	m_input;
+//		Uint8	m_current_byte;
+//		Uint8	m_unused_bits;
 
 		array<int>	m_tag_stack;	// position of end of tag
 	};

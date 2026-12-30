@@ -5,16 +5,18 @@
 
 // ActionScript value type.
 
-#include "gameswf/gameswf_value.h"
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_root.h"
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_character.h"
-#include "gameswf/gameswf_function.h"
-#include "gameswf/gameswf_movie_def.h"
-#include "gameswf/gameswf_as_classes/as_number.h"
-#include "gameswf/gameswf_as_classes/as_boolean.h"
-#include "gameswf/gameswf_as_classes/as_string.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_value.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_number.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_boolean.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
 #include <float.h>
 
 namespace gameswf
@@ -455,6 +457,12 @@ namespace gameswf
 		set_double(val);
 	}
 
+	as_value::as_value(long val) :
+		m_type(UNDEFINED)
+	{
+		set_double(val);
+	}
+
 	as_value::as_value(double val) :
 		m_type(NUMBER),
 		m_number(val)
@@ -499,7 +507,7 @@ namespace gameswf
 		set_as_object(new as_c_function(func));
 	}
 
-	const char*	as_value::typeof() const
+	const char*	as_value::typeof_() const
 	{
 		switch (m_type)
 		{
@@ -518,7 +526,7 @@ namespace gameswf
 			case OBJECT:
 				if (m_object)
 				{
-					return m_object->typeof();
+					return m_object->typeof_();
 				}
 				return "null";
 
@@ -526,7 +534,7 @@ namespace gameswf
 			{
 				as_value val;
 				get_property(&val);
-				return val.typeof();
+				return val.typeof_();
 			}
 
 			default:
@@ -607,7 +615,7 @@ namespace gameswf
 		// way to do it.  Everything else just
 		// continues to work.
 
-#if (WCHAR_MAX != MAXINT)
+#if 1 //(WCHAR_MAX != MAXINT)
 		tu_string::encode_utf8_from_wchar(&m_string, (const uint16 *)wstr);
 #else
 # if (WCHAR_MAX != MAXSHORT)

@@ -5,11 +5,13 @@
 
 // ActionScript function.
 
-#include "gameswf/gameswf_function.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_character.h"
-#include "gameswf/gameswf_sprite.h"
-#include "gameswf/gameswf_as_classes/as_array.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_array.h"
 
 namespace gameswf
 {
@@ -168,7 +170,7 @@ namespace gameswf
 			if (m_function2_flags & 0x01)
 			{
 				// preload 'this' into a register.
-				IF_VERBOSE_ACTION(log_msg("-------------- preload this=0x%X to register %d\n",
+				IF_VERBOSE_ACTION(log_msg("-------------- preload this=%p to register %d\n",
 					this_ptr, current_reg));
 				env->set_register(current_reg, this_ptr);
 				current_reg++;
@@ -219,7 +221,7 @@ namespace gameswf
 			if (m_function2_flags & 0x10)
 			{
 				// Put 'super' in a register.
-				IF_VERBOSE_ACTION(log_msg("-------------- preload super=0x%X to register %d\n",
+				IF_VERBOSE_ACTION(log_msg("-------------- preload super=%p to register %d\n",
 					fn.this_ptr->get_proto(), current_reg));
 				env->set_register(current_reg, fn.this_ptr->get_proto());
 				current_reg++;
@@ -247,7 +249,7 @@ namespace gameswf
 				// Put '_parent' in a register.
 				array<with_stack_entry>	dummy;
 				as_value	parent = env->get_variable("_parent", dummy);
-				IF_VERBOSE_ACTION(log_msg("-------------- preload _parent=0x%X to register %d\n", parent, current_reg));
+				IF_VERBOSE_ACTION(log_msg("-------------- preload _parent=0x%X to register %d\n", parent.to_int(), current_reg));
 				env->set_register(current_reg, parent);
 				current_reg++;
 			}
@@ -255,7 +257,7 @@ namespace gameswf
 			if (m_function2_flags & 0x100)
 			{
 				// Put '_global' in a register.
-				IF_VERBOSE_ACTION(log_msg("-------------- preload _global=0x%X to register %d\n", get_global(), current_reg));
+				IF_VERBOSE_ACTION(log_msg("-------------- preload _global=%p to register %d\n", get_global(), current_reg));
 				env->set_register(current_reg, get_global());
 				current_reg++;
 			}

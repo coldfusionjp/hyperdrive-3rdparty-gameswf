@@ -9,8 +9,8 @@
 #ifndef NET_INTERFACE_H
 #define NET_INTERFACE_H
 
-#include "base/tu_types.h"
-#include "base/container.h"
+#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "3rdparty/gameswf/src/base/container.h"
 #include <string.h>
 
 
@@ -71,7 +71,7 @@ struct net_socket
 
 	int write_string(const char* str, float timeout_seconds)
 	{
-		return write(str, (int) strlen(str), timeout_seconds);
+		return write(str, (int) CFstrlen(str), timeout_seconds);
 	}
 
 	int write_string(const tu_string& str, float timeout_seconds)

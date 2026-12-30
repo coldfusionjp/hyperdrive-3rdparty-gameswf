@@ -10,11 +10,15 @@
 // http://sswf.sourceforge.net/SWFalexref.html
 // http://www.openswf.org
 
-#include "gameswf/gameswf_movie_def.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf_root.h"
-#include "gameswf/gameswf_sprite.h"
-#include "base/tu_random.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
+
+using namespace CFMath;
 
 namespace gameswf
 {
@@ -400,7 +404,7 @@ namespace gameswf
 				m_on_event_load_called = true;
 				m_movie->on_event(event_id::LOAD);
 			}
-			m_time_remainder = fmod(m_time_remainder - m_frame_time, m_frame_time);
+			m_time_remainder = CFmod(m_time_remainder - m_frame_time, m_frame_time);
 
 			get_heap()->clear_garbage();
 

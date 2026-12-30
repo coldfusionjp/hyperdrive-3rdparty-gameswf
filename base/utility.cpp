@@ -5,10 +5,12 @@
 
 // Various little utility functions, macros & typedefs.
 
-#include "base/utility.h"
-#include "base/dlmalloc.h"
+#include "precomp.h"
 
-#ifdef _WIN32
+#include "3rdparty/gameswf/src/base/utility.h"
+//#include "3rdparty/gameswf/src/base/dlmalloc.h"
+
+#if defined(_WIN32) && !defined(_WIN64)
 #ifndef NDEBUG
 
 int	tu_testbed_assert_break(const char* filename, int linenum, const char* expression)
@@ -53,6 +55,7 @@ void	operator delete[](void* ptr)
 void dump_memory_stats(const char *from, int line, const char *label) 
 // Dump the internal statistics from malloc() so we can track memory leaks
 {
+#ifndef COLDFUSION_GAMESWF
 
 // This doesn't compile on Windows.
 #if  !defined(_WIN32) && !defined(__APPLE_CC__)
@@ -91,4 +94,6 @@ void dump_memory_stats(const char *from, int line, const char *label)
 #endif  // not USE_DMALLOC
 
 #endif  // not _WIN32
+
+#endif // COLDFUSION_GAMESWF
 }

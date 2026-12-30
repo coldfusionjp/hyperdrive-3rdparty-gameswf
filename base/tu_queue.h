@@ -8,7 +8,7 @@
 #ifndef TU_QUEUE_H
 #define TU_QUEUE_H
 
-#include "base/utility.h"
+#include "3rdparty/gameswf/src/base/utility.h"
 
 template<class T>
 class tu_queue

@@ -3,8 +3,15 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
-#include "gameswf/gameswf_as_classes/as_math.h"
-#include "base/tu_random.h"
+#include "precomp.h"
+
+#include "CFMath/Trigonometry.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_math.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
+
+using namespace CFMath;
+
 
 namespace gameswf
 {
@@ -24,26 +31,26 @@ namespace gameswf
 	}
 #else
 	// One-argument simple functions.
-	#define MATH_WRAP_FUNC1(funcname)							\
+	#define MATH_WRAP_FUNC1(funcname, actualfunc)						\
 	void	math_##funcname(const fn_call& fn)						\
 	{											\
 		double	arg = fn.arg(0).to_number();						\
-		fn.result->set_double(funcname(arg));						\
+		fn.result->set_double(actualfunc(arg));						\
 	}
 #endif
 
-	MATH_WRAP_FUNC1(fabs);
-	MATH_WRAP_FUNC1(acos);
-	MATH_WRAP_FUNC1(asin);
-	MATH_WRAP_FUNC1(atan);
-	MATH_WRAP_FUNC1(ceil);
-	MATH_WRAP_FUNC1(cos);
-	MATH_WRAP_FUNC1(exp);
-	MATH_WRAP_FUNC1(floor);
-	MATH_WRAP_FUNC1(log);
-	MATH_WRAP_FUNC1(sin);
-	MATH_WRAP_FUNC1(sqrt);
-	MATH_WRAP_FUNC1(tan);
+	MATH_WRAP_FUNC1(fabs, CFabs);
+	MATH_WRAP_FUNC1(acos, CFacos);
+	MATH_WRAP_FUNC1(asin, CFasin);
+	MATH_WRAP_FUNC1(atan, CFatan);
+	MATH_WRAP_FUNC1(ceil, CFceil);
+	MATH_WRAP_FUNC1(cos, CFcos);
+	MATH_WRAP_FUNC1(exp, CFpowe);
+	MATH_WRAP_FUNC1(floor, CFfloor);
+	MATH_WRAP_FUNC1(log, CFlog);
+	MATH_WRAP_FUNC1(sin, CFsin);
+	MATH_WRAP_FUNC1(sqrt, CFsqrt);
+	MATH_WRAP_FUNC1(tan, CFtan);
 
 #if 0
 	// Two-argument functions.
@@ -64,10 +71,10 @@ namespace gameswf
 		fn.result->set_double(expr);											\
 	}
 #endif
-	MATH_WRAP_FUNC2_EXP(atan2, (atan2(arg0, arg1)));
-	MATH_WRAP_FUNC2_EXP(max, (arg0 > arg1 ? arg0 : arg1));
-	MATH_WRAP_FUNC2_EXP(min, (arg0 < arg1 ? arg0 : arg1));
-	MATH_WRAP_FUNC2_EXP(pow, (pow(arg0, arg1)));
+	MATH_WRAP_FUNC2_EXP(atan2, (CFatan(arg0, arg1)));
+	MATH_WRAP_FUNC2_EXP(max, (CFmax(arg0, arg1)));
+	MATH_WRAP_FUNC2_EXP(min, (CFmin(arg0, arg1)));
+	MATH_WRAP_FUNC2_EXP(pow, (CFpow(arg0, arg1)));
 
 	// A couple of oddballs.
 	void	math_random(const fn_call& fn)
@@ -79,7 +86,7 @@ namespace gameswf
 	{
 		// round argument to nearest int.
 		double	arg0 = fn.arg(0).to_number();
-		fn.result->set_double(floor(arg0 + 0.5));
+		fn.result->set_double(CFfloor(arg0 + 0.5));
 	}
 	
 	as_object* math_init()

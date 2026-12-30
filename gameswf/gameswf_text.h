@@ -10,17 +10,17 @@
 //	therefore make new base class for text_def & edit_text_def
 //	and move csm_textsetting() to it.
 
-#include "base/utf8.h"
-#include "base/utility.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_shape.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_font.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf_as_classes/as_textformat.h"
-#include "gameswf/gameswf_root.h"
-#include "gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/base/utf8.h"
+#include "3rdparty/gameswf/src/base/utility.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_shape.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_font.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_textformat.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
 
 namespace gameswf
 {

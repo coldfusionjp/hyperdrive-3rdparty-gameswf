@@ -3,7 +3,9 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
-#include "gameswf/gameswf_as_classes/as_number.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_number.h"
 
 namespace gameswf
 {
@@ -35,7 +37,7 @@ namespace gameswf
 			tu_string res;
 			int val = (int) number;
 			int radix = fn.arg(0).to_int();
-			if (radix >= 2 && radix <= (int) strlen(s_hex_digits))
+			if (radix >= 2 && radix <= (int) CFstrlen(s_hex_digits))
 			{
 				do
 				{

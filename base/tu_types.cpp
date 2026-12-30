@@ -1,4 +1,4 @@
-// tu_types.cpp	-- Ignacio Castaño, Thatcher Ulrich 2003
+// tu_types.cpp	-- Ignacio CastaÃ±o, Thatcher Ulrich 2003
 
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
@@ -6,9 +6,10 @@
 // Minimal typedefs.  Follows SDL conventions; falls back on SDL.h if
 // platform isn't obvious.
 
+#include "precomp.h"
 
-#include "base/tu_types.h"
-#include "base/utility.h"
+#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "3rdparty/gameswf/src/base/utility.h"
 
 
 bool	tu_types_validate()
@@ -29,7 +30,7 @@ bool	tu_types_validate()
 	}
 
 	// Endian checks.
-	char* buf = "1234";
+	const char* buf = "1234";
 
 #ifdef _TU_LITTLE_ENDIAN_
 	if (*(Uint32*) buf != 0x34333231)

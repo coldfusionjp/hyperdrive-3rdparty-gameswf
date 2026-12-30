@@ -6,11 +6,12 @@
 // Code to wrap zlib compression/decompression around a tu_file
 // stream.
 
+#include "precomp.h"
 
-#include "base/zlib_adapter.h"
-#include "base/tu_file.h"
-#include "base/utility.h"
-
+#include "CFFile/FilterCompress.h"
+#include "3rdparty/gameswf/src/base/zlib_adapter.h"
+//#include "3rdparty/gameswf/src/base/tu_file.h"
+#include "3rdparty/gameswf/src/base/utility.h"
 
 #if !TU_CONFIG_LINK_TO_ZLIB
 
@@ -18,24 +19,27 @@
 // Stubs, in case client doesn't want to link to zlib.
 namespace zlib_adapter
 {
-	tu_file*	make_inflater(tu_file* in) { return NULL; }
-	tu_file*	make_deflater(tu_file* out) { return NULL; }
+	CFFile::IFile*	make_inflater(CFFile::File* in) { return NULL; }
+	CFFile::IFile*	make_deflater(CFFile::File* out) { return NULL; }
 }
 
 
 #else // TU_CONFIG_LINK_TO_ZLIB
 
 
+#ifndef COLDFUSION_GAMESWF
 #include <zlib.h>
+#endif
 
 
 namespace zlib_adapter
 {
+#if 0
 	const int	ZBUF_SIZE = 4096;
 
 	struct inflater_impl
 	{
-		tu_file*	m_in;
+		CFFile::IFile*	m_in;
 		z_stream	m_zstream;
 		int	m_initial_stream_pos;	// position of the input stream where we started inflating.
 		int	m_logical_stream_pos;	// current stream position of uncompressed data.
@@ -46,19 +50,24 @@ namespace zlib_adapter
 		int	m_error;
 
 
-		inflater_impl(tu_file* in)
+		inflater_impl(CFFile::IFile* in)
 		// Constructor.
 			:
 			m_in(in),
-			m_initial_stream_pos(in->get_position()),
+			m_initial_stream_pos(in->tell()),
 			m_logical_stream_pos(0),
 			m_at_eof(false),
 			m_error(0)
 		{
 			assert(m_in);
 
+#ifndef COLDFUSION_GAMESWF
 			m_zstream.zalloc = (alloc_func)0;
 			m_zstream.zfree = (free_func)0;
+#else
+			m_zstream.zalloc = cfswf_zlibAlloc;
+			m_zstream.zfree = cfswf_zlibFree;
+#endif
 			m_zstream.opaque = (voidpf)0;
 
 			m_zstream.next_in  = 0;
@@ -97,7 +106,7 @@ namespace zlib_adapter
 			m_zstream.avail_out = 0;
 
 			// Rewind the underlying stream.
-			m_in->set_position(m_initial_stream_pos);
+			m_in->seek(m_initial_stream_pos);
 
 			m_logical_stream_pos = 0;
 		}
@@ -118,7 +127,7 @@ namespace zlib_adapter
 				if (m_zstream.avail_in == 0)
 				{
 					// Get more raw data.
-					int	new_bytes = m_in->read_bytes(m_rawdata, ZBUF_SIZE);
+					int	new_bytes = m_in->read(m_rawdata, ZBUF_SIZE);
 					if (new_bytes == 0)
 					{
 						// The cupboard is bare!  We have nothing to feed to inflate().
@@ -162,14 +171,14 @@ namespace zlib_adapter
 		{
 			if (m_zstream.avail_in > 0)
 			{
-				int	pos = m_in->get_position();
+				int	pos = m_in->tell();
 				int	rewound_pos = pos - m_zstream.avail_in;
 				assert(pos >= 0);
 				assert(pos >= m_initial_stream_pos);
 				assert(rewound_pos >= 0);
 				assert(rewound_pos >= m_initial_stream_pos);
 
-				m_in->set_position(rewound_pos);
+				m_in->seek(rewound_pos);
 			}
 		}
 	};
@@ -285,21 +294,36 @@ namespace zlib_adapter
 
 		delete inf;
 
+/*
 		if (err != Z_OK)
 		{
 			return TU_FILE_CLOSE_ERROR;
 		}
+*/
 
 		return 0;
 	}
+#endif
 
-
-	tu_file*	make_inflater(tu_file* in)
+	CFFile::IFile*	make_inflater(CFFile::IFile* in)
 	{
+		CFCompress::Zlib *zlib;
+		CFFile::IFilter *filt;
+
 		assert(in);
 
+		// create zlib compress object
+		zlib = new CFCompress::Zlib;
+
+		// create zlib filter
+		filt = new CFFile::FilterCompress(zlib);
+
+		// attach as input filter to file
+		in->attachInputFilter(filt);
+
+/*
 		inflater_impl*	inflater = new inflater_impl(in);
-		return new tu_file(
+		return new CFFile::IFile(
 			inflater,
 			inflate_read,
 			inflate_write,
@@ -308,6 +332,9 @@ namespace zlib_adapter
 			inflate_tell,
 			inflate_get_eof,
 			inflate_close);
+*/
+
+		return in;
 	}
 
 

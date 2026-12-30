@@ -1,4 +1,4 @@
-// tu_swap.h	-- Ignacio Castaño, Thatcher Ulrich 2003
+// tu_swap.h	-- Ignacio CastaÃ±o, Thatcher Ulrich 2003
 
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
@@ -10,8 +10,8 @@
 #define TU_SWAP_H
 
 
-#include "base/tu_config.h"
-#include "base/tu_types.h"
+#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "3rdparty/gameswf/src/base/tu_types.h"
 
 
 template<class T>
@@ -28,6 +28,18 @@ void	swap(T* a, T* b)
 // endian conversions
 //
 
+// swap16/swap32/swap64 are actual macros in <sys/endian.h> on Android, so if they've been defined, then we undefine them and use these instead (yes, I know we should use the builtins instead, but that will be for a later date)
+#if (CFPLATFORM == CFPLATFORM_ANDROID)
+ #ifdef swap16
+  #undef swap16
+ #endif
+ #ifdef swap32
+  #undef swap32
+ #endif
+ #ifdef swap64
+  #undef swap64
+ #endif
+#endif
 
 inline Uint16 swap16(Uint16 u)
 { 

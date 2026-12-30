@@ -3,16 +3,18 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
+#include "precomp.h"
+
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
 
-#include "gameswf/gameswf_as_classes/as_netstream.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf_video_base.h"
-#include "gameswf/gameswf_function.h"
-#include "gameswf/gameswf_root.h"
-#include "base/tu_timer.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_netstream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_base.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/base/tu_timer.h"
 
 #if TU_CONFIG_LINK_TO_FFMPEG == 1
 
@@ -76,7 +78,7 @@ namespace gameswf
 	{
 		// is path relative ?
 		tu_string infile = get_workdir();
-		if (strstr(url, ":") || url[0] == '/')
+		if (CFstrstr(url, ":") || url[0] == '/')
 		{
 			infile = "";
 		}
@@ -666,8 +668,8 @@ namespace gameswf
 
 #else
 
-#include "gameswf/gameswf_action.h"
-#include "gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
 
 namespace gameswf
 {

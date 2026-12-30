@@ -6,11 +6,11 @@
 // A simple memory buffer.  Similar to a string, but can hold null
 // characters.
 
+#include "precomp.h"
 
-#include "base/membuf.h"
-#include "base/tu_file.h"
-#include "base/container.h"
-
+#include "3rdparty/gameswf/src/base/membuf.h"
+//#include "3rdparty/gameswf/base/tu_file.h"
+#include "3rdparty/gameswf/src/base/container.h"
 
 // Allocate in increments of BLOCKSIZE.
 static const int BLOCKSIZE = (1 << 12);
@@ -139,7 +139,7 @@ bool membuf::append(const void* data, int datasize)
 		return false;
 	}
 
-	memcpy(((char*) m_data) + old_size, data, datasize);
+	CFmemcpy(((char*) m_data) + old_size, data, datasize);
 
 	return true;
 }

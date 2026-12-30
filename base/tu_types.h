@@ -1,4 +1,4 @@
-// tu_types.h	-- Ignacio Castaño, Thatcher Ulrich 2003
+// tu_types.h	-- Ignacio CastaÃ±o, Thatcher Ulrich 2003
 
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
@@ -11,9 +11,38 @@
 #define TU_TYPES_H
 
 
-#include "base/tu_config.h"
+#include "3rdparty/gameswf/src/base/tu_config.h"
 #include <stdio.h>
 
+#ifdef COLDFUSION_GAMESWF
+
+// define endian
+#if (CFENDIAN == CFLITTLE_ENDIAN)
+ #define _TU_LITTLE_ENDIAN_	1
+#endif
+
+// define types
+typedef u8 Uint8;
+typedef s8 Sint8;
+typedef u16 Uint16;
+typedef s16 Sint16;
+typedef u32 Uint32;
+typedef s32 Sint32;
+typedef u64 Uint64;
+typedef s64 Sint64;
+
+#ifndef CFMASTER
+ #ifdef assert
+  #undef assert
+ #endif
+
+ #define assert(x)		CFASSERT(x, "gameswf assert");
+#else
+ #undef assert
+ #define assert(x)
+#endif
+
+#else
 
 #if defined(__i386__) || defined(_WIN32)
 
@@ -51,6 +80,7 @@
 
 #endif	// not __I366__ and not _WIN32
 
+#endif
 
 typedef Uint8 uint8;
 typedef Sint8 sint8;

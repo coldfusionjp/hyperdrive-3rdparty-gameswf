@@ -5,16 +5,19 @@
 
 // Quadratic bezier outline shapes, the basis for most SWF rendering.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_shape.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_shape.h"
 
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_render.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_tesselate.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_tesselate.h"
 
-#include "base/tu_file.h"
+//#include "3rdparty/gameswf/src/base/tu_file.h"
+
+using namespace CFMath;
 
 #include <float.h>
 
@@ -207,7 +210,7 @@ namespace gameswf
 			}
 			else
 			{
-				// Curve case.
+				// TCurve case.
 				float cx = e.m_cx;
 				float cy = e.m_cy;
 
@@ -249,7 +252,7 @@ namespace gameswf
 					else
 					{
 						float q;
-						float sqrt_rad = sqrtf(rad);
+						float sqrt_rad = CFsqrt(rad);
 						if (B < 0) {
 							q = -0.5f * (B - sqrt_rad);
 						} else {
@@ -336,28 +339,28 @@ namespace gameswf
 	// Utility.
 
 
-	void	write_coord_array(tu_file* out, const array<Sint16>& pt_array)
+	void	write_coord_array(CFFile::IFile* out, const array<Sint16>& pt_array)
 	// Dump the given coordinate array into the given stream.
 	{
 		int	n = pt_array.size();
 
-		out->write_le32(n);
+		out->writeu32le(n);
 		for (int i = 0; i < n; i++)
 		{
-			out->write_le16((Uint16) pt_array[i]);
+			out->writeu16le((Uint16) pt_array[i]);
 		}
 	}
 
 
-	void	read_coord_array(tu_file* in, array<Sint16>* pt_array)
+	void	read_coord_array(CFFile::IFile* in, array<Sint16>* pt_array)
 	// Read the coordinate array data from the stream into *pt_array.
 	{
-		int	n = in->read_le32();
+		int	n = in->readu32le();
 
 		pt_array->resize(n);
 		for (int i = 0; i < n; i ++)
 		{
-			(*pt_array)[i] = (Sint16) in->read_le16();
+			(*pt_array)[i] = (Sint16) in->readu16le();
 		}
 	}
 
@@ -413,7 +416,7 @@ namespace gameswf
 	}
 
 
-	void	mesh::output_cached_data(tu_file* out)
+	void	mesh::output_cached_data(CFFile::IFile* out)
 	// Dump our data to *out.
 	{
 		write_coord_array(out, m_triangle_strip);
@@ -421,7 +424,7 @@ namespace gameswf
 	}
 
 	
-	void	mesh::input_cached_data(tu_file* in)
+	void	mesh::input_cached_data(CFFile::IFile* in)
 	// Slurp our data from *out.
 	{
 		read_coord_array(in, &m_triangle_strip);
@@ -474,18 +477,18 @@ namespace gameswf
 	}
 
 
-	void	line_strip::output_cached_data(tu_file* out)
+	void	line_strip::output_cached_data(CFFile::IFile* out)
 	// Dump our data to *out.
 	{
-		out->write_le32(m_style);
+		out->writeu32le(m_style);
 		write_coord_array(out, m_coords);
 	}
 
 	
-	void	line_strip::input_cached_data(tu_file* in)
+	void	line_strip::input_cached_data(CFFile::IFile* in)
 	// Slurp our data from *out.
 	{
-		m_style = in->read_le32();
+		m_style = in->readu32le();
 		read_coord_array(in, &m_coords);
 	}
 
@@ -924,31 +927,31 @@ namespace gameswf
 	}
 
 
-	void	mesh_set::output_cached_data(tu_file* out)
+	void	mesh_set::output_cached_data(CFFile::IFile* out)
 	// Dump our data to the output stream.
 	{
-		out->write_float32(m_error_tolerance);
+		out->writef32le(m_error_tolerance);
 
 		int layer_n = m_layers.size();
-		out->write_le32(layer_n);
+		out->writeu32le(layer_n);
 
 		for (int j = 0; j < layer_n; j++) {
 			const layer& l = m_layers[j];
 			
 			int	mesh_n = l.m_meshes.size();
-			out->write_le32(mesh_n);
+			out->writeu32le(mesh_n);
 			for (int i = 0; i < mesh_n; i++)
 			{
 				if (l.m_meshes[i]) {
-					out->write_byte(1);
+					out->writeu8(1);
 					l.m_meshes[i]->output_cached_data(out);
 				} else {
-					out->write_byte(0);
+					out->writeu8(0);
 				}
 			}
 
 			int	lines_n = l.m_line_strips.size();
-			out->write_le32(lines_n);
+			out->writeu32le(lines_n);
 			{for (int i = 0; i < lines_n; i++)
 			{
 				l.m_line_strips[i]->output_cached_data(out);
@@ -957,28 +960,28 @@ namespace gameswf
 	}
 
 
-	void	mesh_set::input_cached_data(tu_file* in)
+	void	mesh_set::input_cached_data(CFFile::IFile* in)
 	// Grab our data from the input stream.
 	{
-		m_error_tolerance = in->read_float32();
+		m_error_tolerance = in->readf32le();
 
-		int layer_n = in->read_le32();
+		int layer_n = in->readu32le();
 		m_layers.resize(layer_n);
 		for (int j = 0; j < layer_n; j++) {
 			layer* l = &m_layers[j];
 
-			int	mesh_n = in->read_le32();
+			int	mesh_n = in->readu32le();
 			l->m_meshes.resize(mesh_n);
 			for (int i = 0; i < mesh_n; i++)
 			{
-				bool non_null = in->read_byte() > 0;
+				bool non_null = in->readu8() > 0;
 				if (non_null) {
 					l->m_meshes[i] = new mesh;
 					l->m_meshes[i]->input_cached_data(in);
 				}
 			}
 
-			int	lines_n = in->read_le32();
+			int	lines_n = in->readu32le();
 			l->m_line_strips.resize(lines_n);
 			{for (int i = 0; i < lines_n; i++)
 			{
@@ -1332,7 +1335,7 @@ namespace gameswf
 			p->m_y = 0;
 		}
 
-		float	inv_mag = 1.0f / sqrtf(mag2);
+		float	inv_mag = 1.0f / CFsqrt(mag2);
 		p->m_x *= inv_mag;
 		p->m_y *= inv_mag;
 	}
@@ -1497,7 +1500,7 @@ namespace gameswf
 	{
 		// Compute the error tolerance in object-space.
 		float	max_scale = mat.get_max_scale();
-		if (fabsf(max_scale) < 1e-6f)
+		if (CFabs(max_scale) < 1e-6f)
 		{
 			// Scale is essentially zero.
 			return;
@@ -1558,11 +1561,8 @@ namespace gameswf
 	}
 
 
-	static int	sort_by_decreasing_error(const void* A, const void* B)
+	static sint sort_by_decreasing_error(mesh_set * const &a, mesh_set * const &b)
 	{
-		const mesh_set*	a = *(const mesh_set**) A;
-		const mesh_set*	b = *(const mesh_set**) B;
-
 		if (a->get_error_tolerance() < b->get_error_tolerance())
 		{
 			return 1;
@@ -1586,10 +1586,10 @@ namespace gameswf
 		// Re-sort.
 		if (m_cached_meshes.size() > 0)
 		{
-			qsort(
+			CFCore::quickSort<false>(
 				&m_cached_meshes[0],
 				m_cached_meshes.size(),
-				sizeof(m_cached_meshes[0]),
+//				sizeof(m_cached_meshes[0]),
 				sort_by_decreasing_error);
 
 			// Check to make sure the sort worked as intended.
@@ -1697,11 +1697,11 @@ namespace gameswf
 	}
 
 
-	void	shape_character_def::output_cached_data(tu_file* out, const cache_options& options)
+	void	shape_character_def::output_cached_data(CFFile::IFile* out, const cache_options& options)
 	// Dump our precomputed mesh data to the given stream.
 	{
 		int	n = m_cached_meshes.size();
-		out->write_le32(n);
+		out->writeu32le(n);
 
 		for (int i = 0; i < n; i++)
 		{
@@ -1710,10 +1710,10 @@ namespace gameswf
 	}
 
 
-	void	shape_character_def::input_cached_data(tu_file* in)
+	void	shape_character_def::input_cached_data(CFFile::IFile* in)
 	// Initialize our mesh data from the given stream.
 	{
-		int	n = in->read_le32();
+		int	n = in->readu32le();
 
 		m_cached_meshes.resize(n);
 

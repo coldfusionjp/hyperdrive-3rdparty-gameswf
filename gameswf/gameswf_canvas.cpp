@@ -5,6 +5,8 @@
 
 // Drawing API implementation
 
+#include "precomp.h"
+
 #include "gameswf_canvas.h"
 
 namespace gameswf

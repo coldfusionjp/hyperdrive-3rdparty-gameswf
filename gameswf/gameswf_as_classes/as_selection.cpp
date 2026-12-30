@@ -3,8 +3,10 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
-#include "gameswf/gameswf_as_classes/as_selection.h"
-#include "gameswf/gameswf_character.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_selection.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
 
 namespace gameswf
 {

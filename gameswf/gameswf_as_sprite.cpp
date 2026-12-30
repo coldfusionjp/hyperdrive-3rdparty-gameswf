@@ -10,9 +10,11 @@
 // http://sswf.sourceforge.net/SWFalexref.html
 // http://www.openswf.org
 
-#include "gameswf/gameswf_action.h"	// for as_object
-#include "gameswf/gameswf_sprite.h"
-#include "gameswf/gameswf_as_classes/as_number.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_number.h"
 
 namespace gameswf
 {

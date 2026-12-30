@@ -3,9 +3,11 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
-#include "gameswf/gameswf_as_classes/as_key.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_root.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_key.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
 
 namespace gameswf
 {
@@ -143,7 +145,7 @@ namespace gameswf
 
 	as_key::as_key():	m_last_key_pressed(0)
 	{
-		memset(m_keymap, 0, sizeof(m_keymap));
+		CFmemclr(m_keymap, sizeof(m_keymap));
 	}
 
 	bool	as_key::is_key_down(int code)

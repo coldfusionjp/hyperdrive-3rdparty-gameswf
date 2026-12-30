@@ -9,12 +9,12 @@
 #ifndef GAMESWF_OBJECT_H
 #define GAMESWF_OBJECT_H
 
-#include "gameswf/gameswf_value.h"
-#include "gameswf/gameswf_environment.h"
-#include "gameswf/gameswf_types.h"
-#include "base/container.h"
-#include "base/smart_ptr.h"
-#include "base/tu_loadlib.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_value.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_environment.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
+//#include "3rdparty/gameswf/src/base/tu_loadlib.h"
 
 namespace gameswf
 {
@@ -161,7 +161,7 @@ namespace gameswf
 		exported_module virtual const char*	to_string() { return "[object Object]"; }
 		exported_module virtual double	to_number();
 		exported_module virtual bool to_bool() { return true; }
-		exported_module virtual const char*	typeof() { return "object"; }
+		exported_module virtual const char*	typeof_() { return "object"; }
 
 		exported_module void	builtin_member(const tu_stringi& name, const as_value& val, 
 			as_prop_flags flags = as_prop_flags::DONT_ENUM | as_prop_flags::READ_ONLY);

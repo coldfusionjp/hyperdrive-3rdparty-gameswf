@@ -5,15 +5,16 @@
 
 // base class for video
 
+#include "precomp.h"
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
 
-#include <memory.h>
-#include "gameswf/gameswf.h"
-#include "base/tu_types.h"
-#include "gameswf/gameswf_video_base.h"
+//#include <memory.h>
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_video_base.h"
 
 namespace gameswf
 {

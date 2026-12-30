@@ -11,8 +11,8 @@
 #define ZLIB_ADAPTER_H
 
 
-#include "base/tu_config.h"
-class tu_file;
+#include "3rdparty/gameswf/src/base/tu_config.h"
+//class tu_file;
 
 
 namespace zlib_adapter
@@ -28,11 +28,11 @@ namespace zlib_adapter
 	// the input tu_file*; don't delete it until you've deleted the
 	// returned tu_file.
 	// @@ Here's a good case for ref-counting...
-	tu_file*	make_inflater(tu_file* in);
+	CFFile::IFile*	make_inflater(CFFile::IFile* in);
 
 	// Returns a write-only tu_file stream that deflates the remaining
 	// content of the given input stream.
-	tu_file*	make_deflater(tu_file* out);
+	CFFile::IFile*	make_deflater(CFFile::IFile* out);
 }
 
 

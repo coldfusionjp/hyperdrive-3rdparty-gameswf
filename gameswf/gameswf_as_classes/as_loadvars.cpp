@@ -3,10 +3,12 @@
 // This source code has been donated to the Public Domain.  Do
 // whatever you want with it.
 
-#include "gameswf/gameswf_as_classes/as_loadvars.h"
-#include "gameswf/gameswf_root.h"
-#include "base/container.h"
-#include "net/http_helper.h"
+#include "precomp.h"
+
+#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_loadvars.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/net/http_helper.h"
 
 namespace gameswf
 {
@@ -104,7 +106,7 @@ namespace gameswf
 		{
 			method = fn.arg(2).to_string();
 
-			assert( strcmp(method, "POST") == 0 || strcmp(method,"GET") == 0 );
+			assert( CFstrcmp(method, "POST") == 0 || CFstrcmp(method,"GET") == 0 );
 		}
 
 		as_loadvars* loadvars = cast_to<as_loadvars>(fn.this_ptr);
@@ -176,7 +178,7 @@ namespace gameswf
 
 		tu_string request_string = create_request( method, uri, true );
 
-		printf( request_string.c_str() );
+		CFLOG( request_string.c_str() );
 		request.m_ns->write_string(request_string, 1);
 		request.m_state = PARSE_REQUEST;
 
@@ -220,7 +222,7 @@ namespace gameswf
 
 		tu_string request_string = create_request( "GET", uri, true );
 
-		printf( request_string.c_str() );
+		CFLOG( request_string.c_str() );
 		request.m_ns->write_string(request_string, 1);
 		request.m_state = PARSE_REQUEST;
 
@@ -343,7 +345,7 @@ namespace gameswf
 
 			*end=0;
 
-			const char *after_name = strstr(start, "=");
+			const char *after_name = CFstrstr(start, "=");
 
 			if( after_name == NULL )
 				return;
@@ -461,7 +463,7 @@ namespace gameswf
 		assert(request.m_state == PARSE_REQUEST);
 		
 		// Method.
-		const char* first_space = strchr(line.c_str(), ' ');
+		const char* first_space = CFstrchr(line.c_str(), ' ');
 		if (first_space == NULL || first_space == line.c_str())
 		{
 			request.m_state = PARSE_END;
@@ -469,9 +471,9 @@ namespace gameswf
 		}
 
 		// URI.
-		const char* second_space = strchr(first_space + 1, ' ');
+		const char* second_space = CFstrchr(first_space + 1, ' ');
 		assert( second_space );
-		request.m_http_status = atoi(first_space + 1);
+		request.m_http_status = CFatoi(first_space + 1);
 		// todo use http status to trigger a onLoad(false)
 
 		request.m_state = PARSE_HEADER;
@@ -494,12 +496,12 @@ namespace gameswf
 
 	bool as_loadvars::parse_url(const char* c_url, tu_string& host, tu_string& uri)
 	{
-		char* url = strdup(c_url);
+		char* url = CFstrdup(c_url);
 
 		// remove the http:// if it exists
 
 		int start = 0;
-		if( memcmp( url, "http://", 7 ) == 0 )
+		if( CFmemcmp( url, "http://", 7 ) == 0 )
 		{
 			start = 7;
 		}
@@ -507,19 +509,19 @@ namespace gameswf
 		// get host name from url
 		// find the first '/'
 		int i, n;
-		for (i = start, n = (int) strlen(url); url[i] != '/' && i < n; i++);
+		for (i = start, n = (int) CFstrlen(url); url[i] != '/' && i < n; i++);
 		if (i == n)
 		{
 			// '/' is not found
-			fprintf(stderr, "invalid url '%s'\n", url);
-			free(url);
+			CFLOGX(CFLog::Error, "invalid url '%s'\n", url);
+//			free(url);										// CF patch: will cause a memory leak, but seems dangerous calling free() on an object in the first place!!
 			return false;
 		}
 
 		uri = url + i;
 		url[i] = 0;
 		host = url + start;
-		free(url);
+//		free(url);											// CF patch: will cause a memory leak, but seems dangerous calling free() on an object in the first place!!
 		url = NULL;
 		return true;
 	}

@@ -25,14 +25,17 @@
 // contains the state for a specific instance being updated
 // and displayed in the parent movie's display list.
 
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_dlist.h"
-#include "gameswf/gameswf_sprite_def.h"
+#include "precomp.h"
 
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_dlist.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sprite_def.h"
+
+#ifndef COLDFUSION_GAMESWF
 #if TU_CONFIG_LINK_TO_ZLIB
 #include <zlib.h>
 #endif // TU_CONFIG_LINK_TO_ZLIB
-
+#endif
 
 namespace gameswf
 {

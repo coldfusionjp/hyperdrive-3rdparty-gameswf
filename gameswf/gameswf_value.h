@@ -9,9 +9,9 @@
 #ifndef GAMESWF_VALUE_H
 #define GAMESWF_VALUE_H
 
-#include "base/container.h"
-#include "base/smart_ptr.h"
-#include "gameswf/gameswf.h"	// for ref_counted
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/base/smart_ptr.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"	// for ref_counted
 #include <wchar.h>
 
 namespace gameswf
@@ -74,6 +74,7 @@ namespace gameswf
 		exported_module as_value(const wchar_t* wstr);
 		exported_module as_value(bool val);
 		exported_module as_value(int val);
+		exported_module as_value(long val);
 		exported_module as_value(float val);
 		exported_module as_value(double val);
 		exported_module as_value(as_object* obj);
@@ -141,7 +142,7 @@ namespace gameswf
 		inline bool is_null() const { return m_type == OBJECT && m_object == NULL; }
 		inline bool is_undefined() const { return m_type == UNDEFINED; }
 
-		const char*	typeof() const;
+		const char*	typeof_() const;
 		bool get_member(const tu_string& name, as_value* val);
 	};
 

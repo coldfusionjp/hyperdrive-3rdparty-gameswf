@@ -5,19 +5,20 @@
 
 // Helpers for logging messages & errors.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
 
 #include <stdio.h>
 #include <stdarg.h>
-
 
 namespace gameswf
 {
 
 	void standard_logger(bool error, const char* message)
 	{
+/*
 		if (error)
 		{
 			fprintf(stderr, message);
@@ -27,6 +28,8 @@ namespace gameswf
 			// NORMAL or VERBOSE
 			printf(message);
 		}
+*/
+		CFLOGX(error ? (CFLog::Error) : (CFLog::Notice), message);
 	}
 
 	// Function pointer to log callback.
@@ -54,7 +57,7 @@ namespace gameswf
 #define FORMAT_INTO_BUFFER(fmt)				\
 		va_list ap;				\
 		va_start(ap, fmt);			\
-		vsnprintf(s_buffer, BUFFER_SIZE, fmt, ap);	\
+		CFvsnprintf(s_buffer, BUFFER_SIZE, fmt, ap);	\
 		va_end(ap);
 
 	void	log_msg(const char* fmt, ...)

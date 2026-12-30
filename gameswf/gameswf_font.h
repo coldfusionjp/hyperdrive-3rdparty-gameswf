@@ -10,13 +10,13 @@
 #define GAMESWF_FONT_H
 
 
-#include "base/container.h"
-#include "gameswf/gameswf.h"
-#include "gameswf/gameswf_types.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_freetype.h"
+#include "3rdparty/gameswf/src/base/container.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_freetype.h"
 
-class tu_file;
+//class tu_file;
 
 namespace gameswf
 {
@@ -64,8 +64,8 @@ namespace gameswf
 		void	read_font_info(stream* in, int tag_type);
 		void	read_font_alignzones(stream* in, int tag_type);
 
-		void	output_cached_data(tu_file* out, const cache_options& options);
-		void	input_cached_data(tu_file* in);
+		void	output_cached_data(CFFile::IFile* out, const cache_options& options);
+		void	input_cached_data(CFFile::IFile* in);
 
 		const char*	get_name() const { return m_fontname.c_str(); }
 		void	set_name(const char* name) { m_fontname = name; }

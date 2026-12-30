@@ -5,8 +5,9 @@
 
 // Pseudorandom number generator.
 
+#include "precomp.h"
 
-#include "base/tu_random.h"
+#include "3rdparty/gameswf/src/base/tu_random.h"
 
 
 namespace tu_random

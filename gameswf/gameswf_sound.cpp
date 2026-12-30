@@ -5,12 +5,13 @@
 
 // Code to handle SWF sound-related tags.
 
+#include "precomp.h"
 
-#include "gameswf/gameswf_sound.h"
-#include "gameswf/gameswf_stream.h"
-#include "gameswf/gameswf_impl.h"
-#include "gameswf/gameswf_log.h"
-#include "gameswf/gameswf_movie_def.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_sound.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
 
 
 namespace gameswf
