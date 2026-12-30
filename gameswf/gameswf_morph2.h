@@ -6,7 +6,7 @@
 #ifndef GAMESWF_MORPH2_H
 #define GAMESWF_MORPH2_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_shape.h"
+#include "gameswf/gameswf_shape.h"
 
 
 namespace gameswf

@@ -11,7 +11,7 @@
 #define ZLIB_ADAPTER_H
 
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 //class tu_file;
 
 

@@ -7,7 +7,7 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/ear_clip_triangulate_impl.h"
+#include "base/ear_clip_triangulate_impl.h"
 
 
 namespace ear_clip_triangulate {

@@ -7,8 +7,8 @@
 
 #include "CFMath/Trigonometry.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_math.h"
-#include "3rdparty/gameswf/src/base/tu_random.h"
+#include "gameswf/gameswf_as_classes/as_math.h"
+#include "base/tu_random.h"
 
 using namespace CFMath;
 

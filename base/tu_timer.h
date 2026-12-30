@@ -9,7 +9,7 @@
 #ifndef TU_TIMER_H
 #define TU_TIMER_H
 
-#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "base/tu_types.h"
 
 namespace tu_timer
 {

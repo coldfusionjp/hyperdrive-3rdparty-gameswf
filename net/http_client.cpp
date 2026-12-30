@@ -7,10 +7,10 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/utility.h"
-//#include "3rdparty/gameswf/src/base/tu_file.h"
-#include "3rdparty/gameswf/src/net/http_client.h"
-#include "3rdparty/gameswf/src/net/net_interface_tcp.h"
+#include "base/utility.h"
+//#include "base/tu_file.h"
+#include "net/http_client.h"
+#include "net/net_interface_tcp.h"
 
 #ifndef COLDFUSION_GAMESWF
  #ifdef _WIN32

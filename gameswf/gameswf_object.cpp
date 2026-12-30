@@ -8,11 +8,11 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_object.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "gameswf/gameswf_object.h"
+#include "gameswf/gameswf_action.h"
+#include "gameswf/gameswf_function.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_movie_def.h"
 
 namespace gameswf
 {

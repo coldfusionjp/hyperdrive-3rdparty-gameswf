@@ -7,9 +7,9 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/utf8.h"
-#include "3rdparty/gameswf/src/base/tu_random.h"
+#include "base/container.h"
+#include "base/utf8.h"
+#include "base/tu_random.h"
 #include <stdarg.h>
 
 void tu_string::append_wide_char(uint16 c)

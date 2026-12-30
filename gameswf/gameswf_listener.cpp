@@ -5,7 +5,7 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_listener.h"
+#include "gameswf/gameswf_listener.h"
 
 namespace gameswf
 {

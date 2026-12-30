@@ -8,14 +8,14 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_freetype.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_canvas.h"
-#include "3rdparty/gameswf/src/base/utility.h"
-#include "3rdparty/gameswf/src/base/container.h"
+#include "gameswf/gameswf_render.h"
+#include "gameswf/gameswf_freetype.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_canvas.h"
+#include "base/utility.h"
+#include "base/container.h"
 
 #ifdef _WIN32
 	#include <Windows.h>

@@ -8,11 +8,11 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_stream.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-//#include "3rdparty/gameswf/src/base/tu_file.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_types.h"
+//#include "base/tu_file.h"
 #include <string.h>
 
 

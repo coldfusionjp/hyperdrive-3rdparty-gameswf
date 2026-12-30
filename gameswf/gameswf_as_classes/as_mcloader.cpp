@@ -7,13 +7,13 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_mcloader.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
-//#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "gameswf/gameswf_as_classes/as_mcloader.h"
+#include "gameswf/gameswf_root.h"
+#include "gameswf/gameswf_character.h"
+#include "gameswf/gameswf_sprite.h"
+#include "gameswf/gameswf_action.h"
+#include "gameswf/gameswf_function.h"
+//#include "gameswf/gameswf_log.h"
 
 namespace gameswf
 {

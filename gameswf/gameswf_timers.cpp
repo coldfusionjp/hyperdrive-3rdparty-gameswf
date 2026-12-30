@@ -5,9 +5,9 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_timers.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
+#include "gameswf/gameswf_timers.h"
+#include "gameswf/gameswf_root.h"
+#include "gameswf/gameswf_function.h"
 
 // hack: timer_id is't a number but the as_object*
 

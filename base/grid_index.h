@@ -9,8 +9,8 @@
 #define GRID_INDEX_H
 
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
-#include "3rdparty/gameswf/src/base/container.h"
+#include "base/tu_config.h"
+#include "base/container.h"
 
 
 //

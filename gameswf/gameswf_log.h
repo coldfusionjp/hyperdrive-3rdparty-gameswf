@@ -9,7 +9,7 @@
 #ifndef GAMESWF_LOG_H
 #define GAMESWF_LOG_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "gameswf/gameswf.h"
 
 namespace gameswf
 {

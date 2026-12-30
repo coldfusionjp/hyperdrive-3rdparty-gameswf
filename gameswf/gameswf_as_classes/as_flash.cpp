@@ -5,8 +5,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_flash.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_geom.h"
+#include "gameswf/gameswf_as_classes/as_flash.h"
+#include "gameswf/gameswf_as_classes/as_geom.h"
 
 namespace gameswf
 {

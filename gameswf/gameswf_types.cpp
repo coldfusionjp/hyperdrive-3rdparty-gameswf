@@ -9,12 +9,12 @@
 
 #include "CFMath/Trigonometry.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
+#include "gameswf/gameswf_types.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_render.h"
+#include "gameswf/gameswf.h"
 #include <string.h>
 
 using namespace CFMath;

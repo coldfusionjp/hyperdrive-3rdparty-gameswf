@@ -7,8 +7,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/net/http_helper.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "net/http_helper.h"
+#include "base/utility.h"
 
 #define is_ascii(_c_) ( (_c_&0x80) == 0 )
 

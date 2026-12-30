@@ -25,15 +25,15 @@
 // http://www.cosy.sbg.ac.at/~held/projects/triang/triang.html
 
 
-#include "3rdparty/gameswf/src/base/utility.h"
-#include "3rdparty/gameswf/src/base/triangulate.h"
-#include "3rdparty/gameswf/src/base/tu_random.h"
-#include "3rdparty/gameswf/src/base/grid_index.h"
-#include "3rdparty/gameswf/src/base/vert_types.h"
+#include "base/utility.h"
+#include "base/triangulate.h"
+#include "base/tu_random.h"
+#include "base/grid_index.h"
+#include "base/vert_types.h"
 
 #define PROFILE_TRIANGULATE
 #ifdef PROFILE_TRIANGULATE
-#include "3rdparty/gameswf/src/base/tu_timer.h"
+#include "base/tu_timer.h"
 #endif // PROFILE_TRIANGULATE
 
 

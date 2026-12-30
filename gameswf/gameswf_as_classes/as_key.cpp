@@ -5,9 +5,9 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_key.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "gameswf/gameswf_as_classes/as_key.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_root.h"
 
 namespace gameswf
 {

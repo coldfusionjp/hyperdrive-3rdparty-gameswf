@@ -9,8 +9,8 @@
 #ifndef TRIANGULATE_H
 #define TRIANGULATE_H
 
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "base/container.h"
+#include "base/tu_types.h"
 
 namespace triangulate
 {

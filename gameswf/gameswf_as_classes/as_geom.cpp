@@ -5,11 +5,11 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_geom.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_point.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_matrix.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_transform.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_color_transform.h"
+#include "gameswf/gameswf_as_classes/as_geom.h"
+#include "gameswf/gameswf_as_classes/as_point.h"
+#include "gameswf/gameswf_as_classes/as_matrix.h"
+#include "gameswf/gameswf_as_classes/as_transform.h"
+#include "gameswf/gameswf_as_classes/as_color_transform.h"
 
 namespace gameswf
 {

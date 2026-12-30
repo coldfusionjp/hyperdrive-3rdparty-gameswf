@@ -8,8 +8,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/tu_types.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "base/tu_types.h"
+#include "base/utility.h"
 
 
 bool	tu_types_validate()

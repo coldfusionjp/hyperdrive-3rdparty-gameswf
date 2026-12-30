@@ -9,8 +9,8 @@
 #ifndef NET_INTERFACE_H
 #define NET_INTERFACE_H
 
-#include "3rdparty/gameswf/src/base/tu_types.h"
-#include "3rdparty/gameswf/src/base/container.h"
+#include "base/tu_types.h"
+#include "base/container.h"
 #include <string.h>
 
 

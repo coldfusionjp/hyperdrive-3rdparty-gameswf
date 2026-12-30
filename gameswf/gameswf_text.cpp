@@ -12,8 +12,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_text.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
+#include "gameswf/gameswf_text.h"
+#include "gameswf/gameswf_sprite.h"
 
 namespace gameswf
 {

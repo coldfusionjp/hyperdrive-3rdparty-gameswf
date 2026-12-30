@@ -10,11 +10,11 @@
 #define GAMESWF_FONT_H
 
 
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_freetype.h"
+#include "base/container.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_types.h"
+#include "gameswf/gameswf_impl.h"
+#include "gameswf/gameswf_freetype.h"
 
 //class tu_file;
 

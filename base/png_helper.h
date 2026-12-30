@@ -10,7 +10,7 @@
 #define PNG_HELPER_H
 
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 #include <stdio.h>
 
 

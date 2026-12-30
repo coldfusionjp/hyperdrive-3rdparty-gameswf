@@ -7,11 +7,11 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_dlist.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
+#include "gameswf/gameswf_dlist.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_render.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_root.h"
 //#include <typeinfo>
 
 

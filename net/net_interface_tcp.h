@@ -6,7 +6,7 @@
 #ifndef NET_INTERFACE_TCP_H
 #define NET_INTERFACE_TCP_H
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 
 #ifdef _WIN32
 
@@ -40,7 +40,7 @@ typedef int SOCKET;
 
 #endif
 
-#include "3rdparty/gameswf/src/net/net_interface.h"
+#include "net/net_interface.h"
 
 void set_proxy(const char* host, int port);
 int get_proxy_port();

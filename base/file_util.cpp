@@ -7,8 +7,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/file_util.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "base/file_util.h"
+#include "base/utility.h"
 #include <string.h>
 
 static const char* reverse_scan(const char* begin, const char* end, char c)

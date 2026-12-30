@@ -11,8 +11,8 @@
 #ifndef GAMESWF_AS_DATE_H
 #define GAMESWF_AS_DATE_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
-#include "3rdparty/gameswf/src/base/tu_timer.h"
+#include "gameswf/gameswf_action.h"	// for as_object
+#include "base/tu_timer.h"
 
 namespace gameswf
 {

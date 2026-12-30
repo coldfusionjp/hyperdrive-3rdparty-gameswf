@@ -9,7 +9,7 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/triangulate_impl.h"
+#include "base/triangulate_impl.h"
 
 
 namespace triangulate

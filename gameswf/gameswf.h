@@ -11,15 +11,15 @@
 #define GAMESWF_H
 
 
-#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "base/tu_types.h"
 #include <ctype.h>	// for poxy wchar_t
 //#include <stdarg.h>	// for va_list arg to character::call_method_args()
 #ifndef COLDFUSION_GAMESWF
  #include <assert.h>
 #endif
-#include "3rdparty/gameswf/src/base/image.h"	// for delete m_suspended_image
-#include "3rdparty/gameswf/src/base/container.h"	// for hash<...>
-#include "3rdparty/gameswf/src/base/smart_ptr.h"
+#include "base/image.h"	// for delete m_suspended_image
+#include "base/container.h"	// for hash<...>
+#include "base/smart_ptr.h"
 
 //class tu_file;
 class render_handler;

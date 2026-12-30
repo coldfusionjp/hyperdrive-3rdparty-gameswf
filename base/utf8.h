@@ -10,7 +10,7 @@
 #define UTF8_H
 
 
-#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "base/tu_types.h"
 
 
 namespace utf8

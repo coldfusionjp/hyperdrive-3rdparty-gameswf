@@ -7,9 +7,9 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/net/net_interface_tcp.h"
-#include "3rdparty/gameswf/src/base/tu_timer.h"
-#include "3rdparty/gameswf/src/base/container.h"
+#include "net/net_interface_tcp.h"
+#include "base/tu_timer.h"
+#include "base/container.h"
 
 // check if network is disabled (CFusion + !win32 platform)
 #ifdef COLDFUSION_GAMESWF

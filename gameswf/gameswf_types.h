@@ -10,8 +10,8 @@
 #define GAMESWF_TYPES_H
 
 
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "gameswf/gameswf.h"
+#include "base/tu_types.h"
 
 #define IF_VERBOSE_ACTION(exp) if (gameswf::get_verbose_action()) { exp; }
 #define IF_VERBOSE_PARSE(exp) if (gameswf::get_verbose_parse()) { exp; }

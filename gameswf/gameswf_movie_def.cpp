@@ -15,12 +15,12 @@
 #include "precomp.h"
 #include "CFTexture/JPEGLoader.h"
 
-//#include "3rdparty/gameswf/src/base/tu_file.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_font.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sound.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
-//#include "3rdparty/gameswf/src/base/jpeg.h"
-#include "3rdparty/gameswf/src/base/zlib_adapter.h"
+//#include "base/tu_file.h"
+#include "gameswf/gameswf_font.h"
+#include "gameswf/gameswf_sound.h"
+#include "gameswf/gameswf_stream.h"
+//#include "base/jpeg.h"
+#include "base/zlib_adapter.h"
 
 using namespace CFMath;
 

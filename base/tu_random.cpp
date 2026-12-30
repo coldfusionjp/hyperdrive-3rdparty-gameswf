@@ -7,7 +7,7 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/tu_random.h"
+#include "base/tu_random.h"
 
 
 namespace tu_random

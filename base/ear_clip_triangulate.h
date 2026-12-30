@@ -11,8 +11,8 @@
 #ifndef EAR_CLIP_TRIANGULATE_H
 #define EAR_CLIP_TRIANGULATE_H
 
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "base/container.h"
+#include "base/tu_types.h"
 
 namespace ear_clip_triangulate
 {

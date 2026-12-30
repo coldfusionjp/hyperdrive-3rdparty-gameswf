@@ -10,9 +10,9 @@
 #define GAMESWF_DLIST_H
 
 
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
+#include "base/container.h"
+#include "gameswf/gameswf_types.h"
+#include "gameswf/gameswf_impl.h"
 
 
 namespace gameswf

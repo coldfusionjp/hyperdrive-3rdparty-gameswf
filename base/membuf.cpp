@@ -8,9 +8,9 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/membuf.h"
+#include "base/membuf.h"
 //#include "3rdparty/gameswf/base/tu_file.h"
-#include "3rdparty/gameswf/src/base/container.h"
+#include "base/container.h"
 
 // Allocate in increments of BLOCKSIZE.
 static const int BLOCKSIZE = (1 << 12);

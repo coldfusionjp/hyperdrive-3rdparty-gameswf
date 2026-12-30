@@ -8,7 +8,7 @@
 #ifndef TU_MATH_H
 #define TU_MATH_H
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 #include <math.h>
 #include <float.h>
 

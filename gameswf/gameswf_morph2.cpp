@@ -8,9 +8,9 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_morph2.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "gameswf/gameswf_morph2.h"
+#include "gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_movie_def.h"
 
 
 namespace gameswf

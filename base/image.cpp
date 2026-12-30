@@ -11,12 +11,12 @@
 #include "CFTexture/JPEGLoader.h"
 #include "CFTexture/BitmapRGB888.h"
 
-#include "3rdparty/gameswf/src/base/image.h"
+#include "base/image.h"
 
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "base/container.h"
+#include "base/utility.h"
 //#include "base/jpeg.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_stream.h"
 //#include "base/tu_file.h"
 //#include <stdlib.h>
 #include <string.h>

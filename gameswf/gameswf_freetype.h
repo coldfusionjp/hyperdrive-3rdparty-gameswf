@@ -8,10 +8,10 @@
 #ifndef GAMESWF_FREETYPE_H
 #define GAMESWF_FREETYPE_H
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_shape.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_shape.h"
 
 #if TU_CONFIG_LINK_TO_FREETYPE == 1
 

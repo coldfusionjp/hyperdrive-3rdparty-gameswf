@@ -7,15 +7,15 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_shape.h"
+#include "gameswf/gameswf_shape.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_tesselate.h"
+#include "gameswf/gameswf_impl.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_render.h"
+#include "gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_tesselate.h"
 
-//#include "3rdparty/gameswf/src/base/tu_file.h"
+//#include "base/tu_file.h"
 
 using namespace CFMath;
 

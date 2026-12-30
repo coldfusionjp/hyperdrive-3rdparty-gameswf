@@ -9,8 +9,8 @@
 #ifndef GAMESWF_AS_XMLSOCKET_H
 #define GAMESWF_AS_XMLSOCKET_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
-#include "3rdparty/gameswf/src/net/http_client.h"
+#include "gameswf/gameswf_action.h"	// for as_object
+#include "net/http_client.h"
 
 namespace gameswf
 {

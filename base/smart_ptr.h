@@ -14,8 +14,8 @@
 #define SMART_PTR_H
 
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "base/tu_config.h"
+#include "base/utility.h"
 
 
 // A smart (strong) pointer asserts that the pointed-to object will

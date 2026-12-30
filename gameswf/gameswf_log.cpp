@@ -7,8 +7,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf.h"
 
 #include <stdio.h>
 #include <stdarg.h>

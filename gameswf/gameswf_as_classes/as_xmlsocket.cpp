@@ -7,10 +7,10 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_xmlsocket.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
-//#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "gameswf/gameswf_as_classes/as_xmlsocket.h"
+#include "gameswf/gameswf_root.h"
+#include "gameswf/gameswf_function.h"
+//#include "gameswf/gameswf_log.h"
 
 #define XML_TIMEOUT 1 //sec
 #define XML_MAXDATASIZE 102400 //100KB

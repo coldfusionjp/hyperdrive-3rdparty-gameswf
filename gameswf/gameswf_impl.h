@@ -10,19 +10,19 @@
 #define GAMESWF_IMPL_H
 
 
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_action.h"
+#include "gameswf/gameswf_types.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_movie_def.h"
+#include "gameswf/gameswf_character.h"
+#include "gameswf/gameswf_render.h"
 #ifndef COLDFUSION_GAMESWF
  #include <assert.h>
 #endif
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/utility.h"
-#include "3rdparty/gameswf/src/base/smart_ptr.h"
+#include "base/container.h"
+#include "base/utility.h"
+#include "base/smart_ptr.h"
 #include <stdarg.h>
 
 

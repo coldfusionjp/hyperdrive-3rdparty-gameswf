@@ -7,8 +7,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/utility.h"
-//#include "3rdparty/gameswf/src/base/dlmalloc.h"
+#include "base/utility.h"
+//#include "base/dlmalloc.h"
 
 #if defined(_WIN32) && !defined(_WIN64)
 #ifndef NDEBUG

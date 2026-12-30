@@ -10,9 +10,9 @@
 #include "config.h"
 #endif
 
-#include "3rdparty/gameswf/src/base/tu_queue.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_video_impl.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_video_base.h"
+#include "base/tu_queue.h"
+#include "gameswf/gameswf_video_impl.h"
+#include "gameswf/gameswf_video_base.h"
 
 #if TU_CONFIG_LINK_TO_FFMPEG == 1
 
@@ -267,7 +267,7 @@ namespace gameswf
 
 #else	// ffmpeg is not present
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_video_impl.h"
+#include "gameswf/gameswf_video_impl.h"
 
 namespace gameswf
 {

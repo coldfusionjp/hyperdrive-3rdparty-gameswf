@@ -10,7 +10,7 @@
 #define GAMESWF_STREAM_H
 
 
-#include "3rdparty/gameswf/src/base/container.h"
+#include "base/container.h"
 //class tu_file;
 
 

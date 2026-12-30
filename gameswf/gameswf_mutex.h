@@ -6,9 +6,9 @@
 #ifndef GAMESWF_MUTEX_H
 #define GAMESWF_MUTEX_H
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
+#include "base/tu_config.h"
+#include "gameswf/gameswf_types.h"
+#include "gameswf/gameswf_log.h"
 
 #if TU_CONFIG_LINK_TO_THREAD == 1
 

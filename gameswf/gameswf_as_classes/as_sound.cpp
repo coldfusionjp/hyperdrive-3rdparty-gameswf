@@ -5,10 +5,10 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_sound.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sound.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "gameswf/gameswf_as_classes/as_sound.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_sound.h"
+#include "gameswf/gameswf_movie_def.h"
 
 namespace gameswf
 {

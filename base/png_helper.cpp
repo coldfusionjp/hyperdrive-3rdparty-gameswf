@@ -8,8 +8,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/utility.h"
-#include "3rdparty/gameswf/src/base/png_helper.h"
+#include "base/utility.h"
+#include "base/png_helper.h"
 //#include "3rdparty/gameswf/base/tu_file.h"
 #include <stdio.h>
 

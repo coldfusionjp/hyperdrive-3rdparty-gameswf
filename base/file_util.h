@@ -10,7 +10,7 @@
 #define FILE_UTIL_H
 
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 
 
 namespace file_util {

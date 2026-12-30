@@ -11,8 +11,8 @@
 #define MEMBUF_H
 
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "base/tu_config.h"
+#include "base/utility.h"
 
 class tu_string;
 

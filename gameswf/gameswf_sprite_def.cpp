@@ -27,9 +27,9 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_dlist.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sprite_def.h"
+#include "gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_dlist.h"
+#include "gameswf/gameswf_sprite_def.h"
 
 #ifndef COLDFUSION_GAMESWF
 #if TU_CONFIG_LINK_TO_ZLIB

@@ -7,11 +7,11 @@
 #ifndef GAMESWF_LISTENER_H
 #define GAMESWF_LISTENER_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/utility.h"
-#include "3rdparty/gameswf/src/base/smart_ptr.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_function.h"
+#include "base/container.h"
+#include "base/utility.h"
+#include "base/smart_ptr.h"
 
 namespace gameswf
 {

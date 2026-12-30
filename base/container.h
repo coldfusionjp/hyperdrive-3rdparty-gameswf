@@ -12,8 +12,8 @@
 #ifndef CONTAINER_H
 #define CONTAINER_H
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "base/tu_config.h"
+#include "base/utility.h"
 //#include <stdlib.h>
 #include <string.h>	// for strcmp and friends
 //#include <new>	// for placement new

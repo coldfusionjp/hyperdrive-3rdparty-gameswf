@@ -9,9 +9,9 @@
 #ifndef GAMESWF_AS_BROADCASTER_H
 #define GAMESWF_AS_BROADCASTER_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
-#include "3rdparty/gameswf/src/gameswf/gameswf_listener.h"
-#include "3rdparty/gameswf/src/base/tu_queue.h"
+#include "gameswf/gameswf_action.h"	// for as_object
+#include "gameswf/gameswf_listener.h"
+#include "base/tu_queue.h"
 
 namespace gameswf
 {

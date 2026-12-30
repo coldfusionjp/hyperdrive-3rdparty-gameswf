@@ -7,10 +7,10 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_array.h"
-#include "3rdparty/gameswf/src/base/utf8.h"
+#include "gameswf/gameswf_as_classes/as_string.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_as_classes/as_array.h"
+#include "base/utf8.h"
 //#include <stdlib.h>
 
 namespace gameswf

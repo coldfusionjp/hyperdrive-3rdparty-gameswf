@@ -12,14 +12,14 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sprite_def.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_sprite.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_text.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
+#include "gameswf/gameswf_action.h"
+#include "gameswf/gameswf_impl.h"
+#include "gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_sprite_def.h"
+#include "gameswf/gameswf_sprite.h"
+#include "gameswf/gameswf_as_sprite.h"
+#include "gameswf/gameswf_text.h"
+#include "gameswf/gameswf_as_classes/as_string.h"
 
 namespace gameswf
 {

@@ -8,8 +8,8 @@
 #ifndef GAMESWF_ENVIRONMENT_H
 #define GAMESWF_ENVIRONMENT_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_value.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_value.h"
 
 namespace gameswf
 {

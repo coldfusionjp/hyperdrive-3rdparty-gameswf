@@ -5,7 +5,7 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_textformat.h"
+#include "gameswf/gameswf_as_classes/as_textformat.h"
 
 namespace gameswf
 {

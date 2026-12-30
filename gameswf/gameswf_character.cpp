@@ -7,8 +7,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "gameswf/gameswf_character.h"
+#include "gameswf/gameswf_render.h"
 
 namespace gameswf
 {

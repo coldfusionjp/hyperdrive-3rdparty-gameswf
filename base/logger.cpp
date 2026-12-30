@@ -7,7 +7,7 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/logger.h"
+#include "base/logger.h"
 
 #include <stdio.h>
 #include <stdarg.h>

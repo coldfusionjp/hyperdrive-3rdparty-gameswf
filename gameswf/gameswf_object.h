@@ -9,12 +9,12 @@
 #ifndef GAMESWF_OBJECT_H
 #define GAMESWF_OBJECT_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_value.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_environment.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/smart_ptr.h"
-//#include "3rdparty/gameswf/src/base/tu_loadlib.h"
+#include "gameswf/gameswf_value.h"
+#include "gameswf/gameswf_environment.h"
+#include "gameswf/gameswf_types.h"
+#include "base/container.h"
+#include "base/smart_ptr.h"
+//#include "base/tu_loadlib.h"
 
 namespace gameswf
 {

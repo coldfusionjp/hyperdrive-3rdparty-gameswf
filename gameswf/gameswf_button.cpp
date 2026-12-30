@@ -7,12 +7,12 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_button.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sound.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_stream.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
+#include "gameswf/gameswf_button.h"
+#include "gameswf/gameswf_action.h"
+#include "gameswf/gameswf_render.h"
+#include "gameswf/gameswf_sound.h"
+#include "gameswf/gameswf_stream.h"
+#include "gameswf/gameswf_movie_def.h"
 
 /*
 

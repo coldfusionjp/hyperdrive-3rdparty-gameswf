@@ -5,10 +5,10 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_loadvars.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/net/http_helper.h"
+#include "gameswf/gameswf_as_classes/as_loadvars.h"
+#include "gameswf/gameswf_root.h"
+#include "base/container.h"
+#include "net/http_helper.h"
 
 namespace gameswf
 {

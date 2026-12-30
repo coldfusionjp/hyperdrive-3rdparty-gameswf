@@ -5,8 +5,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_selection.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
+#include "gameswf/gameswf_as_classes/as_selection.h"
+#include "gameswf/gameswf_character.h"
 
 namespace gameswf
 {

@@ -21,9 +21,9 @@
 #define EAR_CLIP_TRIANGULATE_IMPL_H
 
 
-#include "3rdparty/gameswf/src/base/grid_index.h"
-#include "3rdparty/gameswf/src/base/tu_random.h"
-#include "3rdparty/gameswf/src/base/vert_types.h"
+#include "base/grid_index.h"
+#include "base/tu_random.h"
+#include "base/vert_types.h"
 //#include <algorithm>
 
 

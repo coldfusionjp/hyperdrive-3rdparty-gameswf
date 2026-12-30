@@ -6,9 +6,9 @@
 #ifndef GAMESWF_AS_LOADVARS_H
 #define GAMESWF_AS_LOADVARS_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
-#include "3rdparty/gameswf/src/net/net_interface_tcp.h"
+#include "gameswf/gameswf_action.h"	// for as_object
+#include "gameswf/gameswf_character.h"
+#include "net/net_interface_tcp.h"
 
 namespace gameswf
 {

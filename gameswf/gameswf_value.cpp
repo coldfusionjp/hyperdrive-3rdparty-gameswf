@@ -7,16 +7,16 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_value.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_number.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_boolean.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
+#include "gameswf/gameswf_value.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_root.h"
+#include "gameswf/gameswf_action.h"
+#include "gameswf/gameswf_character.h"
+#include "gameswf/gameswf_function.h"
+#include "gameswf/gameswf_movie_def.h"
+#include "gameswf/gameswf_as_classes/as_number.h"
+#include "gameswf/gameswf_as_classes/as_boolean.h"
+#include "gameswf/gameswf_as_classes/as_string.h"
 #include <float.h>
 
 namespace gameswf

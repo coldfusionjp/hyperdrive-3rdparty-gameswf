@@ -12,11 +12,11 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_movie_def.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_root.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
-#include "3rdparty/gameswf/src/base/tu_random.h"
+#include "gameswf/gameswf_movie_def.h"
+#include "gameswf/gameswf_render.h"
+#include "gameswf/gameswf_root.h"
+#include "gameswf/gameswf_sprite.h"
+#include "base/tu_random.h"
 
 using namespace CFMath;
 

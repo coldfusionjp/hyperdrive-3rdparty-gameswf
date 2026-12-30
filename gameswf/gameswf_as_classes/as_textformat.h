@@ -12,8 +12,8 @@
 #ifndef GAMESWF_AS_TEXTFORMAT_H
 #define GAMESWF_AS_TEXTFORMAT_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
+#include "gameswf/gameswf_action.h"	// for as_object
+#include "gameswf/gameswf_character.h"
 
 namespace gameswf
 {

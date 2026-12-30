@@ -8,18 +8,18 @@
 //#include <sys/types.h>
 #include <sys/stat.h>
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_impl.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/base/smart_ptr.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_string.h"
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_action.h"
+#include "gameswf/gameswf_impl.h"
+#include "gameswf/gameswf_log.h"
+#include "base/smart_ptr.h"
+#include "gameswf/gameswf_as_classes/as_string.h"
+#include "base/tu_config.h"
 
 #ifdef HAVE_LIBXML
 
 #include <unistd.h>
-#include "3rdparty/gameswf/src/gameswf/gameswf_xml.h"
+#include "gameswf/gameswf_xml.h"
 #include <libxml/xmlmemory.h>
 #include <libxml/parser.h>
 #include <libxml/xmlreader.h>

@@ -10,8 +10,8 @@
 #define TU_RANDOM_H
 
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
-#include "3rdparty/gameswf/src/base/tu_types.h"
+#include "base/tu_config.h"
+#include "base/tu_types.h"
 
 
 namespace tu_random

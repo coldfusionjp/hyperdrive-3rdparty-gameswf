@@ -9,7 +9,7 @@
 #ifndef BASE_LOGGER_H
 #define BASE_LOGGER_H
 
-#include "3rdparty/gameswf/src/base/container.h"
+#include "base/container.h"
 
 namespace logger
 {

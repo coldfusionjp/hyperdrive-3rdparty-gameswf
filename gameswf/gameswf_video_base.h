@@ -9,9 +9,9 @@
 #ifndef GAMESWF_VIDEO_BASE_H
 #define GAMESWF_VIDEO_BASE_H
 
-#include "3rdparty/gameswf/src/base/smart_ptr.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_mutex.h"
+#include "base/smart_ptr.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_mutex.h"
 
 namespace gameswf
 {

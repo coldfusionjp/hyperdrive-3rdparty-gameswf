@@ -5,8 +5,8 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_matrix.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_as_classes/as_point.h"
+#include "gameswf/gameswf_as_classes/as_matrix.h"
+#include "gameswf/gameswf_as_classes/as_point.h"
 
 namespace gameswf
 {

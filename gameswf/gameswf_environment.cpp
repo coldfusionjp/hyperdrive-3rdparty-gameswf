@@ -5,13 +5,13 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_value.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_character.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_sprite.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_log.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_function.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_render.h"
+#include "gameswf/gameswf.h"
+#include "gameswf/gameswf_value.h"
+#include "gameswf/gameswf_character.h"
+#include "gameswf/gameswf_sprite.h"
+#include "gameswf/gameswf_log.h"
+#include "gameswf/gameswf_function.h"
+#include "gameswf/gameswf_render.h"
 
 #if TU_CONFIG_LINK_TO_LIB3DS == 1
 	#include "plugins/lib3ds/gameswf_3ds_inst.h"

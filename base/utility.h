@@ -9,11 +9,11 @@
 #ifndef UTILITY_H
 #define UTILITY_H
 
-#include "3rdparty/gameswf/src/base/tu_config.h"
+#include "base/tu_config.h"
 //#include <assert.h>
-#include "3rdparty/gameswf/src/base/tu_math.h"
-#include "3rdparty/gameswf/src/base/tu_types.h"
-#include "3rdparty/gameswf/src/base/tu_swap.h"
+#include "base/tu_math.h"
+#include "base/tu_types.h"
+#include "base/tu_swap.h"
 #include <ctype.h>
 //#include <new>
 

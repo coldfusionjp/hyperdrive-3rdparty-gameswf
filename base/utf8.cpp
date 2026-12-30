@@ -9,7 +9,7 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/base/utf8.h"
+#include "base/utf8.h"
 
 
 Uint32	utf8::decode_next_unicode_character(const char** utf8_buffer)

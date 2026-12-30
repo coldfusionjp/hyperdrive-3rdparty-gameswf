@@ -9,9 +9,9 @@
 #include "precomp.h"
 
 #include "CFFile/FilterCompress.h"
-#include "3rdparty/gameswf/src/base/zlib_adapter.h"
-//#include "3rdparty/gameswf/src/base/tu_file.h"
-#include "3rdparty/gameswf/src/base/utility.h"
+#include "base/zlib_adapter.h"
+//#include "base/tu_file.h"
+#include "base/utility.h"
 
 #if !TU_CONFIG_LINK_TO_ZLIB
 

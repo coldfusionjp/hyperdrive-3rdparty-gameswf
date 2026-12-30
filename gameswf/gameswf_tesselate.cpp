@@ -115,12 +115,12 @@
 
 #include "precomp.h"
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_tesselate.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-#include "3rdparty/gameswf/src/base/utility.h"
-#include "3rdparty/gameswf/src/base/container.h"
+#include "gameswf/gameswf_tesselate.h"
+#include "gameswf/gameswf_types.h"
+#include "base/utility.h"
+#include "base/container.h"
 //#include <stdlib.h>
-#include "3rdparty/gameswf/src/base/ear_clip_triangulate.h"
+#include "base/ear_clip_triangulate.h"
 
 using namespace CFMath;
 

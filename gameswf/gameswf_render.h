@@ -10,9 +10,9 @@
 #define GAMESWF_RENDER_H
 
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_types.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"
-#include "3rdparty/gameswf/src/base/image.h"
+#include "gameswf/gameswf_types.h"
+#include "gameswf/gameswf.h"
+#include "base/image.h"
 
 
 namespace gameswf

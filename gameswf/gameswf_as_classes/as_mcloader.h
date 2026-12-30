@@ -9,9 +9,9 @@
 #ifndef GAMESWF_AS_MCLOADER_H
 #define GAMESWF_AS_MCLOADER_H
 
-#include "3rdparty/gameswf/src/gameswf/gameswf_action.h"	// for as_object
-#include "3rdparty/gameswf/src/gameswf/gameswf_listener.h"	// for listener
-#include "3rdparty/gameswf/src/net/http_client.h"
+#include "gameswf/gameswf_action.h"	// for as_object
+#include "gameswf/gameswf_listener.h"	// for listener
+#include "net/http_client.h"
 
 namespace gameswf
 {

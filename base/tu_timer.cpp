@@ -8,7 +8,7 @@
 #include "precomp.h"
 
 #include <time.h>	// [ANSI/System V]
-#include "3rdparty/gameswf/src/base/tu_timer.h"
+#include "base/tu_timer.h"
 
 #include "CFOS/Sleep.h"
 #include "CFOS/Time.h"

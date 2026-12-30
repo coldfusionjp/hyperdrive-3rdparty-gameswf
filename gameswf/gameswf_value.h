@@ -9,9 +9,9 @@
 #ifndef GAMESWF_VALUE_H
 #define GAMESWF_VALUE_H
 
-#include "3rdparty/gameswf/src/base/container.h"
-#include "3rdparty/gameswf/src/base/smart_ptr.h"
-#include "3rdparty/gameswf/src/gameswf/gameswf.h"	// for ref_counted
+#include "base/container.h"
+#include "base/smart_ptr.h"
+#include "gameswf/gameswf.h"	// for ref_counted
 #include <wchar.h>
 
 namespace gameswf
